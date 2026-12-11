@@ -1,0 +1,24 @@
+[project]
+name = "ffscout"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "requests",
+  "yahoo_fantasy_api",
+  "yahoo_oauth",
+  "nflreadpy",
+  "anthropic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ffscout", "ffscout.sources"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,24 @@
+# ff-scout
+
+A daily, phone-friendly scouting page for a Yahoo fantasy football team: red/green flags for every rostered player (matchup, injuries, return from injury, weather, travel, bye, betting lines, teammate injuries) and suggested pickups from free agents and waivers. Flags are written by Claude from gathered data and must cite that data.
+
+## Setup
+
+1. **Yahoo app** at developer.yahoo.com/apps/create: Redirect URI `https://localhost:8080`, OAuth Client Type *Confidential Client*, API Permissions *Fantasy Sports → Read*.
+2. `cp .env.example .env` and fill in `LEAGUE_ID` (the number in your league URL), `YAHOO_CLIENT_ID`, `YAHOO_CLIENT_SECRET`, `ANTHROPIC_API_KEY`, and optionally `ODDS_API_KEY` (free at the-odds-api.com) and `TZ`.
+3. Install: `uv venv --python 3.12 && uv pip install -e '.[dev]'`
+4. Sign in to Yahoo once: `.venv/bin/python scripts/yahoo_auth.py` (writes `YAHOO_REFRESH_TOKEN` to `.env`).
+5. Try it: `.venv/bin/python -m ffscout.main --force`, then open `site/index.html`.
+
+## Running it daily (GitHub)
+
+1. Push this repo to a **public** GitHub repo.
+2. Settings → Secrets and variables → Actions:
+   - Secrets: `YAHOO_CLIENT_ID`, `YAHOO_CLIENT_SECRET`, `YAHOO_REFRESH_TOKEN`, `ANTHROPIC_API_KEY`, `ODDS_API_KEY`
+   - Variables: `LEAGUE_ID`, `TZ`
+3. Settings → Pages → Source: **GitHub Actions**.
+4. Actions → scout → Run workflow. The page appears at `https://<you>.github.io/ff-scout/`. Bookmark it on your phone.
+
+The workflow checks every 30 minutes and does real work around 7am local time and 60–90 minutes before each kickoff window.
+
+Note: the page and the `state/` data are public to anyone with the link.
