@@ -1,0 +1,12 @@
+[
+ {"home_team": "Kansas City Chiefs", "away_team": "Denver Broncos", "bookmakers": [
+   {"key": "onlyspreads", "markets": [{"key": "spreads", "outcomes": [{"name": "Kansas City Chiefs", "point": -7.0}, {"name": "Denver Broncos", "point": 7.0}]}]},
+   {"key": "dk", "markets": [
+     {"key": "spreads", "outcomes": [{"name": "Kansas City Chiefs", "point": -6.5}, {"name": "Denver Broncos", "point": 6.5}]},
+     {"key": "totals", "outcomes": [{"name": "Over", "point": 43.5}, {"name": "Under", "point": 43.5}]}]}]},
+ {"home_team": "Los Angeles Rams", "away_team": "Seattle Seahawks", "bookmakers": [
+   {"key": "dk", "markets": [
+     {"key": "spreads", "outcomes": [{"name": "Los Angeles Rams", "point": -2.5}, {"name": "Seattle Seahawks", "point": 2.5}]},
+     {"key": "totals", "outcomes": [{"name": "Over", "point": 48.0}, {"name": "Under", "point": 48.0}]}]}]},
+ {"home_team": "Detroit Lions", "away_team": "Chicago Bears", "bookmakers": []}
+]
