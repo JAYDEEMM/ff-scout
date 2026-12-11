@@ -38,7 +38,7 @@ def test_flags_and_sections_in_order():
 
 def test_changes_section_names_player():
     h = render(**case())
-    assert "Changed since last update" in h and h.index("Changed since last update") < h.index("Starters")
+    assert "Changed since yesterday" in h and h.index("Changed since yesterday") < h.index("Starters")
 
 
 def test_no_changes_message():

@@ -33,3 +33,14 @@ def test_write_oauth_file_forces_refresh(tmp_path):
     write_oauth_file(load_config(REQUIRED), tmp_path / "o.json")
     d = json.loads((tmp_path / "o.json").read_text())
     assert d["refresh_token"] == REQUIRED["YAHOO_REFRESH_TOKEN"] and d["token_time"] == 0
+
+
+def test_oauth_file_refreshes_without_interactive_login(tmp_path, monkeypatch):
+    import yahoo_oauth.oauth as yo
+    calls = []
+    monkeypatch.setattr(yo.OAuth2, "handler", lambda self: (_ for _ in ()).throw(AssertionError("interactive login")))
+    monkeypatch.setattr(yo.OAuth2, "refresh_access_token", lambda self: calls.append(self.callback_uri) or {})
+    path = tmp_path / "o.json"
+    write_oauth_file(load_config(REQUIRED), path)
+    yo.OAuth2(None, None, from_file=str(path))
+    assert calls == ["https://localhost:8080"]

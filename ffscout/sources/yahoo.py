@@ -23,7 +23,11 @@ def _player(raw: dict, teams: dict, owner: str, slot: str | None) -> dict | None
     team = teams.get(str(raw["player_id"]))
     if pos is None or not team:
         return None
-    return {"yahoo_id": str(raw["player_id"]), "name": raw["name"], "pos": pos, "nfl_team": norm_team(team),
+    try:
+        nfl_team = norm_team(team)
+    except KeyError:  # e.g. "FA" for a released player: skip him, not the whole fetch
+        return None
+    return {"yahoo_id": str(raw["player_id"]), "name": raw["name"], "pos": pos, "nfl_team": nfl_team,
             "slot": slot, "owner": owner, "waiver_clears": None}
 
 

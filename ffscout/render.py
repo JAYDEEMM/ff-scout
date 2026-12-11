@@ -79,4 +79,4 @@ def render(roster: list[dict], flags: list[dict], reps: dict, changes: list[dict
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>ff-scout</title>'
             f'<style>{CSS}</style></head><body><main><h1>ff-scout</h1>'
             f'<p class="upd">Updated {_local(generated_at, tz)}</p>{banner}'
-            f'<h2>Changed since last update</h2>{ch}{"".join(sections)}</main></body></html>')
+            f'<h2>Changed since yesterday</h2>{ch}{"".join(sections)}</main></body></html>')

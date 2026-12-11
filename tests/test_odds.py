@@ -32,3 +32,12 @@ def test_lines_from_schedule_away():
 
 def test_lines_from_schedule_missing():
     assert lines_from_schedule({"spread": None, "total": None}, True) == "unavailable"
+
+
+def test_team_lines_uses_earliest_game_per_team():
+    later = {"home_team": "Kansas City Chiefs", "away_team": "Las Vegas Raiders", "commence_time": "2026-12-27T18:00:00Z",
+             "bookmakers": [{"key": "dk", "markets": [
+                 {"key": "spreads", "outcomes": [{"name": "Kansas City Chiefs", "point": -10.0}, {"name": "Las Vegas Raiders", "point": 10.0}]},
+                 {"key": "totals", "outcomes": [{"name": "Over", "point": 40.0}, {"name": "Under", "point": 40.0}]}]}]}
+    events = [{**e, "commence_time": "2026-12-20T18:00:00Z"} for e in EVENTS] + [later]
+    assert team_lines(events)["KC"]["spread"] == -6.5

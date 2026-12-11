@@ -31,3 +31,9 @@ def test_pool_marks_waivers():
 
 def test_scoring_types():
     assert [scoring_type(Y[k]) for k in ("settings_half", "settings_ppr", "settings_std")] == ["half", "ppr", "std"]
+
+
+def test_unknown_team_code_skips_player_not_whole_fetch():
+    rows = Y["free_agents"] + [{"player_id": 60000, "name": "Released Guy", "position_type": "O", "eligible_positions": ["WR"], "percent_owned": 1, "status": ""}]
+    pool = pool_players(rows, [], {**Y["teams"], "60000": "FA"})
+    assert [p["name"] for p in pool] == ["FA WR"]

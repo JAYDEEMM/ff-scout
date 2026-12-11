@@ -22,6 +22,17 @@ def should_run(now_utc: datetime, kickoffs_utc: list[datetime], tz: str) -> bool
     return any(timedelta(minutes=60) <= k - now_utc < timedelta(minutes=90) for k in kickoffs_utc)
 
 
+def baseline_state(prev: dict | None, week: int, today: str, flags_now: list[dict]) -> dict:
+    """Changes are shown against the last run of an earlier day in the same week."""
+    if not prev or prev.get("week") != week:
+        baseline = []
+    elif prev["date"] != today:
+        baseline = prev["flags"]
+    else:
+        baseline = prev["baseline"]
+    return {"week": week, "date": today, "flags": flags_now, "baseline": baseline}
+
+
 def make_client(cfg: Config):
     import anthropic
     return anthropic.Anthropic(api_key=cfg.anthropic_api_key)
@@ -113,12 +124,16 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     state_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
     prev_path = state_dir / "flags.json"
-    prev = json.loads(prev_path.read_text()) if prev_path.exists() else []
-    html = render.render(roster, roster_flags, reps, diff.changes(prev, roster_flags), generated_at=now, tz=cfg.tz,
+    state = baseline_state(json.loads(prev_path.read_text()) if prev_path.exists() else None, week,
+                           now.astimezone(ZoneInfo(cfg.tz)).date().isoformat(), roster_flags)
+    live = {f["yahoo_id"] for f in roster if f["game"]["status"] in ("upcoming", "bye")}
+    changes = diff.changes([f for f in state["baseline"] if f["yahoo_id"] in live], roster_flags)
+    html = render.render(roster, roster_flags, reps, changes, generated_at=now, tz=cfg.tz,
                          unavailable=unavailable, error=error)
     (out_dir / "index.html").write_text(html)
     (state_dir / "facts.json").write_text(json.dumps(roster, indent=1))
-    prev_path.write_text(json.dumps(roster_flags, indent=1))
+    if error is None:  # a failed Claude call would otherwise wipe the flags and show everything as gone, then new
+        prev_path.write_text(json.dumps(state, indent=1))
     print(f"Wrote {out_dir / 'index.html'}: {len(roster)} players, {len(roster_flags)} flags, week {week}")
     return 0
 

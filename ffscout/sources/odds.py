@@ -12,12 +12,15 @@ def fetch_odds(api_key: str) -> list:
 
 def team_lines(events: list) -> dict[str, dict]:
     out = {}
-    for ev in events:
+    # The API also lists later weeks' games; keep each team's earliest game.
+    for ev in sorted(events, key=lambda e: e.get("commence_time", "")):
         for book in ev.get("bookmakers", []):
             m = {mk["key"]: mk["outcomes"] for mk in book.get("markets", [])}
             if "spreads" in m and "totals" in m:
                 total = m["totals"][0]["point"]
                 for o in m["spreads"]:
+                    if norm_team(o["name"]) in out:
+                        continue
                     out[norm_team(o["name"])] = {"spread": o["point"], "team_total": (total - o["point"]) / 2,
                                                  "source": "odds_api"}
                 break

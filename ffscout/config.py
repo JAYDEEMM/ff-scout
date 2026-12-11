@@ -48,12 +48,14 @@ def load_config(env: Mapping[str, str] | None = None) -> Config:
 
 
 def write_oauth_file(cfg: Config, path: Path) -> None:
-    # token_time 0 makes yahoo_oauth treat the access token as expired and refresh on first use
+    # yahoo_oauth only refreshes when access_token is non-empty (else it starts an interactive login);
+    # token_time 0 marks this placeholder as expired so the first use refreshes it.
     path.write_text(json.dumps({
         "consumer_key": cfg.yahoo_client_id,
         "consumer_secret": cfg.yahoo_client_secret,
         "refresh_token": cfg.yahoo_refresh_token,
-        "access_token": "",
+        "access_token": "expired",
+        "callback_uri": "https://localhost:8080",
         "token_time": 0,
         "token_type": "bearer",
     }))

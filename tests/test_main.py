@@ -78,7 +78,7 @@ def test_run_full_writes_page_and_state(env, tmp_path):
     assert m.run(CFG, force=True, out_dir=tmp_path / "site", state_dir=tmp_path / "state", now=NOW) == 0
     h = (tmp_path / "site/index.html").read_text()
     assert "Questionable (ankle)" in h and "DEN WR" in h  # pickup shown under red starter
-    assert json.loads((tmp_path / "state/flags.json").read_text())[0]["factor"] == "injury"
+    assert json.loads((tmp_path / "state/flags.json").read_text())["flags"][0]["factor"] == "injury"
     assert env.calls == [["1"], ["2"]]  # roster call, then pool call for the red starter's position
 
 
@@ -100,9 +100,41 @@ def test_run_gate_skips_quietly(env, tmp_path):
     assert not (tmp_path / "index.html").exists()
 
 
-def test_run_diffs_against_previous_state(env, tmp_path):
-    (tmp_path / "flags.json").write_text(json.dumps([{"yahoo_id": "1", "color": "red", "factor": "weather",
-                                                       "reason": "old wind", "evidence": []}]))
+def _state(tmp_path, **kw):
+    (tmp_path / "flags.json").write_text(json.dumps({"week": 16, "date": "2026-12-17", "flags": [], "baseline": [], **kw}))
+
+
+OLD_WIND = {"yahoo_id": "1", "color": "red", "factor": "weather", "reason": "old wind", "evidence": []}
+
+
+def test_run_diffs_against_yesterday(env, tmp_path):
+    _state(tmp_path, flags=[OLD_WIND])
     m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW)
-    h = (tmp_path / "index.html").read_text()
-    assert "no longer: old wind" in h
+    assert "no longer: old wind" in (tmp_path / "index.html").read_text()
+
+
+def test_second_run_same_day_keeps_yesterdays_baseline(env, tmp_path):
+    _state(tmp_path, flags=[OLD_WIND])
+    m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW)
+    m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW.replace(hour=20))
+    assert "no longer: old wind" in (tmp_path / "index.html").read_text()
+
+
+def test_new_week_shows_no_changes(env, tmp_path):
+    _state(tmp_path, week=15, flags=[OLD_WIND])
+    m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW)
+    assert "No changes" in (tmp_path / "index.html").read_text()
+
+
+def test_played_players_flags_are_not_reported_gone(env, tmp_path):
+    _state(tmp_path, flags=[OLD_WIND])
+    after_kick = datetime(2026, 12, 20, 19, 0, tzinfo=timezone.utc)
+    m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=after_kick)
+    assert "no longer" not in (tmp_path / "index.html").read_text()
+
+
+def test_claude_failure_does_not_overwrite_flag_state(env, monkeypatch, tmp_path):
+    _state(tmp_path, date="2026-12-18", flags=[OLD_WIND])
+    monkeypatch.setattr(m, "make_client", lambda cfg: NS(messages=NS(create=lambda **kw: (_ for _ in ()).throw(RuntimeError("down")))))
+    m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW)
+    assert json.loads((tmp_path / "flags.json").read_text())["flags"] == [OLD_WIND]
