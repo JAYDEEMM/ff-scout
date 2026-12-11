@@ -1,0 +1,33 @@
+team,name,lat,lon,tz,roof
+ARI,Arizona Cardinals,33.5276,-112.2626,America/Phoenix,retractable
+ATL,Atlanta Falcons,33.7554,-84.4008,America/New_York,retractable
+BAL,Baltimore Ravens,39.2780,-76.6227,America/New_York,outdoors
+BUF,Buffalo Bills,42.7738,-78.7870,America/New_York,outdoors
+CAR,Carolina Panthers,35.2258,-80.8528,America/New_York,outdoors
+CHI,Chicago Bears,41.8623,-87.6167,America/Chicago,outdoors
+CIN,Cincinnati Bengals,39.0954,-84.5160,America/New_York,outdoors
+CLE,Cleveland Browns,41.5061,-81.6995,America/New_York,outdoors
+DAL,Dallas Cowboys,32.7473,-97.0945,America/Chicago,retractable
+DEN,Denver Broncos,39.7439,-105.0201,America/Denver,outdoors
+DET,Detroit Lions,42.3400,-83.0456,America/New_York,dome
+GB,Green Bay Packers,44.5013,-88.0622,America/Chicago,outdoors
+HOU,Houston Texans,29.6847,-95.4107,America/Chicago,retractable
+IND,Indianapolis Colts,39.7601,-86.1639,America/New_York,retractable
+JAX,Jacksonville Jaguars,30.3239,-81.6373,America/New_York,outdoors
+KC,Kansas City Chiefs,39.0489,-94.4839,America/Chicago,outdoors
+LV,Las Vegas Raiders,36.0909,-115.1833,America/Los_Angeles,dome
+LAC,Los Angeles Chargers,33.9535,-118.3392,America/Los_Angeles,dome
+LA,Los Angeles Rams,33.9535,-118.3392,America/Los_Angeles,dome
+MIA,Miami Dolphins,25.9580,-80.2389,America/New_York,outdoors
+MIN,Minnesota Vikings,44.9737,-93.2577,America/Chicago,dome
+NE,New England Patriots,42.0909,-71.2643,America/New_York,outdoors
+NO,New Orleans Saints,29.9511,-90.0812,America/Chicago,dome
+NYG,New York Giants,40.8135,-74.0745,America/New_York,outdoors
+NYJ,New York Jets,40.8135,-74.0745,America/New_York,outdoors
+PHI,Philadelphia Eagles,39.9008,-75.1675,America/New_York,outdoors
+PIT,Pittsburgh Steelers,40.4468,-80.0158,America/New_York,outdoors
+SF,San Francisco 49ers,37.4030,-121.9700,America/Los_Angeles,outdoors
+SEA,Seattle Seahawks,47.5952,-122.3316,America/Los_Angeles,outdoors
+TB,Tampa Bay Buccaneers,27.9759,-82.5033,America/New_York,outdoors
+TEN,Tennessee Titans,36.1665,-86.7713,America/Chicago,outdoors
+WAS,Washington Commanders,38.9077,-76.8645,America/New_York,outdoors
