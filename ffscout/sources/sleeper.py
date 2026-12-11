@@ -53,3 +53,21 @@ def fetch_projections(season: int, week: int) -> dict[str, dict]:
 
 def projection(proj_row: dict, scoring: str) -> float | None:
     return proj_row.get({"ppr": "pts_ppr", "half": "pts_half_ppr", "std": "pts_std"}[scoring])
+
+
+SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v"}
+
+
+def name_key(name: str) -> str:
+    words = "".join(c for c in name.lower() if c.isalnum() or c == " ").split()
+    return " ".join(w for w in words if w not in SUFFIXES)
+
+
+def index_by_name(players: dict) -> dict[tuple[str, str, str], dict]:
+    return {(name_key(p["full_name"]), t, p.get("position")): p
+            for p in players.values() if p.get("full_name") and (t := _team(p))}
+
+
+def match(by_yahoo: dict, by_name: dict, p: dict) -> dict | None:
+    # Sleeper's yahoo_id covers only ~30% of starters, so fall back to name + team + position
+    return by_yahoo.get(p["yahoo_id"]) or by_name.get((name_key(p["name"]), p["nfl_team"], p["pos"]))

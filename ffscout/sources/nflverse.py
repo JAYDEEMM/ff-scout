@@ -59,3 +59,14 @@ def recent_return(stats: pl.DataFrame, gsis_id: str, team_weeks: list[int], befo
     missed = [w for w in window if w not in played]
     back = [w for w in window if missed and w > max(missed) and w in played]
     return {"games_missed_last_4": len(missed), "weeks_since_return": before_week - back[0] if back else None}
+
+
+def gsis_by_name(stats: pl.DataFrame) -> dict[tuple[str, str], str]:
+    from ffscout.sources.sleeper import name_key
+    return {(name_key(n), norm_team(t)): pid
+            for pid, n, t in stats.select("player_id", "player_display_name", "team").unique().iter_rows() if n and t}
+
+
+def stats_team_weeks(stats: pl.DataFrame, team: str) -> list[int]:
+    # weeks the team has stats for: skips byes and games whose stats haven't been published yet
+    return sorted(set(stats.filter(pl.col("team") == team)["week"].to_list()))

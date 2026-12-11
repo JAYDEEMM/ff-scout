@@ -32,7 +32,7 @@ REST = dict(
     sleeper_by_yahoo=index_by_yahoo(PLAYERS), sleeper_all=PLAYERS,
     projections={"103": {"pts_ppr": 12.0}, "102": {"pts_ppr": 7.0}, "JAX": {"pts_ppr": 6.0}}, scoring="ppr",
     def_ranks={("DEN", "WR"): {"def_rank_vs_pos": 30, "pts_allowed_avg": 28.0}},
-    stats_fn=lambda gsis, team: {"games_missed_last_4": 0, "weeks_since_return": None},
+    stats_fn=lambda gsis, name, team: {"games_missed_last_4": 0, "weeks_since_return": None},
     forecasts_fn=lambda venue, kick: WX,
     lines={"KC": {"spread": -6.5, "team_total": 25.0, "source": "odds_api"}},
 )
@@ -86,7 +86,9 @@ def test_defense_record_builds():
 
 
 def test_unmapped_player_builds():
-    f = one(build([UNKNOWN_K]))
+    def no_id(gsis, name, team):
+        raise LookupError(name)
+    f = one(build([UNKNOWN_K], stats_fn=no_id))
     assert f["injury"] == "unavailable" and f["projection"] is None and f["recent_return"] == "unavailable"
 
 
@@ -99,3 +101,11 @@ def test_forecast_error_marks_only_that_player():
     def boom(venue, kick):
         raise RuntimeError("x")
     assert one(build([KC_WR], forecasts_fn=boom))["weather"] == "unavailable"
+
+
+def test_name_fallback_when_no_yahoo_id_mapping():
+    seen = []
+    f = one(build([p("555", "No Yahoo Kicker", "K", "JAX", "K")],
+                  stats_fn=lambda gsis, name, team: seen.append((gsis, name, team)) or {"games_missed_last_4": 1, "weeks_since_return": 1}))
+    assert f["injury"] == {"status": None, "body_part": None, "practice": None}
+    assert seen == [(None, "No Yahoo Kicker", "JAX")] and f["recent_return"]["games_missed_last_4"] == 1

@@ -28,3 +28,20 @@ def test_projection_by_scoring():
 
 def test_projection_missing_is_none():
     assert projection({}, "ppr") is None
+
+
+def test_name_key_strips_suffix_and_punctuation():
+    from ffscout.sources.sleeper import name_key
+    assert name_key("James Cook III") == name_key("James Cook") == "james cook"
+    assert name_key("Kyle Pitts Sr.") == "kyle pitts" and name_key("D.J. Moore") == "dj moore"
+
+
+def test_match_falls_back_to_name_team_pos():
+    from ffscout.sources.sleeper import index_by_name, match
+    yahoo_p = {"yahoo_id": "1", "name": "No Yahoo Kicker", "nfl_team": "JAX", "pos": "K"}
+    assert match(index_by_yahoo(PLAYERS), index_by_name(PLAYERS), yahoo_p)["player_id"] == "200"
+
+
+def test_match_prefers_yahoo_id():
+    from ffscout.sources.sleeper import index_by_name, match
+    assert match(index_by_yahoo(PLAYERS), index_by_name(PLAYERS), {"yahoo_id": "30121", "name": "x", "nfl_team": "KC", "pos": "QB"})["player_id"] == "4034"

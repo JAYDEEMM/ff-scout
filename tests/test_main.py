@@ -1,0 +1,108 @@
+import json
+from datetime import datetime, timezone
+from types import SimpleNamespace as NS
+
+import polars as pl
+import pytest
+
+import ffscout.main as m
+from ffscout.config import load_config
+
+CFG = load_config({"LEAGUE_ID": "1", "YAHOO_CLIENT_ID": "a", "YAHOO_CLIENT_SECRET": "b",
+                   "YAHOO_REFRESH_TOKEN": "c", "ANTHROPIC_API_KEY": "d"})
+NOW = datetime(2026, 12, 18, 13, 10, tzinfo=timezone.utc)
+
+
+def utc(s):
+    return datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
+
+
+def test_should_run_morning():
+    assert m.should_run(utc("2026-12-16T13:10"), [], "America/Chicago")
+
+
+def test_should_run_before_kickoff():
+    assert m.should_run(utc("2026-12-20T16:45"), [utc("2026-12-20T18:00")], "America/Chicago")
+
+
+def test_should_not_run_midday():
+    assert not m.should_run(utc("2026-12-16T19:00"), [utc("2026-12-20T18:00")], "America/Chicago")
+
+
+def test_should_not_run_after_kickoff():
+    assert not m.should_run(utc("2026-12-20T18:30"), [utc("2026-12-20T18:00")], "America/Chicago")
+
+
+SCHED = pl.DataFrame({
+    "season": [2026], "game_type": ["REG"], "week": [16], "gameday": ["2026-12-20"], "gametime": ["13:00"],
+    "away_team": ["DEN"], "home_team": ["KC"], "away_rest": [7], "home_rest": [7], "roof": ["outdoors"],
+    "spread_line": [3.0], "total_line": [47.0], "location": ["Home"]})
+STATS = pl.DataFrame({"player_id": ["00-9"], "player_display_name": ["KC WR"], "season": [2026], "season_type": ["REG"], "week": [14], "team": ["KC"],
+                      "opponent_team": ["DEN"], "position": ["WR"], "fantasy_points_ppr": [10.0]})
+ROSTER = [{"yahoo_id": "1", "name": "KC WR", "pos": "WR", "nfl_team": "KC", "slot": "WR", "owner": "me", "waiver_clears": None}]
+POOL = [{"yahoo_id": "2", "name": "DEN WR", "pos": "WR", "nfl_team": "DEN", "slot": None, "owner": "FA", "waiver_clears": None}]
+SLEEPER = {"s1": {"player_id": "s1", "full_name": "KC WR", "team": "KC", "position": "WR", "yahoo_id": 1, "gsis_id": "00-9",
+                  "injury_status": "Questionable", "injury_body_part": "Ankle", "depth_chart_order": 1},
+           "s2": {"player_id": "s2", "full_name": "DEN WR", "team": "DEN", "position": "WR", "yahoo_id": 2, "gsis_id": "00-8"}}
+
+
+class FakeClient:
+    def __init__(self):
+        self.messages = self
+        self.calls = []
+
+    def create(self, **kw):
+        facts = json.loads(kw["messages"][0]["content"])
+        self.calls.append([f["yahoo_id"] for f in facts])
+        out = [{"yahoo_id": f["yahoo_id"], "color": "red", "factor": "injury", "reason": "Questionable (ankle)",
+                "evidence": ["injury.status"]} for f in facts if f["owner"] == "me"]
+        return NS(content=[NS(type="tool_use", input={"flags": out})])
+
+
+@pytest.fixture
+def env(monkeypatch):
+    client = FakeClient()
+    monkeypatch.setattr(m.yahoo, "connect", lambda cfg, path: "lg")
+    monkeypatch.setattr(m.yahoo, "fetch_all", lambda lg: {"roster": ROSTER, "pool": POOL, "scoring": "ppr", "week": 16})
+    monkeypatch.setattr(m.nflverse, "load_schedule", lambda season: SCHED)
+    monkeypatch.setattr(m.nflverse, "load_stats", lambda season: STATS)
+    monkeypatch.setattr(m.sleeper, "fetch_players", lambda: SLEEPER)
+    monkeypatch.setattr(m.sleeper, "fetch_projections", lambda season, week: {"s2": {"pts_ppr": 11.0}})
+    monkeypatch.setattr(m.weather, "fetch_forecast", lambda lat, lon: {"hourly": {
+        "time": ["2026-12-20T18:00"], "wind_speed_10m": [5.0], "precipitation": [0.0], "snowfall": [0.0], "temperature_2m": [40.0]}})
+    monkeypatch.setattr(m, "make_client", lambda cfg: client)
+    return client
+
+
+def test_run_full_writes_page_and_state(env, tmp_path):
+    assert m.run(CFG, force=True, out_dir=tmp_path / "site", state_dir=tmp_path / "state", now=NOW) == 0
+    h = (tmp_path / "site/index.html").read_text()
+    assert "Questionable (ankle)" in h and "DEN WR" in h  # pickup shown under red starter
+    assert json.loads((tmp_path / "state/flags.json").read_text())[0]["factor"] == "injury"
+    assert env.calls == [["1"], ["2"]]  # roster call, then pool call for the red starter's position
+
+
+def test_run_survives_weather_down(env, monkeypatch, tmp_path):
+    monkeypatch.setattr(m.weather, "fetch_forecast", lambda lat, lon: (_ for _ in ()).throw(RuntimeError("down")))
+    assert m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW) == 0
+    assert "Weather unavailable" in (tmp_path / "index.html").read_text()
+
+
+def test_run_yahoo_down_writes_nothing(env, monkeypatch, tmp_path):
+    monkeypatch.setattr(m.yahoo, "connect", lambda cfg, path: (_ for _ in ()).throw(RuntimeError("401")))
+    assert m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW) != 0
+    assert not (tmp_path / "index.html").exists()
+
+
+def test_run_gate_skips_quietly(env, tmp_path):
+    midday = datetime(2026, 12, 16, 19, 0, tzinfo=timezone.utc)
+    assert m.run(CFG, force=False, out_dir=tmp_path, state_dir=tmp_path, now=midday) == 0
+    assert not (tmp_path / "index.html").exists()
+
+
+def test_run_diffs_against_previous_state(env, tmp_path):
+    (tmp_path / "flags.json").write_text(json.dumps([{"yahoo_id": "1", "color": "red", "factor": "weather",
+                                                       "reason": "old wind", "evidence": []}]))
+    m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW)
+    h = (tmp_path / "index.html").read_text()
+    assert "no longer: old wind" in h

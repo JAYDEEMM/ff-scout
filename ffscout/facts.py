@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Callable
 
 from ffscout.sources.odds import lines_from_schedule
-from ffscout.sources.sleeper import injury, projection, teammates_out
+from ffscout.sources.sleeper import index_by_name, injury, match, projection, teammates_out
 from ffscout.teams import stadium, travel
 
 NA = "unavailable"
@@ -26,14 +26,15 @@ def build_facts(players: list[dict], *, sleeper_by_yahoo: dict | None, sleeper_a
                 stats_fn: Callable | None, forecasts_fn: Callable | None, lines: dict | None,
                 now_utc: datetime) -> list[dict]:
     out = []
+    by_name = index_by_name(sleeper_all) if sleeper_all else {}
     for p in players:
         team, pos = p["nfl_team"], p["pos"]
-        rec = (sleeper_by_yahoo or {}).get(p["yahoo_id"]) if pos != "DEF" else None
+        rec = match(sleeper_by_yahoo or {}, by_name, p) if pos != "DEF" else None
         proj_key = team if pos == "DEF" else (rec or {}).get("player_id")
         proj_row = (projections or {}).get(proj_key) if proj_key else None
         f = {**p,
              "injury": injury(rec) if rec else NA,
-             "recent_return": _safe(stats_fn, rec["gsis_id"], team) if stats_fn and rec and rec.get("gsis_id") else NA,
+             "recent_return": _safe(stats_fn, (rec or {}).get("gsis_id"), p["name"], team) if stats_fn and pos != "DEF" else NA,
              "teammates_out": [t for t in teammates_out(sleeper_all, team, TEAMMATE_GROUPS.get(pos, set()))
                                if t["name"] != (rec or {}).get("full_name")] if sleeper_all else [],
              "projection": projection(proj_row, scoring) if proj_row else None,

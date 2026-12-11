@@ -61,3 +61,15 @@ def test_recent_return_healthy():
 
 def test_team_weeks():
     assert team_weeks(SCHED, 2026, "KC") == [10, 16]
+
+
+def test_gsis_by_name_team():
+    from ffscout.sources.nflverse import gsis_by_name
+    stats = pl.DataFrame([{**stat("00-7", 14, "LA", "SF", "RB", 9.0), "player_display_name": "Kyren Williams Jr."}])
+    assert gsis_by_name(stats) == {("kyren williams", "LA"): "00-7"}
+
+
+def test_stats_team_weeks_only_weeks_with_data():
+    from ffscout.sources.nflverse import stats_team_weeks
+    # KC has a scheduled week 16 game but no stats rows yet → not counted as a week the player could miss
+    assert stats_team_weeks(STATS, "KC") == [1, 2, 11, 12, 13, 14, 15]
