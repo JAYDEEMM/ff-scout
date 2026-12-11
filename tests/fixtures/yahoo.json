@@ -1,0 +1,15 @@
+{
+ "roster": [
+  {"player_id": 30121, "name": "Christian McCaffrey", "status": "Q", "position_type": "O", "eligible_positions": ["RB"], "selected_position": "RB"},
+  {"player_id": 35003, "name": "KC WR Out", "status": "O", "position_type": "O", "eligible_positions": ["WR"], "selected_position": "WR"},
+  {"player_id": 40000, "name": "Bench TE", "status": "", "position_type": "O", "eligible_positions": ["TE", "W/R/T"], "selected_position": "BN"},
+  {"player_id": 40001, "name": "Hurt WR", "status": "IR", "position_type": "O", "eligible_positions": ["WR", "IR"], "selected_position": "IR"},
+  {"player_id": 100030, "name": "Jacksonville", "status": "", "position_type": "DT", "eligible_positions": ["DEF"], "selected_position": "DEF"}
+ ],
+ "teams": {"30121": "SF", "35003": "KC", "40000": "Buf", "40001": "LAR", "100030": "Jax", "50000": "WSH", "50001": "KC"},
+ "free_agents": [{"player_id": 50000, "name": "FA WR", "position_type": "O", "eligible_positions": ["WR"], "percent_owned": 12, "status": ""}],
+ "waivers": [{"player_id": 50001, "name": "Waiver WR", "position_type": "O", "eligible_positions": ["WR", "W/R/T"], "percent_owned": 40, "status": ""}],
+ "settings_half": {"stat_modifiers": {"stats": [{"stat": {"stat_id": 4, "value": "0.04"}}, {"stat": {"stat_id": 11, "value": "0.5"}}]}},
+ "settings_ppr": {"stat_modifiers": {"stats": [{"stat": {"stat_id": 11, "value": "1"}}]}},
+ "settings_std": {"stat_modifiers": {"stats": [{"stat": {"stat_id": 4, "value": "0.04"}}]}}
+}
