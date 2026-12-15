@@ -29,3 +29,10 @@ and get a short answer from Gemini, using the team's data first and Google Searc
 
 Web search removed. Google's free tier gave the owner's key no search allowance, and the owner won't pay for
 Gemini. The Worker makes one call with no tools and answers from the team's data only.
+
+## Web search via Tavily (2026-12-15)
+
+Owner asked for web search without paying. The Worker calls Tavily's free search (about 1,000 credits a month)
+for news-type questions only (keyword match: injury, playing, practice, weather, status…), passes up to 5
+results to Gemini as text, and returns their links. Start/sit questions skip the search to save the allowance.
+A missing key or failed search falls back to page data with a note.

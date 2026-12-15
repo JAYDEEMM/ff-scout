@@ -64,6 +64,6 @@ Pickups are players on no team in these files. In league mode `roster.txt` and `
 ## Ask bar
 
 Team pages can carry an Ask bar for plain-English questions ("Should I start Daniels or Goff?"). Answers come from
-Gemini using only that team's data (no web search, so it stays free). It runs through a small
+Gemini using that team's data, plus a free Tavily web search for news-type questions. It runs through a small
 Cloudflare Worker in `ask-worker/` that keeps the Gemini key secret: deploy it (see `ask-worker/README.md`), then
 set `ASK_URL` to its address as a GitHub secret.

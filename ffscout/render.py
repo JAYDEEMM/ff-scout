@@ -433,7 +433,7 @@ ASK_CSS = """
 .ask input:focus-visible,.ask button:focus-visible{outline:3px solid #FFD100;outline-offset:2px}
 .ans{position:relative;background:#fff;color:#13294B;padding:12px 40px 12px 14px;font:15px/1.45 system-ui;border-bottom:3px solid #FFD100}
 .ans[hidden]{display:none}.ans .x{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;font-size:20px;cursor:pointer;color:#5B6B82}
-.ans .err{color:#b3001f}.ans small{display:block;margin-top:6px;color:#5B6B82}
+.ans .err{color:#b3001f}.ans small{display:block;margin-top:6px;color:#5B6B82}.ans ul{margin:6px 0 0;padding-left:18px;font-size:13px}.ans a{color:#0B2A5B}
 """
 
 ASK_JS = """<script>
@@ -446,7 +446,10 @@ b.disabled=true;show([el('div','','Thinking\u2026')]);
 try{var r=await fetch(f.dataset.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({team:f.dataset.team,question:q})});
 var d=await r.json().catch(function(){return{}});
 if(!r.ok||!d.answer){show([el('span','err',d.error||'Something went wrong. Try again.')]);return}
-show([el('div','',d.answer),el('small','','AI answer from this page\u2019s data; it can make mistakes.')])}
+var n=[el('div','',d.answer)];if(d.note)n.push(el('small','',d.note));
+if(d.sources&&d.sources.length){var ul=el('ul');d.sources.forEach(function(s){if(!/^https?:/.test(s.url))return;
+var li=el('li'),l=el('a','',s.title);l.href=s.url;l.target='_blank';l.rel='noopener';li.append(l);ul.append(li)});n.push(ul)}
+n.push(el('small','','AI answer from this page\u2019s data'+(d.sources&&d.sources.length?' and the web':'')+'; it can make mistakes.'));show(n)}
 catch(e){show([el('span','err','Could not reach the Ask service. Try again.')])}finally{b.disabled=false}})})();
 </script>"""
 
