@@ -9,9 +9,7 @@ const DATA = { team: 'Alpha', week: 15, roster: [{ name: 'Tucker Kraft', flags: 
 const ask = (body, origin = 'https://jaydeemm.github.io', method = 'POST') => worker.fetch(new Request('https://w.test/', {
   method, headers: { Origin: origin, 'Content-Type': 'application/json' }, body: method === 'POST' ? JSON.stringify(body) : undefined }), env);
 
-const GROUNDED = { candidates: [{ content: { parts: [{ text: 'Start Emmett Johnson; Kraft is out.' }] },
-  groundingMetadata: { groundingChunks: [{ web: { uri: 'https://news.test/kraft', title: 'news.test' } }, { web: { uri: 'javascript:alert(1)', title: 'bad' } }],
-    searchEntryPoint: { renderedContent: '<div class="chips">kraft injury</div>' } } }] };
+const ANSWER = { candidates: [{ content: { parts: [{ text: 'Start Emmett Johnson; Kraft is out.' }] } }] };
 
 function stub(t, gemini) {
   const calls = [];
@@ -32,26 +30,16 @@ test('rejects other sites, non-POST, bad teams and empty or long questions', asy
   assert.equal((await ask({ team: '../secrets', question: 'hi' })).status, 400);
 });
 
-test('answers with web search on, from that team\'s data, with safe source links', async (t) => {
-  const calls = stub(t, () => Response.json(GROUNDED));
+test('answers from that team\'s data with one call and no web search', async (t) => {
+  const calls = stub(t, () => Response.json(ANSWER));
   const res = await ask({ team: 'alpha', question: 'Should I start Kraft?' });
   assert.equal(res.status, 200);
-  const out = await res.json();
-  assert.equal(out.answer, 'Start Emmett Johnson; Kraft is out.');
-  assert.deepEqual(out.sources, [{ title: 'news.test', url: 'https://news.test/kraft' }]);
-  assert.equal(out.suggestions, '<div class="chips">kraft injury</div>');
-  assert.deepEqual(calls[0].tools, [{ google_search: {} }]);
+  assert.deepEqual(await res.json(), { answer: 'Start Emmett Johnson; Kraft is out.' });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].tools, undefined);
   assert.match(calls[0].systemInstruction.parts[0].text, /Out \(knee\)/);
+  assert.doesNotMatch(calls[0].systemInstruction.parts[0].text, /Google Search/);
   assert.equal(calls[0].contents[0].parts[0].text, 'Should I start Kraft?');
-});
-
-test('falls back to page data when web search is refused', async (t) => {
-  const calls = stub(t, (n) => n === 1 ? new Response('quota', { status: 429 })
-    : Response.json({ candidates: [{ content: { parts: [{ text: 'Kraft is out.' }] } }] }));
-  const out = await (await ask({ team: 'alpha', question: 'Is Kraft playing?' })).json();
-  assert.equal(out.answer, 'Kraft is out.');
-  assert.match(out.note, /web search/i);
-  assert.equal(calls[1].tools, undefined);
 });
 
 test('unknown team and used-up quota give clear messages', async (t) => {

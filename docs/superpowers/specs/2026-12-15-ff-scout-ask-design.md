@@ -24,3 +24,8 @@ and get a short answer from Gemini, using the team's data first and Google Searc
 - Ask bar at the top of every team page, above the layout tabs. Answer below it with source links and Google's
   search suggestions (required by Google when answers use Search). Hidden while `ASK_URL` is unset.
 - If search is unavailable on the key, the Worker answers from page data and says so.
+
+## Change after approval (2026-12-15)
+
+Web search removed. Google's free tier gave the owner's key no search allowance, and the owner won't pay for
+Gemini. The Worker makes one call with no tools and answers from the team's data only.
