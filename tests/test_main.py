@@ -72,6 +72,7 @@ def env(monkeypatch):
         "time": ["2026-12-20T18:00"], "wind_speed_10m": [5.0], "precipitation": [0.0], "snowfall": [0.0], "temperature_2m": [40.0]}})
     monkeypatch.setattr(m, "make_client", lambda cfg: client)
     monkeypatch.setattr(m.sleeper, "fetch_trending", lambda: [{"player_id": "s2", "count": 50}])
+    monkeypatch.setattr(m, "TEAM_PAUSE_S", 0)
     return client
 
 
@@ -196,3 +197,58 @@ def test_opponent_file_adds_matchup(env, tmp_path):
           opponent_path=tmp_path / "opponent.txt")
     h = (tmp_path / "site/index.html").read_text()
     assert "Rival Team" in h and "to win" in h
+
+
+def league_dir(tmp_path):
+    d = tmp_path / "league"
+    d.mkdir()
+    (d / "league.txt").write_text("*Alpha vs Beta\n")
+    (d / "alpha.txt").write_text("# Alpha\nWR KC WR\n")
+    (d / "beta.txt").write_text("# Beta\nWR DEN WR\n")
+    return d
+
+
+def test_league_run_builds_every_team_and_league_page(env, monkeypatch, tmp_path):
+    out = {**SLEEPER, "s1": {**SLEEPER["s1"], "injury_status": "Out"}, "s2": {**SLEEPER["s2"], "injury_status": "Out"}}
+    monkeypatch.setattr(m.sleeper, "fetch_players", lambda: out)
+    sent = []
+    monkeypatch.setattr(m.extras, "send_ntfy", lambda topic, title, body: sent.append(title))
+    cfg = load_config({"LEAGUE_ID": "1", "YAHOO_CLIENT_ID": "a", "YAHOO_CLIENT_SECRET": "b",
+                       "YAHOO_REFRESH_TOKEN": "c", "GEMINI_API_KEY": "d", "NTFY_TOPIC": "t"})
+    assert m.run_league(cfg, force=True, league_path=league_dir(tmp_path), out_dir=tmp_path / "site",
+                        state_dir=tmp_path / "state", now=NOW) == 0
+    home = (tmp_path / "site/index.html").read_text()
+    assert "Alpha" in home and "Beta" in home and 'value="alpha"' in home
+    alpha = (tmp_path / "site/alpha/index.html").read_text()
+    assert "Beta" in alpha and "to win" in alpha  # opponent from league.txt
+    assert (tmp_path / "site/beta/index.html").exists()
+    assert sent == ["KC WR is Out"]  # alerts only for your team
+
+
+def test_league_pool_excludes_every_team(env, tmp_path):
+    m.run_league(CFG, force=True, league_path=league_dir(tmp_path), out_dir=tmp_path / "site",
+                 state_dir=tmp_path / "state", now=NOW)
+    alpha = (tmp_path / "site/alpha/index.html").read_text()
+    pickups = alpha[alpha.index("Pickups to check"):]
+    assert "DEN WR" not in pickups[:pickups.index("</section>")]
+
+
+def test_kickoff_run_rebuilds_only_your_team(env, tmp_path):
+    d = league_dir(tmp_path)
+    m.run_league(CFG, force=True, league_path=d, out_dir=tmp_path / "site", state_dir=tmp_path / "state", now=NOW)
+    beta_before = (tmp_path / "site/beta/index.html").read_text()
+    (tmp_path / "site").rename(tmp_path / "old-site")  # each Actions run starts with no site folder
+    kickoff_window = datetime(2026, 12, 20, 16, 45, tzinfo=timezone.utc)
+    env.calls.clear()
+    assert m.run_league(CFG, force=False, league_path=d, out_dir=tmp_path / "site",
+                        state_dir=tmp_path / "state", now=kickoff_window) == 0
+    assert (tmp_path / "site/beta/index.html").read_text() == beta_before
+    assert "Updated Sun 10:45 AM" in (tmp_path / "site/alpha/index.html").read_text()
+    assert all("2" not in c for c in env.calls)  # no AI call for Beta's roster
+
+
+def test_league_file_error_keeps_previous_page(env, tmp_path):
+    d = league_dir(tmp_path)
+    (d / "beta.txt").write_text("# Beta\nWR Nobody Real\n")
+    assert m.run_league(CFG, force=True, league_path=d, out_dir=tmp_path / "site",
+                        state_dir=tmp_path / "state", now=NOW) == 1

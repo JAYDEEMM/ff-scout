@@ -132,3 +132,18 @@ def test_every_view_shows_matchup():
     for name in "abc":
         v = view(h, name)
         assert "Rival Team" in v and "112.4" in v and "105.1" in v and "60% to win" in v and "Their QB" in v
+
+
+def test_team_page_has_league_picker():
+    lg = {"teams": [("Alpha & Co", "alpha"), ("Beta", "beta")], "current": "alpha"}
+    h = render(**case(league=lg))
+    assert 'href="../"' in h and '<option value="alpha" selected>Alpha &amp; Co</option>' in h
+
+
+def test_league_page_lists_teams_with_summary():
+    from ffscout.render import render_league
+    rows = [{"name": "Alpha", "slug": "alpha", "opp": "Beta", "moves": 2, "flagged": 3, "win": 61, "mine": True},
+            {"name": "<Gamma>", "slug": "gamma", "opp": None, "moves": 0, "flagged": 0, "win": None, "mine": False}]
+    h = render_league(rows, generated_at=datetime(2026, 12, 18, 13, 5, tzinfo=timezone.utc), tz="America/Chicago")
+    assert '<option value="alpha">Alpha</option>' in h and "&lt;Gamma&gt;" in h and "<Gamma>" not in h
+    assert "61%" in h and "Bye" in h and 'href="alpha/"' in h and "Updated Fri 7:05 AM" in h

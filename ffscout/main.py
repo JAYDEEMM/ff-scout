@@ -1,18 +1,25 @@
 import argparse
+import functools
 import json
+import shutil
+import time
+from contextlib import contextmanager
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from ffscout import diff, extras, flags, render, score
+from ffscout import diff, extras, flags, league, render, score
 from ffscout.config import Config, load_config
-from ffscout.moves import lineup_moves
+from ffscout.moves import OUT_STATUSES as OUT, lineup_moves
 from ffscout.facts import build_facts
 from ffscout.sources import manual, nflverse, odds, sleeper, weather, yahoo
 from ffscout.teams import stadium
 
 POOL_SEND_PER_POS = 8
+# shortcut: Gemini's free tier allows only a few calls a minute; pausing between teams keeps a full league run
+# (about two calls per team) under it. Drop it on a paid key.
+TEAM_PAUSE_S = 15
 
 
 def should_run(now_utc: datetime, kickoffs_utc: list[datetime], tz: str) -> bool:
@@ -62,7 +69,10 @@ def _send_alerts(cfg: Config, moves: list[dict], week: int, path: Path) -> None:
 
 
 def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: datetime | None = None,
-        roster_path: Path = Path("roster.txt"), opponent_path: Path = Path("opponent.txt")) -> int:
+        roster_path: Path = Path("roster.txt"), opponent_path: Path = Path("opponent.txt"),
+        league_rostered: list[dict] | None = None, alerts: bool = True, league: dict | None = None) -> int:
+    """Build one team's page. With league_rostered (league mode) Yahoo is skipped and pickups are players on no
+    team in the league files."""
     now = now or datetime.now(timezone.utc)
     season = now.year if now.month >= 3 else now.year - 1
     try:
@@ -77,6 +87,9 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
         return 0
     unavailable, notes = [], []
     try:
+        if league_rostered is not None:
+            # shortcut: league mode always uses the league files; switch to Yahoo rosters once the app is approved
+            raise RuntimeError("league mode")
         y = yahoo.fetch_all(yahoo.connect(cfg, Path("oauth2.json")))
     except Exception as e:
         if not roster_path.exists():
@@ -96,10 +109,15 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
         except manual.RosterError as e:
             print(f"{roster_path} {e}; keeping previous page.", file=sys.stderr)
             return 1
-        y = {"roster": mine, "pool": manual.pool_from_sleeper(players, mine, projections or {}, cfg.scoring),
-             "scoring": cfg.scoring, "week": week}
-        notes.append(f"Yahoo is not connected, so this uses {roster_path.name}. Pickups are the best players "
-                     "not on your roster: check each is free in your league.")
+        if league_rostered is None:
+            pool = manual.pool_from_sleeper(players, mine, projections or {}, cfg.scoring)
+            notes.append(f"Yahoo is not connected, so this uses {roster_path.name}. Pickups are the best players "
+                         "not on your roster: check each is free in your league.")
+        else:
+            pool = manual.pool_from_sleeper(players, league_rostered, projections or {}, cfg.scoring, likely_rostered={})
+            notes.append("Rosters come from the league files, updated by hand. Pickups are players on no team in "
+                         "those files: confirm in Yahoo before you claim one.")
+        y = {"roster": mine, "pool": pool, "scoring": cfg.scoring, "week": week}
     games = nflverse.week_games(sched, season, week)
     stats = _try("Matchups", unavailable, nflverse.load_stats, season)
     lines = _try("Betting lines", unavailable, lambda: odds.team_lines(odds.fetch_odds(cfg.odds_api_key))) \
@@ -171,7 +189,7 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
         extra_matchup = None
     raw_trending = _try("Trending adds", unavailable, sleeper.fetch_trending)
     extra = {"matchup": extra_matchup, "coming": coming, "streamers": extras.streamers(pool),
-             "trending": extras.trending(raw_trending or [], players or {}, roster, red_positions)}
+             "trending": extras.trending(raw_trending or [], players or {}, league_rostered or roster, red_positions)}
 
     state_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -180,11 +198,19 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
                            now.astimezone(ZoneInfo(cfg.tz)).date().isoformat(), roster_flags)
     live = {f["yahoo_id"] for f in roster if f["game"]["status"] in ("upcoming", "bye")}
     changes = diff.changes([f for f in state["baseline"] if f["yahoo_id"] in live], roster_flags)
-    if cfg.ntfy_topic:
-        _send_alerts(cfg, lineup_moves(roster, roster_flags, reps), week, state_dir / "alerts.json")
+    moves = lineup_moves(roster, roster_flags, reps)
+    if cfg.ntfy_topic and alerts:
+        _send_alerts(cfg, moves, week, state_dir / "alerts.json")
     html = render.render(roster, roster_flags, reps, changes, generated_at=now, tz=cfg.tz,
-                         unavailable=unavailable, error=error, notes=notes, extras=extra)
+                         unavailable=unavailable, error=error, notes=notes, extras=extra, league=league)
     (out_dir / "index.html").write_text(html)
+    (state_dir / "page.html").write_text(html)  # league mode reuses it on runs that skip this team
+    red = {x["yahoo_id"] for x in roster_flags if x["color"] == "red"}
+    flagged = sum(f["slot"] not in score.BENCH_SLOTS and f["game"]["status"] == "upcoming"
+                  and (f["yahoo_id"] in red or (isinstance(f["injury"], dict) and f["injury"].get("status") in OUT))
+                  for f in roster)
+    (state_dir / "summary.json").write_text(json.dumps(
+        {"moves": len(moves), "flagged": flagged, "win": extra_matchup["win"] if extra_matchup else None}))
     (state_dir / "facts.json").write_text(json.dumps(roster, indent=1))
     if error is None:  # a failed AI call would otherwise wipe the flags and show everything as gone, then new
         prev_path.write_text(json.dumps(state, indent=1))
@@ -192,11 +218,77 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     return 0
 
 
+@contextmanager
+def _download_once():
+    """Within one league run, each data download happens once and is shared by every team."""
+    targets = [(nflverse, "load_schedule"), (nflverse, "load_stats"), (sleeper, "fetch_players"),
+               (sleeper, "fetch_projections"), (sleeper, "fetch_trending"), (weather, "fetch_forecast"),
+               (odds, "fetch_odds")]
+    originals = [getattr(mod, name) for mod, name in targets]
+    for mod, name in targets:
+        setattr(mod, name, functools.cache(getattr(mod, name)))
+    try:
+        yield
+    finally:
+        for (mod, name), fn in zip(targets, originals):
+            setattr(mod, name, fn)
+
+
+def run_league(cfg: Config, *, force: bool, league_path: Path, out_dir: Path, state_dir: Path,
+               now: datetime | None = None) -> int:
+    """Morning (or --force): every team. Before kickoffs: only your team; others keep their morning page."""
+    now = now or datetime.now(timezone.utc)
+    season = now.year if now.month >= 3 else now.year - 1
+    with _download_once():
+        try:
+            sched = nflverse.load_schedule(season)
+            players = sleeper.fetch_players()
+            teams = league.load_league(league_path, players)
+        except Exception as e:
+            print(f"League setup failed, keeping previous pages: {e}", file=sys.stderr)
+            return 1
+        kickoffs = [datetime.fromisoformat(nflverse._kickoff_utc(d, t))
+                    for d, t in sched.select("gameday", "gametime").iter_rows() if d and t]
+        local = now.astimezone(ZoneInfo(cfg.tz))
+        morning = local.hour == 7 and local.minute < 30
+        if not force and not should_run(now, kickoffs, cfg.tz):
+            print("Not a scheduled window; nothing to do.")
+            return 0
+        everyone = [p for t in teams for p in t["roster"]]
+        nav = [(t["name"], t["slug"]) for t in teams]
+        by_name = {t["name"]: t for t in teams}
+        status, built = 0, 0
+        for t in teams:
+            team_out, team_state = out_dir / t["slug"], state_dir / t["slug"]
+            if force or morning or t["mine"]:
+                if built:
+                    time.sleep(TEAM_PAUSE_S)
+                built += 1
+                opp = by_name[t["opp"]]["path"] if t["opp"] else Path("/nonexistent")
+                status |= run(cfg, force=True, out_dir=team_out, state_dir=team_state, now=now,
+                              roster_path=t["path"], opponent_path=opp, league_rostered=everyone,
+                              alerts=t["mine"], league={"teams": nav, "current": t["slug"]})
+            elif (team_state / "page.html").exists():
+                team_out.mkdir(parents=True, exist_ok=True)
+                shutil.copy(team_state / "page.html", team_out / "index.html")
+    rows = []
+    for t in teams:
+        p = state_dir / t["slug"] / "summary.json"
+        summary = json.loads(p.read_text()) if p.exists() else {"moves": None, "flagged": None, "win": None}
+        rows.append({"name": t["name"], "slug": t["slug"], "opp": t["opp"], "mine": t["mine"], **summary})
+    (out_dir / "index.html").write_text(render.render_league(rows, generated_at=now, tz=cfg.tz))
+    print(f"Wrote league page for {len(teams)} teams")
+    return status
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build the ff-scout page.")
     ap.add_argument("--force", action="store_true", help="run even outside the scheduled windows")
     args = ap.parse_args()
-    sys.exit(run(load_config(), force=args.force, out_dir=Path("site"), state_dir=Path("state")))
+    cfg, lg = load_config(), Path("league")
+    if (lg / "league.txt").exists():
+        sys.exit(run_league(cfg, force=args.force, league_path=lg, out_dir=Path("site"), state_dir=Path("state")))
+    sys.exit(run(cfg, force=args.force, out_dir=Path("site"), state_dir=Path("state")))
 
 
 if __name__ == "__main__":

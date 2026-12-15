@@ -1,4 +1,5 @@
 """The phone page: three switchable layouts (Wristband, Gridiron, Broadcast) over the same facts, flags and moves."""
+import json
 from datetime import datetime
 from html import escape as e
 from zoneinfo import ZoneInfo
@@ -108,6 +109,11 @@ nav label{flex:1;text-align:center;padding:8px 0;border-radius:6px;color:#c6d0e0
 .c .pk{display:flex;justify-content:space-between;gap:10px;margin:0 16px;padding:8px 0;border-bottom:1px solid #0b2a5b1f}
 .c .pk span:last-child{color:var(--sl);font-size:13px;text-align:right}
 .c .ch li.new b{color:var(--rd)}
+
+/* league picker on team pages */
+.lg{display:flex;gap:8px;align-items:center;padding:8px 8px 0;background:#0d1d36}
+.lg a{color:#fff;font:600 14px system-ui;padding:6px 4px}
+.lg select{flex:1;min-width:0;font:600 14px system-ui;padding:6px;border-radius:6px;border:0}
 
 /* extras shared by all views */
 .a{--soft:#007a3b;--tough:#b3001f}.b{--soft:#6FD08C;--tough:#FF6B5E}.c{--soft:#1B7A43;--tough:#D7263D}
@@ -390,7 +396,8 @@ def _broadcast(ctx: dict) -> str:
 
 
 def render(roster: list[dict], flags: list[dict], reps: dict, changes: list[dict], *, generated_at: datetime,
-           tz: str, unavailable: list[str], error: str | None, notes: list[str] = (), extras: dict | None = None) -> str:
+           tz: str, unavailable: list[str], error: str | None, notes: list[str] = (), extras: dict | None = None,
+           league: dict | None = None) -> str:
     by_id: dict[str, list[dict]] = {}
     for fl in flags:
         by_id.setdefault(fl["yahoo_id"], []).append(fl)
@@ -406,4 +413,63 @@ def render(roster: list[dict], flags: list[dict], reps: dict, changes: list[dict
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>ff-scout</title>'
             f'<link rel="preconnect" href="https://fonts.googleapis.com"><link href="{FONTS}" rel="stylesheet">'
-            f'<style>{CSS}</style></head><body>{tabs}<nav aria-label="Layout">{nav}</nav>{views}{SCRIPT}</body></html>')
+            f'<style>{CSS}</style></head><body>{_picker(league)}{tabs}<nav aria-label="Layout">{nav}</nav>{views}{SCRIPT}'
+            f'</body></html>')
+
+
+TEAM_JS = ("localStorage.setItem('ffscout-team',this.value);"
+           "location.href='{base}'+encodeURIComponent(this.value)+'/'")
+
+
+def _options(teams: list[tuple[str, str]], current: str | None = None) -> str:
+    return "".join(f'<option value="{e(s)}"{" selected" if s == current else ""}>{e(n)}</option>' for n, s in teams)
+
+
+def _picker(league: dict | None) -> str:
+    if not league:
+        return ""
+    return (f'<div class="lg"><a href="../">League</a><select aria-label="Team" '
+            f'onchange="{TEAM_JS.format(base="../")}">{_options(league["teams"], league["current"])}</select></div>')
+
+
+LEAGUE_CSS = """
+*{box-sizing:border-box}body{margin:0;background:#EEF1F6;color:#0B2A5B;font:15px/1.4 'Public Sans',system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding-bottom:40px}
+header{background:#0B2A5B;color:#fff;padding:18px 16px 16px}
+h1{font:900 34px/0.95 'Big Shoulders Display',system-ui;margin:0}header p{margin:6px 0 0;opacity:.8;font-size:14px}
+.pick{padding:14px 16px;background:#fff;border-bottom:3px solid #FFC72C}
+.pick label{display:block;font-weight:700;margin-bottom:6px}
+.pick select{width:100%;font:600 16px system-ui;padding:10px;border-radius:6px;border:2px solid #0B2A5B;background:#fff}
+#mine{display:none;margin-top:10px;padding:10px;text-align:center;background:#0B2A5B;color:#fff;border-radius:6px;font-weight:700;text-decoration:none}
+h2{font:900 22px 'Big Shoulders Display',system-ui;margin:22px 16px 6px}
+.tm{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:10px 16px;border-bottom:1px solid #0b2a5b1f;color:inherit;text-decoration:none}
+.tm b{font-size:16px}.tm span{color:#5B6B82;font-size:13px;display:block}.tm em{font-style:normal;text-align:right;font-size:13px}
+.tm em strong{display:block;font:900 22px/1 'Big Shoulders Display',system-ui}.tm em .bad{color:#D7263D}
+a:focus-visible,select:focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
+"""
+
+
+def render_league(rows: list[dict], *, generated_at: datetime, tz: str) -> str:
+    """The league home: pick your team (remembered), then every team's lineup health this week."""
+    def row(r: dict) -> str:
+        vs = f'vs {e(r["opp"])}' if r["opp"] else "Bye"
+        win = f' · {r["win"]}% to win' if r["win"] is not None else ""
+        flagged = "?" if r["flagged"] is None else r["flagged"]
+        moves = "?" if r["moves"] is None else r["moves"]
+        return (f'<a class="tm" href="{e(r["slug"])}/"><div><b>{e(r["name"])}</b><span>{vs}{win}</span></div>'
+                f'<em><strong class="{"bad" if r["flagged"] else ""}">{flagged}</strong>flagged, {moves} '
+                f'move{"" if moves == 1 else "s"}</em></a>')
+    names = {r["slug"]: r["name"] for r in rows}
+    remember = ("<script>(function(){var s=localStorage.getItem('ffscout-team'),n=" + json.dumps(names).replace("<", "\\u003c")
+                + ";if(s&&n[s]){var a=document.getElementById('mine');a.href=encodeURIComponent(s)+'/';"
+                "a.textContent='Open '+n[s];a.style.display='block'}})();</script>")
+    teams = [(r["name"], r["slug"]) for r in rows]
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>ff-scout league</title>'
+            f'<link rel="preconnect" href="https://fonts.googleapis.com"><link href="{FONTS}" rel="stylesheet">'
+            f'<style>{LEAGUE_CSS}</style></head><body><main>'
+            f'<header><h1>Your league this week</h1><p>Updated {e(_local(generated_at, tz))}</p></header>'
+            f'<div class="pick"><label for="team">Pick your team</label><select id="team" '
+            f'onchange="{TEAM_JS.format(base="")}"><option value="" disabled selected>Choose a team</option>'
+            f'{_options(teams)}</select><a id="mine" href="#"></a></div>'
+            f'<h2>Every lineup</h2>{"".join(row(r) for r in rows)}</main>{remember}</body></html>')

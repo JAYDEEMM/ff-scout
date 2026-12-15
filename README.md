@@ -47,3 +47,16 @@ RB Bijan Robinson
 ```
 
 The page then shows both projected totals and your chance to win. Update or delete it each week.
+
+## League pages
+
+With `league/league.txt` present, every team in the league gets a page and `site/index.html` becomes a league
+page where each manager picks their team (remembered on their phone).
+
+- `league/league.txt`: this week's matchups, one per line (`Team A vs Team B`; a team alone has a bye). Put `*`
+  before your team's name. Update it each week.
+- `league/<team>.txt`: one file per team in the `roster.txt` format, team name on the first line as `# Name`.
+  Update a file when that team changes its roster.
+
+The morning run builds every team; the before-kickoff runs rebuild only your team. Alerts are for your team only.
+Pickups are players on no team in these files. In league mode `roster.txt` and `opponent.txt` are not used.
