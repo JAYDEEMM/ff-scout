@@ -11,8 +11,7 @@ RECEPTION_STAT_ID = 11
 def connect(cfg: Config, oauth_path: Path):
     import yahoo_fantasy_api as yfa
     from yahoo_oauth import OAuth2
-    if not oauth_path.exists():
-        write_oauth_file(cfg, oauth_path)
+    write_oauth_file(cfg, oauth_path)  # always from .env, so a re-run sign-in takes effect
     sc = OAuth2(None, None, from_file=str(oauth_path))
     game = yfa.Game(sc, "nfl")
     return game.to_league(f"{game.game_id()}.l.{cfg.league_id}")
