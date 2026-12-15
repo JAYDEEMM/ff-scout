@@ -5,11 +5,67 @@
   {
    "yahoo_id": "8183",
    "color": "green",
-   "factor": "matchup",
-   "reason": "Faces a favorable matchup against the LAC defense.",
+   "factor": "lines",
+   "reason": "High implied team total of 30.5 points.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "8138",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Strong implied team total of 29.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "12519",
+   "color": "green",
+   "factor": "teammates",
+   "reason": "Teammate Stephen Carlson is out.",
+   "evidence": [
+    "teammates_out"
+   ]
+  },
+  {
+   "yahoo_id": "12506",
+   "color": "green",
+   "factor": "teammates",
+   "reason": "Teammate Denzel Boston is out.",
+   "evidence": [
+    "teammates_out"
+   ]
+  },
+  {
+   "yahoo_id": "5872",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with a shoulder injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "13287",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Placed on IR due to an ankle injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "2133",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Placed on IR due to a hamstring injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
    ]
   }
  ],

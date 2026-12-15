@@ -4,91 +4,18 @@
  "flags": [
   {
    "yahoo_id": "6804",
-   "color": "green",
-   "factor": "lines",
-   "reason": "High team total of 28.0 points implies strong scoring potential.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "6804",
    "color": "red",
    "factor": "weather",
-   "reason": "Wind speeds of 17.8 mph could hamper passing efficiency.",
+   "reason": "Strong winds of 17.8 mph may hinder passing performance.",
    "evidence": [
     "weather.wind_mph"
-   ]
-  },
-  {
-   "yahoo_id": "11635",
-   "color": "red",
-   "factor": "travel",
-   "reason": "Playing on short rest with only 4 days between games.",
-   "evidence": [
-    "travel.rest_days"
-   ]
-  },
-  {
-   "yahoo_id": "8134",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Bills are projected for a high team total of 29.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "8137",
-   "color": "green",
-   "factor": "travel",
-   "reason": "Enters with 13 rest days to fully heal and prepare.",
-   "evidence": [
-    "travel.rest_days"
-   ]
-  },
-  {
-   "yahoo_id": "8137",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Favorable matchup against defense ranked 29th against receivers.",
-   "evidence": [
-    "matchup.def_rank_vs_pos"
-   ]
-  },
-  {
-   "yahoo_id": "11604",
-   "color": "red",
-   "factor": "matchup",
-   "reason": "Tough matchup facing the 4th-ranked defense against tight ends.",
-   "evidence": [
-    "matchup.def_rank_vs_pos"
-   ]
-  },
-  {
-   "yahoo_id": "12474",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Great matchup against the worst-ranked defense vs position.",
-   "evidence": [
-    "matchup.def_rank_vs_pos"
-   ]
-  },
-  {
-   "yahoo_id": "SF",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Heavy 10.5-point favorite with a high 30.5 team total.",
-   "evidence": [
-    "lines.spread",
-    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "11729",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out for this game with a ribs injury.",
+   "reason": "Out with a rib injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -98,7 +25,7 @@
    "yahoo_id": "6790",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out for this game with a knee injury.",
+   "reason": "Out due to a knee injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -108,7 +35,7 @@
    "yahoo_id": "12512",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out for this game due to a concussion.",
+   "reason": "Out due to a concussion.",
    "evidence": [
     "injury.status",
     "injury.body_part"

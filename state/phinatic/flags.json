@@ -5,54 +5,37 @@
   {
    "yahoo_id": "7611",
    "color": "red",
-   "factor": "lines",
-   "reason": "Team total is very low at 14.0 points",
+   "factor": "weather",
+   "reason": "Strong winds near 19 mph may impact the passing and kicking game.",
    "evidence": [
-    "lines.team_total"
+    "weather.wind_mph"
    ]
   },
   {
    "yahoo_id": "7611",
    "color": "red",
-   "factor": "matchup",
-   "reason": "Large underdogs with a 10.5 point spread",
+   "factor": "lines",
+   "reason": "Large underdog status with a low implied team total.",
    "evidence": [
-    "lines.spread"
+    "lines.spread",
+    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "7523",
    "color": "red",
    "factor": "injury",
-   "reason": "Questionable with a concussion",
+   "reason": "Listed as questionable with a concussion.",
    "evidence": [
     "injury.status",
     "injury.body_part"
    ]
   },
   {
-   "yahoo_id": "7543",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Team total is low at 18.0 points",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "8144",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Team total is low at 18.0 points",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
    "yahoo_id": "13346",
    "color": "red",
    "factor": "injury",
-   "reason": "Out due to a concussion",
+   "reason": "ruled out due to a concussion.",
    "evidence": [
     "injury.status",
     "injury.body_part"

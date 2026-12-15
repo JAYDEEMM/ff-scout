@@ -6,7 +6,16 @@
    "yahoo_id": "4034",
    "color": "green",
    "factor": "lines",
-   "reason": "Team total is very high at 30.5 points.",
+   "reason": "Strong team total of 30.5 points expected",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "13345",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Solid team total of 25.5 points",
    "evidence": [
     "lines.team_total"
    ]
@@ -15,9 +24,8 @@
    "yahoo_id": "8167",
    "color": "green",
    "factor": "lines",
-   "reason": "Heavy favorite with a solid 28.0 team total.",
+   "reason": "Favorable team total of 28.0 points",
    "evidence": [
-    "lines.spread",
     "lines.team_total"
    ]
   },
@@ -25,9 +33,17 @@
    "yahoo_id": "9501",
    "color": "red",
    "factor": "lines",
-   "reason": "Big underdog with a low team total of 14.0.",
+   "reason": "Low team total of 14.0 points",
    "evidence": [
-    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "11563",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Strong team total of 25.5 points",
+   "evidence": [
     "lines.team_total"
    ]
   },
@@ -35,7 +51,7 @@
    "yahoo_id": "13301",
    "color": "red",
    "factor": "injury",
-   "reason": "Listed as out with a knee injury.",
+   "reason": "Out due to knee injury",
    "evidence": [
     "injury.status",
     "injury.body_part"

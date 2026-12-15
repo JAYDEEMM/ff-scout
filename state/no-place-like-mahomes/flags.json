@@ -6,9 +6,8 @@
    "yahoo_id": "3163",
    "color": "red",
    "factor": "matchup",
-   "reason": "Facing a defense allowing only 10.0 points per game to quarterbacks.",
+   "reason": "Facing a tough defense ranked 32nd against the position.",
    "evidence": [
-    "matchup.pts_allowed_avg",
     "matchup.def_rank_vs_pos"
    ]
   },
@@ -16,46 +15,116 @@
    "yahoo_id": "8151",
    "color": "green",
    "factor": "lines",
-   "reason": "Team is a heavy 10.5-point favorite, which favors positive game script for RBs.",
+   "reason": "Heavy favorites with a strong team total.",
    "evidence": [
-    "lines.spread"
+    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "3198",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Underdogs with a low team total.",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "8148",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Difficult matchup against the 30th ranked defense.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
    "yahoo_id": "10229",
    "color": "green",
    "factor": "matchup",
-   "reason": "Favorable matchup against a defense giving up 36.1 points per game to WRs.",
+   "reason": "Favorable matchup against a defense allowing high points.",
    "evidence": [
-    "matchup.pts_allowed_avg",
-    "matchup.def_rank_vs_pos"
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "13294",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Large underdogs with a very low team total.",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "1466",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Strong favorites with a high team total.",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "9484",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out with a knee injury.",
+   "reason": "Listed as out with a knee injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "5189",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Massive team total in a dome game.",
+   "evidence": [
+    "lines.team_total",
+    "weather"
+   ]
+  },
+  {
+   "yahoo_id": "BUF",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Solid team total as favorites.",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "4037",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out with a shoulder injury.",
+   "reason": "Out with a shoulder injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
    ]
   },
   {
+   "yahoo_id": "13337",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Heavy home favorites with a solid team total.",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
    "yahoo_id": "NE",
    "color": "red",
    "factor": "lines",
-   "reason": "Heavy 10.5-point underdog with a low 14.0 team total.",
+   "reason": "Heavy underdogs with a low team total.",
    "evidence": [
     "lines.spread",
     "lines.team_total"
@@ -65,7 +134,7 @@
    "yahoo_id": "7567",
    "color": "red",
    "factor": "injury",
-   "reason": "Placed on injured reserve with a shoulder injury.",
+   "reason": "Placed on IR with a shoulder injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"

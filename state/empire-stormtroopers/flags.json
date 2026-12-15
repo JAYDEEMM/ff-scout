@@ -6,7 +6,7 @@
    "yahoo_id": "6770",
    "color": "red",
    "factor": "recent_return",
-   "reason": "Missed all of the last 4 games.",
+   "reason": "Missed all of the last four games.",
    "evidence": [
     "recent_return.games_missed_last_4"
    ]
@@ -18,6 +18,33 @@
    "reason": "High implied team total of 29.5 points.",
    "evidence": [
     "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "12507",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup against the 27th ranked defense against the position.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "12507",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Playing on short rest with only 4 rest days.",
+   "evidence": [
+    "travel.rest_days"
+   ]
+  },
+  {
+   "yahoo_id": "7525",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Difficult matchup facing defense ranked 31st against the position.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
@@ -33,7 +60,7 @@
    "yahoo_id": "9488",
    "color": "green",
    "factor": "matchup",
-   "reason": "Favorable matchup against defense allowing 39.0 points per game to WRs.",
+   "reason": "Great matchup against defense allowing 39.0 average points to the position.",
    "evidence": [
     "matchup.def_rank_vs_pos",
     "matchup.pts_allowed_avg"
@@ -43,7 +70,7 @@
    "yahoo_id": "9488",
    "color": "red",
    "factor": "travel",
-   "reason": "Long travel distance of 2,375 miles with a 3-hour time zone shift.",
+   "reason": "Long travel of 2,375 miles with a 3-hour time zone shift.",
    "evidence": [
     "travel.miles",
     "travel.tz_shift_hours"
@@ -53,16 +80,26 @@
    "yahoo_id": "4217",
    "color": "green",
    "factor": "lines",
-   "reason": "High implied team total of 30.5 points.",
+   "reason": "High implied team total of 30.5 as 10.5-point favorites.",
    "evidence": [
-    "lines.team_total"
+    "lines.team_total",
+    "lines.spread"
+   ]
+  },
+  {
+   "yahoo_id": "4217",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Playing on short rest with only 4 rest days.",
+   "evidence": [
+    "travel.rest_days"
    ]
   },
   {
    "yahoo_id": "4199",
    "color": "green",
    "factor": "travel",
-   "reason": "Enters game well-rested with 10 days of rest.",
+   "reason": "Enters game well-rested with 10 rest days.",
    "evidence": [
     "travel.rest_days"
    ]
@@ -81,28 +118,18 @@
    "yahoo_id": "12495",
    "color": "red",
    "factor": "weather",
-   "reason": "High wind speed of 17.8 mph.",
+   "reason": "High winds projected at 17.8 mph.",
    "evidence": [
     "weather.wind_mph"
-   ]
-  },
-  {
-   "yahoo_id": "12495",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Low implied team total of 14.5 points.",
-   "evidence": [
-    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "11565",
    "color": "red",
    "factor": "matchup",
-   "reason": "Tough matchup against defense allowing only 14.5 points per game to QBs.",
+   "reason": "Unfavorable matchup against 25th ranked defense vs position.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "matchup.def_rank_vs_pos"
    ]
   }
  ],

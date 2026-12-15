@@ -6,30 +6,29 @@
    "yahoo_id": "1166",
    "color": "green",
    "factor": "matchup",
-   "reason": "Great matchup against a defense allowing many points to the position.",
+   "reason": "Faces a favorable matchup against DET.",
    "evidence": [
     "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "game.opponent"
    ]
   },
   {
    "yahoo_id": "7547",
    "color": "green",
    "factor": "matchup",
-   "reason": "Favorable matchup versus weak secondary.",
+   "reason": "Faces a soft defensive matchup vs MIN.",
    "evidence": [
     "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "game.opponent"
    ]
   },
   {
-   "yahoo_id": "5001",
+   "yahoo_id": "3214",
    "color": "red",
-   "factor": "matchup",
-   "reason": "Tough matchup against stingy defense.",
+   "factor": "weather",
+   "reason": "High wind speeds of 19.2 mph expected.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "weather.wind_mph"
    ]
   },
   {
@@ -40,6 +39,15 @@
    "evidence": [
     "injury.status",
     "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "421",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total of 27.5 points.",
+   "evidence": [
+    "lines.team_total"
    ]
   }
  ],

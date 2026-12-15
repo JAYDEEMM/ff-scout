@@ -1,0 +1,125 @@
+{
+ "week": 15,
+ "date": "2026-12-15",
+ "flags": [
+  {
+   "yahoo_id": "4984",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Buffalo has a high implied team total of 29.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "7594",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against Cincinnati's 24th-ranked defense.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "7594",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Carolina has a strong implied team total of 26.0 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "12534",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Chicago has a high implied team total of 27.0 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "5846",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Recently missed 4 games.",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "9997",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against Pittsburgh's 23rd-ranked defense.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "5844",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against Detroit's 1st-ranked defense.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "5844",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Recently missed 4 games.",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "7839",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Cincinnati has a high implied team total of 29.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "9753",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Seattle is heavily favored by 11.5 points.",
+   "evidence": [
+    "lines.spread"
+   ]
+  },
+  {
+   "yahoo_id": "9753",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Long travel distance of 2375 miles across 3 time zones.",
+   "evidence": [
+    "travel.miles",
+    "travel.tz_shift_hours"
+   ]
+  },
+  {
+   "yahoo_id": "9224",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Cincinnati has a high implied team total of 29.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "6130",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Recently missed 4 games.",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  }
+ ],
+ "baseline": []
+}
