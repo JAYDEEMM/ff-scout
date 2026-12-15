@@ -38,7 +38,7 @@ A daily scouting report for the owner's Yahoo fantasy football team, read on a p
 
 ## Change after approval (2026-12-15)
 
-The owner has no Anthropic API key and uses Google AI Studio's free Gemini key instead. "Claude" below now means the flag-writing model, Gemini (`gemini-flash-latest` by default, set by `GEMINI_MODEL`), with JSON-schema structured output. Same rules: it sees only the gathered facts and every flag must cite them. On the free tier Google may use prompts to improve its products; the prompts are player facts only.
+The owner has no Anthropic API key and uses Google AI Studio's free Gemini key instead. "Claude" below now means the flag-writing model, Gemini (`gemini-3.5-flash` by default, set by `GEMINI_MODEL`), with JSON-schema structured output. Same rules: it sees only the gathered facts and every flag must cite them. On the free tier Google may use prompts to improve its products; the prompts are player facts only.
 
 ## Approaches considered
 

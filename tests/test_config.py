@@ -15,7 +15,7 @@ REQUIRED = {
 
 def test_load_config_defaults_tz():
     cfg = load_config({**REQUIRED})
-    assert cfg.tz == "America/Chicago" and cfg.odds_api_key is None and cfg.gemini_model == "gemini-flash-latest"
+    assert cfg.tz == "America/Chicago" and cfg.odds_api_key is None and cfg.gemini_model == "gemini-3.5-flash"
 
 
 def test_load_config_model_override():

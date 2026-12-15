@@ -92,3 +92,17 @@ def test_garbled_json_falls_back():
 
 def test_nothing_upcoming_skips_api():
     assert request_flags(RaisingClient(), [PLAYED_FACT]) == []
+
+
+def test_busy_model_falls_back_to_next():
+    tried = []
+
+    class Busy(RecordingClient):
+        def generate_content(self, **kw):
+            tried.append(kw["model"])
+            if kw["model"] == "first":
+                raise RuntimeError("503 UNAVAILABLE")
+            return super().generate_content(**kw)
+
+    assert flags_for(Busy([flag()]), FACTS, model="first") == [flag()]
+    assert tried == ["first", flags_mod.FALLBACK_MODEL] and flags_mod.last_error is None

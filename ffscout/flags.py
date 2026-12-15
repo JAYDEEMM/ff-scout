@@ -1,6 +1,7 @@
 import json
 
-DEFAULT_MODEL = "gemini-flash-latest"
+DEFAULT_MODEL = "gemini-3.5-flash"
+FALLBACK_MODEL = "gemini-3.5-flash-lite"  # tried when the main model is busy (503) or missing
 FACTORS = ["matchup", "injury", "recent_return", "weather", "travel", "bye", "lines", "teammates"]
 COLORS = ["red", "green"]
 MAX_REASON = 90
@@ -64,9 +65,12 @@ def bye_flags(facts: list[dict]) -> list[dict]:
 def flags_for(client, facts: list[dict], model: str = DEFAULT_MODEL) -> list[dict]:
     global last_error
     last_error = None
-    try:
-        found = validate(request_flags(client, facts, model), facts)
-    except Exception as e:
-        last_error = f"AI flags unavailable: {e}"
-        found = []
+    found = []
+    for m in dict.fromkeys([model, FALLBACK_MODEL]):
+        try:
+            found = validate(request_flags(client, facts, m), facts)
+            last_error = None
+            break
+        except Exception as e:
+            last_error = f"AI flags unavailable: {e}"
     return found + bye_flags(facts)

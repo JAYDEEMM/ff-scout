@@ -49,7 +49,7 @@ def test_parse_flex_slot_kept():
 def test_pool_excludes_roster_and_ranks_by_projection():
     roster = parse_roster("RB Christian McCaffrey", PLAYERS)
     proj = {"4034": {"pts_ppr": 20}, "102": {"pts_ppr": 9}, "100": {"pts_ppr": 15}, "KC": {"pts_ppr": 7}}
-    pool = pool_from_sleeper(PLAYERS, roster, proj, "ppr", per_pos=1)
+    pool = pool_from_sleeper(PLAYERS, roster, proj, "ppr", per_pos=1, likely_rostered={})
     assert [p["name"] for p in pool if p["pos"] == "RB"] == ["Isiah Pacheco"]  # McCaffrey is rostered
     assert ("DEF", "KC Defense") in {(p["pos"], p["name"]) for p in pool}
     assert all(p["owner"] == "check" and p["slot"] is None for p in pool)
@@ -65,3 +65,10 @@ def test_current_week_mid_week():
 
 def test_current_week_after_monday_game():
     assert current_week(SCHED, 2026, datetime(2026, 12, 22, 12, tzinfo=timezone.utc)) == 16
+
+
+def test_pool_skips_players_likely_rostered_elsewhere():
+    proj = {"100": {"pts_ppr": 15}, "102": {"pts_ppr": 9}, "101": {"pts_ppr": 1}}
+    pool = pool_from_sleeper(PLAYERS, [], proj, "ppr", per_pos=5, likely_rostered={"RB": 1})
+    rbs = [p["name"] for p in pool if p["pos"] == "RB"]
+    assert "Isiah Pacheco" not in rbs and rbs[0] == "KC Backup RB"

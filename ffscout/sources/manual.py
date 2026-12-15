@@ -49,8 +49,15 @@ def parse_roster(text: str, players: dict) -> list[dict]:
     return out
 
 
-def pool_from_sleeper(players: dict, roster: list[dict], projections: dict, scoring: str, per_pos: int = 25) -> list[dict]:
-    # shortcut: without Yahoo we can't see who is free in the league, so the pool is "everyone not on your roster"
+# shortcut: rough count of players at each position already rostered in a ~12-team league; replace with real
+# Yahoo free agents once the app is approved.
+LIKELY_ROSTERED = {"QB": 14, "RB": 30, "WR": 40, "TE": 14, "K": 12, "DEF": 12}
+
+
+def pool_from_sleeper(players: dict, roster: list[dict], projections: dict, scoring: str, per_pos: int = 25,
+                      likely_rostered: dict | None = None) -> list[dict]:
+    """Best players not on your roster, after skipping the top ones per position that are surely rostered elsewhere."""
+    skip = LIKELY_ROSTERED if likely_rostered is None else likely_rostered
     taken = {(r["name"], r["nfl_team"], r["pos"]) for r in roster}
     cands = [_entry(p["player_id"], p["full_name"], p["position"], t, None, "check")
              for p in players.values() if p.get("position") in FANTASY_POS and p.get("full_name") and (t := _team(p))]
@@ -60,7 +67,8 @@ def pool_from_sleeper(players: dict, roster: list[dict], projections: dict, scor
     for pos in (*FANTASY_POS, "DEF"):
         ranked = sorted((c for c in cands if c["pos"] == pos and (c["name"], c["nfl_team"], pos) not in taken),
                         key=lambda c: -(projection(projections.get(c["yahoo_id"], {}), scoring) or 0))
-        out += ranked[:per_pos]
+        n = skip.get(pos, 0)
+        out += ranked[n:n + per_pos]
     return out
 
 

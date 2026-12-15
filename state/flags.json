@@ -1,0 +1,85 @@
+{
+ "week": 15,
+ "date": "2026-12-15",
+ "flags": [
+  {
+   "yahoo_id": "3163",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup against a defense allowing just 10.0 points per game to QBs.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "8151",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Heavy 10.5-point favorite setup favors a run-heavy game script.",
+   "evidence": [
+    "lines.spread"
+   ]
+  },
+  {
+   "yahoo_id": "10229",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against a defense allowing 36.1 points per game to receivers.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "13294",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Low 14.0 implied team total limits scoring upside.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "1466",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup against a defense allowing just 10.4 points per game to tight ends.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "9484",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Ruled out for this game with a knee injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "4037",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Ruled out for this game with a shoulder injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "7567",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Placed on IR with a shoulder injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": []
+}

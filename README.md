@@ -5,7 +5,7 @@ A daily, phone-friendly scouting page for a Yahoo fantasy football team: red/gre
 ## Setup
 
 1. **Yahoo app** at developer.yahoo.com/apps/create: Redirect URI `https://localhost:8080`, OAuth Client Type *Confidential Client*, API Permissions *Fantasy Sports → Read*.
-2. `cp .env.example .env` and fill in `LEAGUE_ID` (the number in your league URL), `YAHOO_CLIENT_ID`, `YAHOO_CLIENT_SECRET`, `GEMINI_API_KEY` (free at aistudio.google.com → Get API key), and optionally `ODDS_API_KEY` (free at the-odds-api.com), `TZ`, and `GEMINI_MODEL` (default `gemini-flash-latest`).
+2. `cp .env.example .env` and fill in `LEAGUE_ID` (the number in your league URL), `YAHOO_CLIENT_ID`, `YAHOO_CLIENT_SECRET`, `GEMINI_API_KEY` (free at aistudio.google.com → Get API key), and optionally `ODDS_API_KEY` (free at the-odds-api.com), `TZ`, and `GEMINI_MODEL` (default `gemini-3.5-flash`).
 3. Install: `uv venv --python 3.12 && uv pip install -e '.[dev]'`
 4. Sign in to Yahoo once: `.venv/bin/python scripts/yahoo_auth.py` (writes `YAHOO_REFRESH_TOKEN` to `.env`).
 5. Try it: `.venv/bin/python -m ffscout.main --force`, then open `site/index.html`.

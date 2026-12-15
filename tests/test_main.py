@@ -141,6 +141,7 @@ def test_claude_failure_does_not_overwrite_flag_state(env, monkeypatch, tmp_path
 
 
 def test_yahoo_refused_uses_roster_file(env, monkeypatch, tmp_path):
+    monkeypatch.setattr(m.manual, "LIKELY_ROSTERED", {})
     monkeypatch.setattr(m.yahoo, "connect", lambda cfg, path: (_ for _ in ()).throw(RuntimeError("403 not authorized")))
     roster = tmp_path / "roster.txt"
     roster.write_text("WR KC WR\n")
