@@ -26,14 +26,14 @@ jobs:
       - run: pip install .
       - name: Build page
         env:
-          LEAGUE_ID: ${{ vars.LEAGUE_ID }}
-          TZ: ${{ vars.TZ }}
+          LEAGUE_ID: ${{ secrets.LEAGUE_ID }}
+          TZ: ${{ secrets.TZ }}
           YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
           YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
           YAHOO_REFRESH_TOKEN: ${{ secrets.YAHOO_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          SCORING: ${{ vars.SCORING }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          SCORING: ${{ secrets.SCORING }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python -m ffscout.main ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
       - name: Check for new page

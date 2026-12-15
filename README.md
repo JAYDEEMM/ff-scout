@@ -20,9 +20,7 @@ players not on your roster, labelled "Check availability", since the app can't s
 ## Running it daily (GitHub)
 
 1. Push this repo to a **public** GitHub repo.
-2. Settings → Secrets and variables → Actions:
-   - Secrets: `YAHOO_CLIENT_ID`, `YAHOO_CLIENT_SECRET`, `YAHOO_REFRESH_TOKEN`, `GEMINI_API_KEY`, `ODDS_API_KEY`
-   - Variables: `LEAGUE_ID`, `TZ` (and `GEMINI_MODEL` only to override the default)
+2. Upload every setting in `.env` as encrypted GitHub secrets: `gh secret set -f .env -R <you>/ff-scout`
 3. Settings → Pages → Source: **GitHub Actions**.
 4. Actions → scout → Run workflow. The page appears at `https://<you>.github.io/ff-scout/`. Bookmark it on your phone.
 
