@@ -112,6 +112,7 @@ nav label{flex:1;text-align:center;padding:8px 0;border-radius:6px;color:#c6d0e0
 
 /* league picker on team pages */
 .lg{display:flex;gap:8px;align-items:center;padding:8px 8px 0;background:#0d1d36}
+.lg .mk{flex:none;border-radius:50%;background:#fff}
 .lg a{color:#fff;font:600 14px system-ui;padding:6px 4px}
 .lg select{flex:1;min-width:0;font:600 14px system-ui;padding:6px;border-radius:6px;border:0}
 
@@ -411,8 +412,8 @@ def render(roster: list[dict], flags: list[dict], reps: dict, changes: list[dict
     views = "".join(f'<section class="view {k}" id="view-{k}">{fn(ctx)}</section>'
                     for k, fn in (("a", _wristband), ("b", _gridiron), ("c", _broadcast)))
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>ff-scout</title>'
-            f'<link rel="preconnect" href="https://fonts.googleapis.com"><link href="{FONTS}" rel="stylesheet">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>Moneyball Analytics</title>'
+            f'{_icons("../" if league else "")}<link rel="preconnect" href="https://fonts.googleapis.com"><link href="{FONTS}" rel="stylesheet">'
             f'<style>{CSS}</style></head><body>{_picker(league)}{_ask(league, ask_url)}{tabs}<nav aria-label="Layout">{nav}</nav>{views}{SCRIPT}'
             f'</body></html>')
 
@@ -463,16 +464,22 @@ def _ask(league: dict | None, ask_url: str | None) -> str:
             f'<div class="ans" hidden aria-live="polite"></div>{ASK_JS}')
 
 
+def _icons(base: str) -> str:
+    return f'<link rel="icon" href="{base}favicon.png"><link rel="apple-touch-icon" href="{base}logo-mark.png">'
+
+
 def _picker(league: dict | None) -> str:
     if not league:
         return ""
-    return (f'<div class="lg"><a href="../">League</a><select aria-label="Team" '
+    return (f'<div class="lg"><img class="mk" src="../logo-mark.png" alt="Moneyball Analytics" width="32" height="32">'
+            f'<a href="../">League</a><select aria-label="Team" '
             f'onchange="{TEAM_JS.format(base="../")}">{_options(league["teams"], league["current"])}</select></div>')
 
 
 LEAGUE_CSS = """
 *{box-sizing:border-box}body{margin:0;background:#EEF1F6;color:#0B2A5B;font:15px/1.4 'Public Sans',system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding-bottom:40px}
+.brand{background:#fff;text-align:center;padding:14px 16px 6px}.brand img{width:200px;height:auto}
 header{background:#0B2A5B;color:#fff;padding:18px 16px 16px}
 h1{font:900 34px/0.95 'Big Shoulders Display',system-ui;margin:0}header p{margin:6px 0 0;opacity:.8;font-size:14px}
 .pick{padding:14px 16px;background:#fff;border-bottom:3px solid #FFC72C}
@@ -503,9 +510,10 @@ def render_league(rows: list[dict], *, generated_at: datetime, tz: str) -> str:
                 "a.textContent='Open '+n[s];a.style.display='block'}})();</script>")
     teams = [(r["name"], r["slug"]) for r in rows]
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>ff-scout league</title>'
-            f'<link rel="preconnect" href="https://fonts.googleapis.com"><link href="{FONTS}" rel="stylesheet">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>Moneyball Analytics league</title>'
+            f'{_icons("")}<link rel="preconnect" href="https://fonts.googleapis.com"><link href="{FONTS}" rel="stylesheet">'
             f'<style>{LEAGUE_CSS}</style></head><body><main>'
+            f'<div class="brand"><img src="logo.jpg" alt="Moneyball Analytics" width="480" height="420"></div>'
             f'<header><h1>Your league this week</h1><p>Updated {e(_local(generated_at, tz))}</p></header>'
             f'<div class="pick"><label for="team">Pick your team</label><select id="team" '
             f'onchange="{TEAM_JS.format(base="")}"><option value="" disabled selected>Choose a team</option>'

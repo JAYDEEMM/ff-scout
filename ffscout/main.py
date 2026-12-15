@@ -19,6 +19,7 @@ from ffscout.teams import stadium
 POOL_SEND_PER_POS = 8
 # shortcut: Gemini's free tier allows only a few calls a minute; pausing between teams keeps a full league run
 # (about two calls per team) under it. Drop it on a paid key.
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
 TEAM_PAUSE_S = 15
 
 
@@ -305,6 +306,8 @@ def run_league(cfg: Config, *, force: bool, league_path: Path, out_dir: Path, st
         summary = json.loads(p.read_text()) if p.exists() else {"moves": None, "flagged": None, "win": None}
         rows.append({"name": t["name"], "slug": t["slug"], "opp": t["opp"], "mine": t["mine"], **summary})
     (out_dir / "index.html").write_text(render.render_league(rows, generated_at=now, tz=cfg.tz))
+    for f in ASSETS.iterdir():  # logo and icons, shared by every page
+        shutil.copy(f, out_dir / f.name)
     print(f"Wrote league page for {len(teams)} teams")
     return status
 

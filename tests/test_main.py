@@ -262,3 +262,10 @@ def test_league_run_publishes_team_data_for_the_ask_bar(env, tmp_path):
     assert [p["name"] for p in d["roster"]] == ["KC WR"] and d["roster"][0]["flags"][0]["reason"] == "Questionable (ankle)"
     assert d["opponent"]["name"] == "Beta" and d["opponent"]["starters"][0]["name"] == "DEN WR"
     assert isinstance(d["moves"], list) and "free_agents" in d and "DEN WR" not in json.dumps(d["free_agents"])
+
+
+def test_league_run_publishes_the_logo_files(env, tmp_path):
+    m.run_league(CFG, force=True, league_path=league_dir(tmp_path), out_dir=tmp_path / "site",
+                 state_dir=tmp_path / "state", now=NOW)
+    for name in ("logo.jpg", "logo-mark.png", "favicon.png"):
+        assert (tmp_path / "site" / name).stat().st_size > 0

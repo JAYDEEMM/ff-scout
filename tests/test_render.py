@@ -155,3 +155,14 @@ def test_ask_bar_only_with_worker_address_and_team():
     assert 'class="ask"' in h and 'data-url="https://ask.test/"' in h and 'data-team="alpha"' in h
     assert h.index('class="ask"') < h.index('id="tab-a"')
     assert 'class="ask"' not in render(**case(league=lg)) and 'class="ask"' not in render(**case(ask_url="https://ask.test/"))
+
+
+def test_logo_on_league_page_and_team_pages():
+    from ffscout.render import render_league
+    rows = [{"name": "Alpha", "slug": "alpha", "opp": None, "moves": 0, "flagged": 0, "win": None, "mine": True}]
+    lg = render_league(rows, generated_at=datetime(2026, 12, 18, 13, 5, tzinfo=timezone.utc), tz="America/Chicago")
+    assert '<img src="logo.jpg" alt="Moneyball Analytics"' in lg and 'href="favicon.png"' in lg
+    assert "<title>Moneyball Analytics" in lg
+    team = render(**case(league={"teams": [("Alpha", "alpha")], "current": "alpha"}))
+    assert 'src="../logo-mark.png"' in team and 'href="../favicon.png"' in team
+    assert 'href="favicon.png"' in render(**case())  # single-team page sits next to the assets
