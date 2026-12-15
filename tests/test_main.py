@@ -88,9 +88,9 @@ def test_run_survives_weather_down(env, monkeypatch, tmp_path):
     assert "Weather unavailable" in (tmp_path / "index.html").read_text()
 
 
-def test_run_yahoo_down_writes_nothing(env, monkeypatch, tmp_path):
+def test_run_yahoo_down_without_roster_file_writes_nothing(env, monkeypatch, tmp_path):
     monkeypatch.setattr(m.yahoo, "connect", lambda cfg, path: (_ for _ in ()).throw(RuntimeError("401")))
-    assert m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW) != 0
+    assert m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW, roster_path=tmp_path / "none.txt") != 0
     assert not (tmp_path / "index.html").exists()
 
 
@@ -138,3 +138,20 @@ def test_claude_failure_does_not_overwrite_flag_state(env, monkeypatch, tmp_path
     monkeypatch.setattr(m, "make_client", lambda cfg: NS(models=NS(generate_content=lambda **kw: (_ for _ in ()).throw(RuntimeError("down")))))
     m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW)
     assert json.loads((tmp_path / "flags.json").read_text())["flags"] == [OLD_WIND]
+
+
+def test_yahoo_refused_uses_roster_file(env, monkeypatch, tmp_path):
+    monkeypatch.setattr(m.yahoo, "connect", lambda cfg, path: (_ for _ in ()).throw(RuntimeError("403 not authorized")))
+    roster = tmp_path / "roster.txt"
+    roster.write_text("WR KC WR\n")
+    assert m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW, roster_path=roster) == 0
+    h = (tmp_path / "index.html").read_text()
+    assert "Yahoo is not connected" in h and "Check availability" in h and "DEN WR" in h
+
+
+def test_bad_roster_file_keeps_previous_page(env, monkeypatch, tmp_path):
+    monkeypatch.setattr(m.yahoo, "connect", lambda cfg, path: (_ for _ in ()).throw(RuntimeError("403")))
+    roster = tmp_path / "roster.txt"
+    roster.write_text("WR Nobody Real\n")
+    assert m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW, roster_path=roster) == 1
+    assert not (tmp_path / "index.html").exists()

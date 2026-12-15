@@ -17,6 +17,7 @@ class Config:
     gemini_api_key: str
     odds_api_key: str | None
     gemini_model: str = "gemini-flash-latest"
+    scoring: str = "half"  # used only when Yahoo is unavailable: ppr, half or std
 
 
 def read_dotenv(path: Path = Path(".env")) -> dict[str, str]:
@@ -46,6 +47,7 @@ def load_config(env: Mapping[str, str] | None = None) -> Config:
         gemini_api_key=env["GEMINI_API_KEY"],
         odds_api_key=env.get("ODDS_API_KEY") or None,
         gemini_model=env.get("GEMINI_MODEL") or "gemini-flash-latest",
+        scoring=(env.get("SCORING") or "half").lower(),
     )
 
 

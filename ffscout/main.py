@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from ffscout import diff, flags, render, score
 from ffscout.config import Config, load_config
 from ffscout.facts import build_facts
-from ffscout.sources import nflverse, odds, sleeper, weather, yahoo
+from ffscout.sources import manual, nflverse, odds, sleeper, weather, yahoo
 from ffscout.teams import stadium
 
 POOL_SEND_PER_POS = 8
@@ -47,7 +47,8 @@ def _try(label: str, unavailable: list[str], fn, *args):
         return None
 
 
-def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: datetime | None = None) -> int:
+def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: datetime | None = None,
+        roster_path: Path = Path("roster.txt")) -> int:
     now = now or datetime.now(timezone.utc)
     season = now.year if now.month >= 3 else now.year - 1
     try:
@@ -60,16 +61,32 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     if not force and not should_run(now, kickoffs, cfg.tz):
         print("Not a scheduled window; nothing to do.")
         return 0
+    unavailable, notes = [], []
     try:
         y = yahoo.fetch_all(yahoo.connect(cfg, Path("oauth2.json")))
     except Exception as e:
-        print(f"Yahoo failed, keeping previous page: {e}", file=sys.stderr)
-        return 1
-
-    week, unavailable = y["week"], []
-    games = nflverse.week_games(sched, season, week)
+        if not roster_path.exists():
+            print(f"Yahoo failed and there is no {roster_path}, keeping previous page: {e}", file=sys.stderr)
+            return 1
+        print(f"Yahoo failed, using {roster_path}: {e}", file=sys.stderr)
+        y = None
     players = _try("Injuries", unavailable, sleeper.fetch_players)
+    week = y["week"] if y else manual.current_week(sched, season, now)
     projections = _try("Projections", unavailable, sleeper.fetch_projections, season, week)
+    if y is None:
+        if players is None:
+            print("Roster file needs Sleeper's player list, which failed; keeping previous page.", file=sys.stderr)
+            return 1
+        try:
+            mine = manual.parse_roster(roster_path.read_text(), players)
+        except manual.RosterError as e:
+            print(f"{roster_path} {e}; keeping previous page.", file=sys.stderr)
+            return 1
+        y = {"roster": mine, "pool": manual.pool_from_sleeper(players, mine, projections or {}, cfg.scoring),
+             "scoring": cfg.scoring, "week": week}
+        notes.append(f"Yahoo is not connected, so this uses {roster_path.name}. Pickups are the best players "
+                     "not on your roster: check each is free in your league.")
+    games = nflverse.week_games(sched, season, week)
     stats = _try("Matchups", unavailable, nflverse.load_stats, season)
     lines = _try("Betting lines", unavailable, lambda: odds.team_lines(odds.fetch_odds(cfg.odds_api_key))) \
         if cfg.odds_api_key else None
@@ -129,7 +146,7 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     live = {f["yahoo_id"] for f in roster if f["game"]["status"] in ("upcoming", "bye")}
     changes = diff.changes([f for f in state["baseline"] if f["yahoo_id"] in live], roster_flags)
     html = render.render(roster, roster_flags, reps, changes, generated_at=now, tz=cfg.tz,
-                         unavailable=unavailable, error=error)
+                         unavailable=unavailable, error=error, notes=notes)
     (out_dir / "index.html").write_text(html)
     (state_dir / "facts.json").write_text(json.dumps(roster, indent=1))
     if error is None:  # a failed AI call would otherwise wipe the flags and show everything as gone, then new

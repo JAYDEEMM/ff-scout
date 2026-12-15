@@ -10,6 +10,13 @@ A daily, phone-friendly scouting page for a Yahoo fantasy football team: red/gre
 4. Sign in to Yahoo once: `.venv/bin/python scripts/yahoo_auth.py` (writes `YAHOO_REFRESH_TOKEN` to `.env`).
 5. Try it: `.venv/bin/python -m ffscout.main --force`, then open `site/index.html`.
 
+## If Yahoo refuses access (403 "not authorized")
+
+Since mid-2026 Yahoo reportedly only lets approved apps use the Fantasy API; apply at sports.yahoo.com/developer/access/.
+Until then, list your players in `roster.txt` (format explained at the top of that file) and set `SCORING` (`ppr`, `half` or `std`) in `.env`.
+The report tries Yahoo first on every run and uses `roster.txt` only when Yahoo fails. Pickups are then the best
+players not on your roster, labelled "Check availability", since the app can't see your league's free agents.
+
 ## Running it daily (GitHub)
 
 1. Push this repo to a **public** GitHub repo.

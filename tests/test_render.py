@@ -69,3 +69,9 @@ def test_played_marked():
 
 def test_viewport_meta():
     assert 'name="viewport"' in render(**case())
+
+
+def test_check_availability_label_and_notes():
+    reps = {"1": [{"facts": fact("7", "Maybe Free", slot=None, owner="check"), "score": 5.0}]}
+    h = render(**case(reps=reps, notes=["Yahoo is not connected"]))
+    assert "Check availability" in h and "Yahoo is not connected" in h

@@ -33,6 +33,7 @@ jobs:
           YAHOO_REFRESH_TOKEN: ${{ secrets.YAHOO_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          SCORING: ${{ vars.SCORING }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python -m ffscout.main ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
       - name: Check for new page

@@ -1,0 +1,11 @@
+# Your fantasy roster, used only while Yahoo isn't connected.
+# One player per line: SLOT then the player's name. Lines starting with # are ignored.
+# Slots: QB RB WR TE W/R/T K DEF for starters, BN for bench, IR for injured reserve.
+# If a name matches two NFL players, add the team after a comma:  WR Mike Williams, PIT
+# Defenses: DEF then the team code or name:  DEF KC
+#
+# QB Patrick Mahomes
+# RB Bijan Robinson
+# WR Ja'Marr Chase
+# BN Tucker Kraft
+# DEF KC

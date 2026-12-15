@@ -22,6 +22,9 @@ li.red:before{background:var(--red)}li.green:before{background:var(--green)}li.n
 """
 
 
+PICKUP_TAGS = {"FA": "Add now", "W": "Waivers", "check": "Check availability"}
+
+
 def _local(iso_or_dt, tz: str) -> str:
     dt = datetime.fromisoformat(iso_or_dt) if isinstance(iso_or_dt, str) else iso_or_dt
     return dt.astimezone(ZoneInfo(tz)).strftime("%a %-I:%M %p")
@@ -50,18 +53,18 @@ def _player(f: dict, flags: list[dict], reps: list[dict] | None, tz: str) -> str
         rows = "".join(
             f'<div class="rep"><span>{e(r["facts"]["name"])} <span class="meta">{e(r["facts"]["nfl_team"])} · '
             f'{r["score"]:.1f}</span></span><span class="tag">'
-            f'{"Add now" if r["facts"]["owner"] == "FA" else "Waivers"}</span></div>' for r in reps)
+            f'{PICKUP_TAGS.get(r["facts"]["owner"], "Waivers")}</span></div>' for r in reps)
         out.append(f'<div class="reps"><b>Pickups</b>{rows}</div>')
     return "".join(out) + "</div>"
 
 
 def render(roster: list[dict], flags: list[dict], reps: dict, changes: list[dict], *, generated_at: datetime,
-           tz: str, unavailable: list[str], error: str | None) -> str:
+           tz: str, unavailable: list[str], error: str | None, notes: list[str] = ()) -> str:
     by_id: dict[str, list[dict]] = {}
     for fl in flags:
         by_id.setdefault(fl["yahoo_id"], []).append(fl)
     names = {f["yahoo_id"]: f["name"] for f in roster}
-    notes = [f"{u} unavailable" for u in unavailable] + ([error] if error else [])
+    notes = list(notes) + [f"{u} unavailable" for u in unavailable] + ([error] if error else [])
     banner = f'<div class="banner">{"<br>".join(e(n) for n in notes)}</div>' if notes else ""
     if changes:
         ch = "<ul>" + "".join(
