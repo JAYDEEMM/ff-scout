@@ -48,7 +48,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add state/
           git diff --cached --quiet || git commit -m "state: update [skip ci]"
-          git push
+          git pull --rebase -q && git push  # a re-run or overlapping run may have pushed state first
       - if: steps.built.outputs.page == 'yes'
         uses: actions/upload-pages-artifact@v3
         with:
