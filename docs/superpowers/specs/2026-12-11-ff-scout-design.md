@@ -36,6 +36,10 @@ A daily scouting report for the owner's Yahoo fantasy football team, read on a p
 - Secrets (Yahoo client ID/secret, Yahoo refresh token, Anthropic API key) never committed: local `.env` (gitignored) and GitHub Actions encrypted secrets.
 - The owner registers the Yahoo developer app themselves (redirect URI `https://localhost:8080`, confidential client, Fantasy Sports read) and does the one-time OAuth sign-in.
 
+## Change after approval (2026-12-15)
+
+The owner has no Anthropic API key and uses Google AI Studio's free Gemini key instead. "Claude" below now means the flag-writing model, Gemini (`gemini-flash-latest` by default, set by `GEMINI_MODEL`), with JSON-schema structured output. Same rules: it sees only the gathered facts and every flag must cite them. On the free tier Google may use prompts to improve its products; the prompts are player facts only.
+
 ## Approaches considered
 
 - **A. Hand-written rules** (e.g. wind > 15 mph outdoors = red for QB/WR/K). Predictable, free, testable, but every factor needs a rule, fuzzy cases (first game back from injury) are hard, and it would be thin by the playoffs.

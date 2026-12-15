@@ -9,13 +9,17 @@ REQUIRED = {
     "YAHOO_CLIENT_ID": "cid",
     "YAHOO_CLIENT_SECRET": "csecret",
     "YAHOO_REFRESH_TOKEN": "rtok",
-    "ANTHROPIC_API_KEY": "akey",
+    "GEMINI_API_KEY": "gkey",
 }
 
 
 def test_load_config_defaults_tz():
     cfg = load_config({**REQUIRED})
-    assert cfg.tz == "America/Chicago" and cfg.odds_api_key is None
+    assert cfg.tz == "America/Chicago" and cfg.odds_api_key is None and cfg.gemini_model == "gemini-flash-latest"
+
+
+def test_load_config_model_override():
+    assert load_config({**REQUIRED, "GEMINI_MODEL": "gemini-x"}).gemini_model == "gemini-x"
 
 
 def test_load_config_missing_required_names_the_var():

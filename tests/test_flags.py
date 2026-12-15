@@ -16,19 +16,22 @@ def flag(**over):
     return {"yahoo_id": "1", "color": "red", "factor": "weather", "reason": "21 mph wind", "evidence": ["weather.wind_mph"], **over}
 
 
+import json
+
+
 class RecordingClient:
     def __init__(self, out=None):
         self.out, self.sent_text, self.kwargs = out or [], "", None
-        self.messages = self
+        self.models = self
 
-    def create(self, **kw):
+    def generate_content(self, **kw):
         self.kwargs = kw
-        self.sent_text = kw["messages"][0]["content"]
-        return NS(content=[NS(type="tool_use", input={"flags": self.out})])
+        self.sent_text = kw["contents"]
+        return NS(text=json.dumps({"flags": self.out}))
 
 
 class RaisingClient:
-    messages = NS(create=lambda **kw: (_ for _ in ()).throw(RuntimeError("api down")))
+    models = NS(generate_content=lambda **kw: (_ for _ in ()).throw(RuntimeError("api down")))
 
 
 def test_drops_unknown_player():
@@ -73,10 +76,18 @@ def test_only_upcoming_sent():
     assert "PLAYED" not in c.sent_text and "KC WR" in c.sent_text
 
 
-def test_forced_tool_call():
+def test_json_schema_output_and_model():
     c = RecordingClient([flag()])
-    assert flags_for(c, FACTS) == [flag()]
-    assert c.kwargs["tool_choice"] == {"type": "tool", "name": "report_flags"} and c.kwargs["model"] == "claude-sonnet-5-5"
+    assert flags_for(c, FACTS, model="gemini-x") == [flag()]
+    cfg = c.kwargs["config"]
+    assert c.kwargs["model"] == "gemini-x" and cfg.response_mime_type == "application/json"
+    assert cfg.response_json_schema["properties"]["flags"]["items"]["properties"]["factor"]["enum"][0] == "matchup"
+
+
+def test_garbled_json_falls_back():
+    c = RecordingClient()
+    c.generate_content = lambda **kw: NS(text="not json")
+    assert flags_for(c, [BYE_FACT, KC_FACT]) == bye_flags([BYE_FACT]) and "unavailable" in flags_mod.last_error
 
 
 def test_nothing_upcoming_skips_api():

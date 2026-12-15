@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping
 
-REQUIRED = ["LEAGUE_ID", "YAHOO_CLIENT_ID", "YAHOO_CLIENT_SECRET", "YAHOO_REFRESH_TOKEN", "ANTHROPIC_API_KEY"]
+REQUIRED = ["LEAGUE_ID", "YAHOO_CLIENT_ID", "YAHOO_CLIENT_SECRET", "YAHOO_REFRESH_TOKEN", "GEMINI_API_KEY"]
 
 
 @dataclass(frozen=True)
@@ -14,8 +14,9 @@ class Config:
     yahoo_client_id: str
     yahoo_client_secret: str
     yahoo_refresh_token: str
-    anthropic_api_key: str
+    gemini_api_key: str
     odds_api_key: str | None
+    gemini_model: str = "gemini-flash-latest"
 
 
 def read_dotenv(path: Path = Path(".env")) -> dict[str, str]:
@@ -42,8 +43,9 @@ def load_config(env: Mapping[str, str] | None = None) -> Config:
         yahoo_client_id=env["YAHOO_CLIENT_ID"],
         yahoo_client_secret=env["YAHOO_CLIENT_SECRET"],
         yahoo_refresh_token=env["YAHOO_REFRESH_TOKEN"],
-        anthropic_api_key=env["ANTHROPIC_API_KEY"],
+        gemini_api_key=env["GEMINI_API_KEY"],
         odds_api_key=env.get("ODDS_API_KEY") or None,
+        gemini_model=env.get("GEMINI_MODEL") or "gemini-flash-latest",
     )
 
 

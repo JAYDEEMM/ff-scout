@@ -9,7 +9,7 @@ import ffscout.main as m
 from ffscout.config import load_config
 
 CFG = load_config({"LEAGUE_ID": "1", "YAHOO_CLIENT_ID": "a", "YAHOO_CLIENT_SECRET": "b",
-                   "YAHOO_REFRESH_TOKEN": "c", "ANTHROPIC_API_KEY": "d"})
+                   "YAHOO_REFRESH_TOKEN": "c", "GEMINI_API_KEY": "d"})
 NOW = datetime(2026, 12, 18, 13, 10, tzinfo=timezone.utc)
 
 
@@ -48,15 +48,15 @@ SLEEPER = {"s1": {"player_id": "s1", "full_name": "KC WR", "team": "KC", "positi
 
 class FakeClient:
     def __init__(self):
-        self.messages = self
+        self.models = self
         self.calls = []
 
-    def create(self, **kw):
-        facts = json.loads(kw["messages"][0]["content"])
+    def generate_content(self, **kw):
+        facts = json.loads(kw["contents"])
         self.calls.append([f["yahoo_id"] for f in facts])
         out = [{"yahoo_id": f["yahoo_id"], "color": "red", "factor": "injury", "reason": "Questionable (ankle)",
                 "evidence": ["injury.status"]} for f in facts if f["owner"] == "me"]
-        return NS(content=[NS(type="tool_use", input={"flags": out})])
+        return NS(text=json.dumps({"flags": out}))
 
 
 @pytest.fixture
@@ -135,6 +135,6 @@ def test_played_players_flags_are_not_reported_gone(env, tmp_path):
 
 def test_claude_failure_does_not_overwrite_flag_state(env, monkeypatch, tmp_path):
     _state(tmp_path, date="2026-12-18", flags=[OLD_WIND])
-    monkeypatch.setattr(m, "make_client", lambda cfg: NS(messages=NS(create=lambda **kw: (_ for _ in ()).throw(RuntimeError("down")))))
+    monkeypatch.setattr(m, "make_client", lambda cfg: NS(models=NS(generate_content=lambda **kw: (_ for _ in ()).throw(RuntimeError("down")))))
     m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW)
     assert json.loads((tmp_path / "flags.json").read_text())["flags"] == [OLD_WIND]

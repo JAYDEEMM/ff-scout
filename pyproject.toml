@@ -7,7 +7,7 @@ dependencies = [
   "yahoo_fantasy_api",
   "yahoo_oauth",
   "nflreadpy",
-  "anthropic",
+  "google-genai",
 ]
 
 [project.optional-dependencies]

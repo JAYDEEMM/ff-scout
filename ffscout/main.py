@@ -34,8 +34,8 @@ def baseline_state(prev: dict | None, week: int, today: str, flags_now: list[dic
 
 
 def make_client(cfg: Config):
-    import anthropic
-    return anthropic.Anthropic(api_key=cfg.anthropic_api_key)
+    from google import genai
+    return genai.Client(api_key=cfg.gemini_api_key)
 
 
 def _try(label: str, unavailable: list[str], fn, *args):
@@ -105,18 +105,18 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     pool = build_facts(y["pool"], **common)
 
     client = make_client(cfg)
-    roster_flags = flags.flags_for(client, roster)
+    roster_flags = flags.flags_for(client, roster, cfg.gemini_model)
     error = flags.last_error
     red_positions = {f["pos"] for f in roster if f["slot"] not in score.BENCH_SLOTS and f["game"]["status"] == "upcoming"
                      and any(x["yahoo_id"] == f["yahoo_id"] and x["color"] == "red" for x in roster_flags)}
-    # Only flag pool players who could replace a red starter, to keep Claude cost to cents per run.
+    # Only flag pool players who could replace a red starter, to keep each run to two small AI calls.
     to_send = [p for pos in sorted(red_positions)
                for p in sorted((p for p in pool if p["pos"] == pos and p["game"]["status"] == "upcoming"),
                                key=lambda p: -(p["projection"] or 0))[:POOL_SEND_PER_POS]]
     pool_flags = []
     if to_send:
         try:
-            pool_flags = flags.validate(flags.request_flags(client, to_send), to_send)
+            pool_flags = flags.validate(flags.request_flags(client, to_send, cfg.gemini_model), to_send)
         except Exception as e:
             print(f"Pool flags failed: {e}", file=sys.stderr)
     reps = score.replacements(roster, pool, roster_flags + pool_flags)
@@ -132,7 +132,7 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
                          unavailable=unavailable, error=error)
     (out_dir / "index.html").write_text(html)
     (state_dir / "facts.json").write_text(json.dumps(roster, indent=1))
-    if error is None:  # a failed Claude call would otherwise wipe the flags and show everything as gone, then new
+    if error is None:  # a failed AI call would otherwise wipe the flags and show everything as gone, then new
         prev_path.write_text(json.dumps(state, indent=1))
     print(f"Wrote {out_dir / 'index.html'}: {len(roster)} players, {len(roster_flags)} flags, week {week}")
     return 0
