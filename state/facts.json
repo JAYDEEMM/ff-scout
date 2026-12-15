@@ -66,7 +66,7 @@
    "pts_allowed_avg": 22.1
   },
   "weather": {
-   "wind_mph": 20.6,
+   "wind_mph": 20.0,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 56.7
@@ -114,7 +114,7 @@
    "pts_allowed_avg": 21.6
   },
   "weather": {
-   "wind_mph": 8.4,
+   "wind_mph": 9.3,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 41.2
@@ -205,7 +205,7 @@
    "pts_allowed_avg": 36.1
   },
   "weather": {
-   "wind_mph": 20.6,
+   "wind_mph": 20.0,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 56.7
@@ -301,7 +301,7 @@
    "pts_allowed_avg": 10.4
   },
   "weather": {
-   "wind_mph": 20.6,
+   "wind_mph": 20.0,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 56.7
@@ -349,7 +349,7 @@
    "pts_allowed_avg": 13.6
   },
   "weather": {
-   "wind_mph": 17.9,
+   "wind_mph": 17.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 40.9
@@ -427,7 +427,7 @@
   "projection": 6.18,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 4.2,
+   "wind_mph": 2.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 27.2
@@ -475,7 +475,7 @@
    "pts_allowed_avg": 30.7
   },
   "weather": {
-   "wind_mph": 9.0,
+   "wind_mph": 8.5,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 53.4
@@ -523,7 +523,7 @@
    "pts_allowed_avg": 22.1
   },
   "weather": {
-   "wind_mph": 20.6,
+   "wind_mph": 20.0,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 56.7
@@ -567,11 +567,11 @@
   "teammates_out": [],
   "projection": 19.8,
   "matchup": {
-   "def_rank_vs_pos": 11,
+   "def_rank_vs_pos": 12,
    "pts_allowed_avg": 17.7
   },
   "weather": {
-   "wind_mph": 8.7,
+   "wind_mph": 9.0,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 43.8
@@ -616,7 +616,7 @@
   "projection": 9.83,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 4.1,
+   "wind_mph": 4.5,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 48.9
@@ -654,7 +654,7 @@
   "projection": 4.9,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 20.6,
+   "wind_mph": 20.0,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 56.7
@@ -702,7 +702,7 @@
    "pts_allowed_avg": 27.7
   },
   "weather": {
-   "wind_mph": 9.0,
+   "wind_mph": 8.5,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 53.4

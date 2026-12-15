@@ -6,7 +6,7 @@
    "yahoo_id": "3163",
    "color": "red",
    "factor": "matchup",
-   "reason": "Tough matchup against a defense allowing just 10.0 points per game to QBs.",
+   "reason": "Tough matchup against a defense giving up just 10.0 points per game to QBs.",
    "evidence": [
     "matchup.def_rank_vs_pos",
     "matchup.pts_allowed_avg"
@@ -16,7 +16,7 @@
    "yahoo_id": "8151",
    "color": "green",
    "factor": "lines",
-   "reason": "Heavy 10.5-point favorite setup favors a run-heavy game script.",
+   "reason": "Large 10.5-point favorite status favors a heavy rushing game script.",
    "evidence": [
     "lines.spread"
    ]
@@ -25,7 +25,7 @@
    "yahoo_id": "10229",
    "color": "green",
    "factor": "matchup",
-   "reason": "Favorable matchup against a defense allowing 36.1 points per game to receivers.",
+   "reason": "Favorable matchup against a defense allowing 36.1 points per game to WRs.",
    "evidence": [
     "matchup.def_rank_vs_pos",
     "matchup.pts_allowed_avg"
@@ -35,36 +35,35 @@
    "yahoo_id": "13294",
    "color": "red",
    "factor": "lines",
-   "reason": "Low 14.0 implied team total limits scoring upside.",
+   "reason": "Low team projected total of 14.0 points limits scoring upside.",
    "evidence": [
     "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "1466",
-   "color": "red",
-   "factor": "matchup",
-   "reason": "Tough matchup against a defense allowing just 10.4 points per game to tight ends.",
-   "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
    ]
   },
   {
    "yahoo_id": "9484",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out for this game with a knee injury.",
+   "reason": "Ruled out with a knee injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
    ]
   },
   {
+   "yahoo_id": "5189",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team projected total of 30.5 points offers plenty of kicking chances.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
    "yahoo_id": "4037",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out for this game with a shoulder injury.",
+   "reason": "Ruled out with a shoulder injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -74,7 +73,7 @@
    "yahoo_id": "7567",
    "color": "red",
    "factor": "injury",
-   "reason": "Placed on IR with a shoulder injury.",
+   "reason": "Placed on injured reserve with a shoulder injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"

@@ -7,7 +7,8 @@ KICK = "2026-12-20T18:00:00+00:00"
 
 def fact(yid, name, pos="WR", slot="WR", owner="me", status="upcoming"):
     g = {"status": status} if status == "bye" else {"status": status, "opponent": "DEN", "home": True, "kickoff_utc": KICK}
-    return {"yahoo_id": yid, "name": name, "pos": pos, "nfl_team": "KC", "slot": slot, "owner": owner, "game": g}
+    return {"yahoo_id": yid, "name": name, "pos": pos, "nfl_team": "KC", "slot": slot, "owner": owner, "game": g,
+            "projection": None, "injury": "unavailable"}
 
 
 RED = {"yahoo_id": "1", "color": "red", "factor": "weather", "reason": "21 mph wind", "evidence": ["weather.wind_mph"]}
@@ -30,10 +31,33 @@ def test_red_starter_shows_pickups():
     assert "Pickups" in h and "Waiver Pickup" in h and "Waivers" in h and "Add now" in h
 
 
-def test_flags_and_sections_in_order():
+def view(h, name):
+    start = h.index(f'id="view-{name}"')
+    return h[start:h.index("</section>", start)]
+
+
+def test_three_tabs_and_views():
     h = render(**case())
-    assert h.index("Starters") < h.index("Bench") < h.index("IR")
-    assert "21 mph wind" in h and "Faces #31 run D" in h
+    for name, label in (("a", "Wristband"), ("b", "Gridiron"), ("c", "Broadcast")):
+        assert f'id="tab-{name}"' in h and f">{label}</label>" in h and f'id="view-{name}"' in h
+    assert 'id="tab-c" checked' in h
+
+
+def test_wristband_sections_in_order():
+    a = view(render(**case()), "a")
+    assert a.index("Starters") < a.index("Bench") < a.index(">IR<")
+    assert "21 mph wind" in a and "Faces #31 run D" in a
+
+
+def test_each_view_shows_moves_and_flags():
+    roster = ROSTER + [{**fact("6", "Bench Star", "WR", "BN"), "projection": 20.0}]
+    h = render(**case(roster=[{**r, "projection": 5.0} if r["yahoo_id"] == "1" else r for r in roster]))
+    for name in "abc":
+        assert "Start Bench Star over Red Starter" in view(h, name)
+
+
+def test_no_moves_message():
+    assert "Your lineup looks set" in render(**case(flags=[], reps={}))
 
 
 def test_changes_section_names_player():
@@ -47,7 +71,7 @@ def test_no_changes_message():
 
 def test_escapes_names():
     h = render(**case(roster=[fact("1", "<script>x</script>")]))
-    assert "<script>" not in h
+    assert "<script>x" not in h and "&lt;script&gt;x" in h
 
 
 def test_banner_lists_unavailable_and_error():
