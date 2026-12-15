@@ -5,17 +5,27 @@
   {
    "yahoo_id": "7611",
    "color": "red",
-   "factor": "weather",
-   "reason": "Strong winds near 19 mph may impact the passing and kicking game.",
+   "factor": "lines",
+   "reason": "Large spread and low team total indicate a tough game script.",
    "evidence": [
-    "weather.wind_mph"
+    "lines.spread",
+    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "7611",
    "color": "red",
+   "factor": "weather",
+   "reason": "High winds expected during the outdoor game.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "7543",
+   "color": "red",
    "factor": "lines",
-   "reason": "Large underdog status with a low implied team total.",
+   "reason": "Team is a significant underdog with a low implied total.",
    "evidence": [
     "lines.spread",
     "lines.team_total"
@@ -32,10 +42,20 @@
    ]
   },
   {
+   "yahoo_id": "8144",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Underdog status and low team total limit upside.",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
    "yahoo_id": "13346",
    "color": "red",
    "factor": "injury",
-   "reason": "ruled out due to a concussion.",
+   "reason": "Listed as out due to a concussion.",
    "evidence": [
     "injury.status",
     "injury.body_part"

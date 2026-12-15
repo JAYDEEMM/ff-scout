@@ -5,76 +5,71 @@
   {
    "yahoo_id": "3163",
    "color": "red",
-   "factor": "matchup",
-   "reason": "Facing a tough defense ranked 32nd against the position.",
+   "factor": "lines",
+   "reason": "Detroit has a low team total of 20.5 points.",
    "evidence": [
-    "matchup.def_rank_vs_pos"
+    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "8151",
    "color": "green",
    "factor": "lines",
-   "reason": "Heavy favorites with a strong team total.",
+   "reason": "KC is heavily favored by 10.5 points.",
    "evidence": [
-    "lines.spread",
-    "lines.team_total"
+    "lines.spread"
    ]
   },
   {
    "yahoo_id": "3198",
    "color": "red",
    "factor": "lines",
-   "reason": "Underdogs with a low team total.",
+   "reason": "Baltimore's team total is just 18.0 points.",
    "evidence": [
-    "lines.spread",
     "lines.team_total"
    ]
   },
   {
    "yahoo_id": "8148",
    "color": "red",
-   "factor": "matchup",
-   "reason": "Difficult matchup against the 30th ranked defense.",
+   "factor": "lines",
+   "reason": "Detroit has a low team total of 20.5 points.",
    "evidence": [
-    "matchup.def_rank_vs_pos"
+    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "10229",
    "color": "green",
-   "factor": "matchup",
-   "reason": "Favorable matchup against a defense allowing high points.",
+   "factor": "lines",
+   "reason": "KC is heavily favored by 10.5 points.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "lines.spread"
    ]
   },
   {
    "yahoo_id": "13294",
    "color": "red",
    "factor": "lines",
-   "reason": "Large underdogs with a very low team total.",
+   "reason": "PHI is a massive 11.5-point underdog.",
    "evidence": [
-    "lines.spread",
-    "lines.team_total"
+    "lines.spread"
    ]
   },
   {
    "yahoo_id": "1466",
    "color": "green",
    "factor": "lines",
-   "reason": "Strong favorites with a high team total.",
+   "reason": "KC is heavily favored by 10.5 points.",
    "evidence": [
-    "lines.spread",
-    "lines.team_total"
+    "lines.spread"
    ]
   },
   {
    "yahoo_id": "9484",
    "color": "red",
    "factor": "injury",
-   "reason": "Listed as out with a knee injury.",
+   "reason": "Listed as Out with a knee injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -84,19 +79,17 @@
    "yahoo_id": "5189",
    "color": "green",
    "factor": "lines",
-   "reason": "Massive team total in a dome game.",
+   "reason": "SF boasts a high team total of 30.5 points.",
    "evidence": [
-    "lines.team_total",
-    "weather"
+    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "BUF",
    "color": "green",
    "factor": "lines",
-   "reason": "Solid team total as favorites.",
+   "reason": "Buffalo carries a high team total of 29.5 points.",
    "evidence": [
-    "lines.spread",
     "lines.team_total"
    ]
   },
@@ -104,7 +97,7 @@
    "yahoo_id": "4037",
    "color": "red",
    "factor": "injury",
-   "reason": "Out with a shoulder injury.",
+   "reason": "Listed as Out with a shoulder injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -114,17 +107,16 @@
    "yahoo_id": "13337",
    "color": "green",
    "factor": "lines",
-   "reason": "Heavy home favorites with a solid team total.",
+   "reason": "KC is heavily favored by 10.5 points.",
    "evidence": [
-    "lines.spread",
-    "lines.team_total"
+    "lines.spread"
    ]
   },
   {
    "yahoo_id": "NE",
    "color": "red",
    "factor": "lines",
-   "reason": "Heavy underdogs with a low team total.",
+   "reason": "NE is a 10.5-point underdog with a low total.",
    "evidence": [
     "lines.spread",
     "lines.team_total"

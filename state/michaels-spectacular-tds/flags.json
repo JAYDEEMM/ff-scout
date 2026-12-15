@@ -13,22 +13,40 @@
    ]
   },
   {
+   "yahoo_id": "10219",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Listed as Out due to coach's decision.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
    "yahoo_id": "7547",
    "color": "green",
    "factor": "matchup",
-   "reason": "Faces a soft defensive matchup vs MIN.",
+   "reason": "Faces a soft secondary ranking 30th against the position.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "game.opponent"
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
    "yahoo_id": "3214",
    "color": "red",
    "factor": "weather",
-   "reason": "High wind speeds of 19.2 mph expected.",
+   "reason": "High winds of 19.2 mph could impact the passing game.",
    "evidence": [
     "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "3678",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Strong team total of 25.5 points.",
+   "evidence": [
+    "lines.team_total"
    ]
   },
   {
@@ -45,7 +63,7 @@
    "yahoo_id": "421",
    "color": "green",
    "factor": "lines",
-   "reason": "High team total of 27.5 points.",
+   "reason": "High projected team total of 27.5 points.",
    "evidence": [
     "lines.team_total"
    ]

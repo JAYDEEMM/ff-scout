@@ -6,7 +6,7 @@
    "yahoo_id": "6804",
    "color": "red",
    "factor": "weather",
-   "reason": "Strong winds of 17.8 mph may hinder passing performance.",
+   "reason": "High wind speeds may impact passing game.",
    "evidence": [
     "weather.wind_mph"
    ]
@@ -15,7 +15,7 @@
    "yahoo_id": "11729",
    "color": "red",
    "factor": "injury",
-   "reason": "Out with a rib injury.",
+   "reason": "Player is out with a rib injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -25,7 +25,7 @@
    "yahoo_id": "6790",
    "color": "red",
    "factor": "injury",
-   "reason": "Out due to a knee injury.",
+   "reason": "Player is out with a knee injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -35,7 +35,7 @@
    "yahoo_id": "12512",
    "color": "red",
    "factor": "injury",
-   "reason": "Out due to a concussion.",
+   "reason": "Player is out with a concussion.",
    "evidence": [
     "injury.status",
     "injury.body_part"
