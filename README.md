@@ -60,3 +60,10 @@ page where each manager picks their team (remembered on their phone).
 
 The morning run builds every team; the before-kickoff runs rebuild only your team. Alerts are for your team only.
 Pickups are players on no team in these files. In league mode `roster.txt` and `opponent.txt` are not used.
+
+## Ask bar
+
+Team pages can carry an Ask bar for plain-English questions ("Should I start Daniels or Goff?"). Answers come from
+Gemini using that team's data, plus Google Search for newer news when the key allows it. It runs through a small
+Cloudflare Worker in `ask-worker/` that keeps the Gemini key secret: deploy it (see `ask-worker/README.md`), then
+set `ASK_URL` to its address as a GitHub secret.

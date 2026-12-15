@@ -68,6 +68,30 @@ def _send_alerts(cfg: Config, moves: list[dict], week: int, path: Path) -> None:
     path.write_text(json.dumps(sorted(sent)))
 
 
+def _ask_data(team, week, now, roster, roster_flags, moves, reps, pool, extra, tz) -> dict:
+    """What the Ask bar's Worker gives Gemini: one team's whole picture, small enough for one prompt."""
+    def brief(f: dict) -> dict:
+        inj = f["injury"].get("status") if isinstance(f.get("injury"), dict) else None
+        return {"name": f["name"], "pos": f["pos"], "team": f["nfl_team"], "projection": f["projection"], "injury": inj}
+    names = {f["yahoo_id"]: f["name"] for f in roster}
+    m = extra.get("matchup")
+    return {
+        "team": team, "week": week, "updated": now.isoformat(),
+        "roster": [{k: v for k, v in f.items() if k not in ("yahoo_id", "owner")}
+                   | {"flags": [{"color": x["color"], "reason": x["reason"]} for x in roster_flags if x["yahoo_id"] == f["yahoo_id"]]}
+                   for f in roster],
+        "moves": [". ".join(render._move_text(mv, tz)[:2]) for mv in moves],
+        "pickups": [brief(r["facts"]) | {"for": who} for r, who in render._pickups(roster, reps)],
+        "free_agents": {pos: [brief(f) for f in sorted((f for f in pool if f["pos"] == pos and f["game"]["status"] == "upcoming"),
+                                                         key=lambda f: -(f["projection"] or 0))[:5]]
+                        for pos in ("QB", "RB", "WR", "TE", "K", "DEF")},
+        "opponent": {"name": m["name"], "my_projected": m["me"], "their_projected": m["them"], "win_chance": m["win"],
+                     "starters": [brief(f) for f in m["starters"]]} if m else None,
+        "coming_weeks": {names[k]: v for k, v in extra.get("coming", {}).items() if k in names},
+        "trending_adds": extra.get("trending", []),
+    }
+
+
 def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: datetime | None = None,
         roster_path: Path = Path("roster.txt"), opponent_path: Path = Path("opponent.txt"),
         league_rostered: list[dict] | None = None, alerts: bool = True, league: dict | None = None) -> int:
@@ -202,8 +226,12 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     if cfg.ntfy_topic and alerts:
         _send_alerts(cfg, moves, week, state_dir / "alerts.json")
     html = render.render(roster, roster_flags, reps, changes, generated_at=now, tz=cfg.tz,
-                         unavailable=unavailable, error=error, notes=notes, extras=extra, league=league)
+                         unavailable=unavailable, error=error, notes=notes, extras=extra, league=league,
+                         ask_url=cfg.ask_url)
     (out_dir / "index.html").write_text(html)
+    team = next((n for n, slug in league["teams"] if slug == league["current"]), None) if league else None
+    (out_dir / "data.json").write_text(json.dumps(
+        _ask_data(team, week, now, roster, roster_flags, moves, reps, pool, extra, cfg.tz), default=str))
     (state_dir / "page.html").write_text(html)  # league mode reuses it on runs that skip this team
     red = {x["yahoo_id"] for x in roster_flags if x["color"] == "red"}
     flagged = sum(f["slot"] not in score.BENCH_SLOTS and f["game"]["status"] == "upcoming"

@@ -55,3 +55,8 @@ def test_optional_alert_topic_and_last_week():
     assert cfg.ntfy_topic is None and cfg.last_week == 17
     cfg = load_config({**REQUIRED, "NTFY_TOPIC": "abc", "LAST_WEEK": "16"})
     assert cfg.ntfy_topic == "abc" and cfg.last_week == 16
+
+
+def test_optional_ask_url():
+    assert load_config({**REQUIRED}).ask_url is None
+    assert load_config({**REQUIRED, "ASK_URL": "https://ask.test/"}).ask_url == "https://ask.test/"

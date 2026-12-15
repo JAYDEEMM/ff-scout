@@ -252,3 +252,13 @@ def test_league_file_error_keeps_previous_page(env, tmp_path):
     (d / "beta.txt").write_text("# Beta\nWR Nobody Real\n")
     assert m.run_league(CFG, force=True, league_path=d, out_dir=tmp_path / "site",
                         state_dir=tmp_path / "state", now=NOW) == 1
+
+
+def test_league_run_publishes_team_data_for_the_ask_bar(env, tmp_path):
+    m.run_league(CFG, force=True, league_path=league_dir(tmp_path), out_dir=tmp_path / "site",
+                 state_dir=tmp_path / "state", now=NOW)
+    d = json.loads((tmp_path / "site/alpha/data.json").read_text())
+    assert d["team"] == "Alpha" and d["week"] == 16 and d["updated"].startswith("2026-12-18")
+    assert [p["name"] for p in d["roster"]] == ["KC WR"] and d["roster"][0]["flags"][0]["reason"] == "Questionable (ankle)"
+    assert d["opponent"]["name"] == "Beta" and d["opponent"]["starters"][0]["name"] == "DEN WR"
+    assert isinstance(d["moves"], list) and "free_agents" in d and "DEN WR" not in json.dumps(d["free_agents"])

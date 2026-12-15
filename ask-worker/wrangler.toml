@@ -1,0 +1,16 @@
+# Cloudflare Worker for ff-scout's Ask bar. Deploy: see README.md in this folder.
+name = "ff-scout-ask"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+DATA_BASE = "https://jaydeemm.github.io/ff-scout/"
+# Only these pages may call the Worker (browsers enforce it; the rate limit covers scripts).
+ALLOWED_ORIGINS = "https://jaydeemm.github.io, http://localhost:8792"
+
+# 10 questions a minute per visitor IP.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }

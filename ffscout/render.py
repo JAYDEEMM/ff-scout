@@ -397,7 +397,7 @@ def _broadcast(ctx: dict) -> str:
 
 def render(roster: list[dict], flags: list[dict], reps: dict, changes: list[dict], *, generated_at: datetime,
            tz: str, unavailable: list[str], error: str | None, notes: list[str] = (), extras: dict | None = None,
-           league: dict | None = None) -> str:
+           league: dict | None = None, ask_url: str | None = None) -> str:
     by_id: dict[str, list[dict]] = {}
     for fl in flags:
         by_id.setdefault(fl["yahoo_id"], []).append(fl)
@@ -413,7 +413,7 @@ def render(roster: list[dict], flags: list[dict], reps: dict, changes: list[dict
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>ff-scout</title>'
             f'<link rel="preconnect" href="https://fonts.googleapis.com"><link href="{FONTS}" rel="stylesheet">'
-            f'<style>{CSS}</style></head><body>{_picker(league)}{tabs}<nav aria-label="Layout">{nav}</nav>{views}{SCRIPT}'
+            f'<style>{CSS}</style></head><body>{_picker(league)}{_ask(league, ask_url)}{tabs}<nav aria-label="Layout">{nav}</nav>{views}{SCRIPT}'
             f'</body></html>')
 
 
@@ -423,6 +423,47 @@ TEAM_JS = ("localStorage.setItem('ffscout-team',this.value);"
 
 def _options(teams: list[tuple[str, str]], current: str | None = None) -> str:
     return "".join(f'<option value="{e(s)}"{" selected" if s == current else ""}>{e(n)}</option>' for n, s in teams)
+
+
+ASK_CSS = """
+.ask{display:flex;gap:6px;padding:8px;background:#0d1d36}
+.ask input{flex:1;min-width:0;font:15px system-ui;padding:8px 10px;border-radius:6px;border:0}
+.ask button{font:600 15px system-ui;padding:8px 14px;border-radius:6px;border:0;background:#FFD100;color:#13294B;cursor:pointer}
+.ask button:disabled{opacity:.6;cursor:wait}
+.ask input:focus-visible,.ask button:focus-visible{outline:3px solid #FFD100;outline-offset:2px}
+.ans{position:relative;background:#fff;color:#13294B;padding:12px 40px 12px 14px;font:15px/1.45 system-ui;border-bottom:3px solid #FFD100}
+.ans[hidden]{display:none}.ans .x{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;font-size:20px;cursor:pointer;color:#5B6B82}
+.ans .err{color:#b3001f}.ans small{display:block;margin-top:6px;color:#5B6B82}.ans ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.ans a{color:#0B2A5B}.ans iframe{display:block;width:100%;height:52px;border:0;margin-top:6px}
+"""
+
+ASK_JS = """<script>
+(function(){var f=document.querySelector('form.ask'),a=document.querySelector('.ans');if(!f)return;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function show(nodes){var x=el('button','x','\u00d7');x.type='button';x.setAttribute('aria-label','Close answer');
+x.onclick=function(){a.hidden=true};a.replaceChildren.apply(a,[x].concat(nodes));a.hidden=false}
+f.addEventListener('submit',async function(ev){ev.preventDefault();var q=f.q.value.trim(),b=f.querySelector('button');if(!q)return;
+b.disabled=true;show([el('div','','Thinking\u2026')]);
+try{var r=await fetch(f.dataset.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({team:f.dataset.team,question:q})});
+var d=await r.json().catch(function(){return{}});
+if(!r.ok||!d.answer){show([el('span','err',d.error||'Something went wrong. Try again.')]);return}
+var n=[el('div','',d.answer)];if(d.note)n.push(el('small','',d.note));
+if(d.sources&&d.sources.length){var ul=el('ul');d.sources.forEach(function(s){if(!/^https?:/.test(s.url))return;
+var li=el('li'),l=el('a','',s.title);l.href=s.url;l.target='_blank';l.rel='noopener';li.append(l);ul.append(li)});n.push(ul)}
+if(d.suggestions){var fr=el('iframe');fr.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');
+fr.title='Google search suggestions';fr.srcdoc='<base target="_blank">'+d.suggestions;n.push(fr)}
+n.push(el('small','','AI answer from this page'+(d.note?'':' and the web')+'; it can make mistakes.'));show(n)}
+catch(e){show([el('span','err','Could not reach the Ask service. Try again.')])}finally{b.disabled=false}})})();
+</script>"""
+
+
+def _ask(league: dict | None, ask_url: str | None) -> str:
+    if not (league and ask_url):  # the Worker looks teams up by their league page address
+        return ""
+    return (f'<style>{ASK_CSS}</style><form class="ask" data-url="{e(ask_url)}" data-team="{e(league["current"])}">'
+            f'<input name="q" maxlength="300" required autocomplete="off" aria-label="Ask a question about this team" '
+            f'placeholder="Ask: should I start Daniels or Goff?"><button>Ask</button></form>'
+            f'<div class="ans" hidden aria-live="polite"></div>{ASK_JS}')
 
 
 def _picker(league: dict | None) -> str:

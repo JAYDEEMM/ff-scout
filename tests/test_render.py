@@ -147,3 +147,11 @@ def test_league_page_lists_teams_with_summary():
     h = render_league(rows, generated_at=datetime(2026, 12, 18, 13, 5, tzinfo=timezone.utc), tz="America/Chicago")
     assert '<option value="alpha">Alpha</option>' in h and "&lt;Gamma&gt;" in h and "<Gamma>" not in h
     assert "61%" in h and "Bye" in h and 'href="alpha/"' in h and "Updated Fri 7:05 AM" in h
+
+
+def test_ask_bar_only_with_worker_address_and_team():
+    lg = {"teams": [("Alpha", "alpha")], "current": "alpha"}
+    h = render(**case(league=lg, ask_url="https://ask.test/"))
+    assert 'class="ask"' in h and 'data-url="https://ask.test/"' in h and 'data-team="alpha"' in h
+    assert h.index('class="ask"') < h.index('id="tab-a"')
+    assert 'class="ask"' not in render(**case(league=lg)) and 'class="ask"' not in render(**case(ask_url="https://ask.test/"))

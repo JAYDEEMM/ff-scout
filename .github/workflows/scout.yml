@@ -37,6 +37,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           LAST_WEEK: ${{ secrets.LAST_WEEK }}
+          ASK_URL: ${{ secrets.ASK_URL }}
         run: python -m ffscout.main ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
       - name: Check for new page
         id: built
