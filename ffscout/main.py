@@ -5,8 +5,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from ffscout import diff, flags, render, score
+from ffscout import diff, extras, flags, render, score
 from ffscout.config import Config, load_config
+from ffscout.moves import lineup_moves
 from ffscout.facts import build_facts
 from ffscout.sources import manual, nflverse, odds, sleeper, weather, yahoo
 from ffscout.teams import stadium
@@ -47,8 +48,21 @@ def _try(label: str, unavailable: list[str], fn, *args):
         return None
 
 
+def _send_alerts(cfg: Config, moves: list[dict], week: int, path: Path) -> None:
+    """Push each injured-starter alert once; a failed send is retried on the next run."""
+    sent = set(json.loads(path.read_text())) if path.exists() else set()
+    sent = {k for k in sent if k.startswith(f"{week}:")}  # forget earlier weeks
+    for key, title, body in extras.new_alerts(moves, week, sent, cfg.tz):
+        try:
+            extras.send_ntfy(cfg.ntfy_topic, title, body)
+            sent.add(key)
+        except Exception as e:
+            print(f"Alert failed: {e}", file=sys.stderr)
+    path.write_text(json.dumps(sorted(sent)))
+
+
 def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: datetime | None = None,
-        roster_path: Path = Path("roster.txt")) -> int:
+        roster_path: Path = Path("roster.txt"), opponent_path: Path = Path("opponent.txt")) -> int:
     now = now or datetime.now(timezone.utc)
     season = now.year if now.month >= 3 else now.year - 1
     try:
@@ -121,6 +135,11 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     roster = build_facts(y["roster"], **common)
     pool = build_facts(y["pool"], **common)
 
+    if stats is not None:
+        ranges = _try("Floor and ceiling", unavailable, nflverse.weekly_ranges, stats, season, y["scoring"]) or {}
+        for f in roster + pool:  # nflverse has no kicking or team-defense points
+            f["range"] = None if f["pos"] in ("K", "DEF") else ranges.get(gsis_lookup.get((sleeper.name_key(f["name"]), f["nfl_team"])))
+
     client = make_client(cfg)
     roster_flags = flags.flags_for(client, roster, cfg.gemini_model)
     error = flags.last_error
@@ -137,6 +156,22 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
         except Exception as e:
             print(f"Pool flags failed: {e}", file=sys.stderr)
     reps = score.replacements(roster, pool, roster_flags + pool_flags)
+    ranks = common["def_ranks"] or {}
+    coming = extras.coming_weeks(roster, {w: nflverse.week_games(sched, season, w)
+                                          for w in range(week + 1, cfg.last_week + 1)}, ranks)
+    if opponent_path.exists() and players:
+        try:
+            text = opponent_path.read_text()
+            theirs = build_facts([{**o, "owner": "opp"} for o in manual.parse_roster(text, players)], **common)
+            extra_matchup = extras.matchup(roster, theirs, extras.opponent_name(text))
+        except manual.RosterError as e:
+            notes.append(f"{opponent_path.name} {e}")
+            extra_matchup = None
+    else:
+        extra_matchup = None
+    raw_trending = _try("Trending adds", unavailable, sleeper.fetch_trending)
+    extra = {"matchup": extra_matchup, "coming": coming, "streamers": extras.streamers(pool),
+             "trending": extras.trending(raw_trending or [], players or {}, roster, red_positions)}
 
     state_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -145,8 +180,10 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
                            now.astimezone(ZoneInfo(cfg.tz)).date().isoformat(), roster_flags)
     live = {f["yahoo_id"] for f in roster if f["game"]["status"] in ("upcoming", "bye")}
     changes = diff.changes([f for f in state["baseline"] if f["yahoo_id"] in live], roster_flags)
+    if cfg.ntfy_topic:
+        _send_alerts(cfg, lineup_moves(roster, roster_flags, reps), week, state_dir / "alerts.json")
     html = render.render(roster, roster_flags, reps, changes, generated_at=now, tz=cfg.tz,
-                         unavailable=unavailable, error=error, notes=notes)
+                         unavailable=unavailable, error=error, notes=notes, extras=extra)
     (out_dir / "index.html").write_text(html)
     (state_dir / "facts.json").write_text(json.dumps(roster, indent=1))
     if error is None:  # a failed AI call would otherwise wipe the flags and show everything as gone, then new

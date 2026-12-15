@@ -70,3 +70,14 @@ def gsis_by_name(stats: pl.DataFrame) -> dict[tuple[str, str], str]:
 def stats_team_weeks(stats: pl.DataFrame, team: str) -> list[int]:
     # weeks the team has stats for: skips byes and games whose stats haven't been published yet
     return sorted(set(stats.filter(pl.col("team") == team)["week"].to_list()))
+
+
+def weekly_ranges(stats: pl.DataFrame, season: int, scoring: str, min_games: int = 4) -> dict[str, tuple[float, float]]:
+    """Floor and ceiling per player: 20th and 80th percentile of this season's weekly points."""
+    pts = {"std": pl.col("fantasy_points"), "ppr": pl.col("fantasy_points_ppr"),
+           "half": (pl.col("fantasy_points") + pl.col("fantasy_points_ppr")) / 2}[scoring]
+    s = stats.filter((pl.col("season") == season) & (pl.col("season_type") == "REG")
+                     & pl.col("player_id").is_not_null()).with_columns(pts.alias("pts"))
+    agg = s.group_by("player_id").agg(pl.len().alias("n"), pl.col("pts").quantile(0.2, "linear").alias("lo"),
+                                      pl.col("pts").quantile(0.8, "linear").alias("hi"))
+    return {pid: (round(lo, 1), round(hi, 1)) for pid, n, lo, hi in agg.iter_rows() if n >= min_games}

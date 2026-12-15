@@ -71,6 +71,7 @@ def env(monkeypatch):
     monkeypatch.setattr(m.weather, "fetch_forecast", lambda lat, lon: {"hourly": {
         "time": ["2026-12-20T18:00"], "wind_speed_10m": [5.0], "precipitation": [0.0], "snowfall": [0.0], "temperature_2m": [40.0]}})
     monkeypatch.setattr(m, "make_client", lambda cfg: client)
+    monkeypatch.setattr(m.sleeper, "fetch_trending", lambda: [{"player_id": "s2", "count": 50}])
     return client
 
 
@@ -156,3 +157,42 @@ def test_bad_roster_file_keeps_previous_page(env, monkeypatch, tmp_path):
     roster.write_text("WR Nobody Real\n")
     assert m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW, roster_path=roster) == 1
     assert not (tmp_path / "index.html").exists()
+
+
+def test_alert_for_out_starter_sent_once(env, monkeypatch, tmp_path):
+    out = {**SLEEPER, "s1": {**SLEEPER["s1"], "injury_status": "Out"}}
+    monkeypatch.setattr(m.sleeper, "fetch_players", lambda: out)
+    sent = []
+    monkeypatch.setattr(m.extras, "send_ntfy", lambda topic, title, body: sent.append((topic, title)))
+    cfg = load_config({"LEAGUE_ID": "1", "YAHOO_CLIENT_ID": "a", "YAHOO_CLIENT_SECRET": "b",
+                       "YAHOO_REFRESH_TOKEN": "c", "GEMINI_API_KEY": "d", "NTFY_TOPIC": "t0p"})
+    for _ in range(2):
+        assert m.run(cfg, force=True, out_dir=tmp_path / "site", state_dir=tmp_path / "state", now=NOW) == 0
+    assert sent == [("t0p", "KC WR is Out")]
+
+
+def test_alert_failure_keeps_page(env, monkeypatch, tmp_path):
+    out = {**SLEEPER, "s1": {**SLEEPER["s1"], "injury_status": "Out"}}
+    monkeypatch.setattr(m.sleeper, "fetch_players", lambda: out)
+
+    def boom(*a):
+        raise RuntimeError("ntfy down")
+    monkeypatch.setattr(m.extras, "send_ntfy", boom)
+    cfg = load_config({"LEAGUE_ID": "1", "YAHOO_CLIENT_ID": "a", "YAHOO_CLIENT_SECRET": "b",
+                       "YAHOO_REFRESH_TOKEN": "c", "GEMINI_API_KEY": "d", "NTFY_TOPIC": "t0p"})
+    assert m.run(cfg, force=True, out_dir=tmp_path / "site", state_dir=tmp_path / "state", now=NOW) == 0
+    assert not (tmp_path / "state/alerts.json").exists() or "KC WR" not in (tmp_path / "state/alerts.json").read_text()
+
+
+def test_page_shows_trending_and_coming_weeks(env, tmp_path):
+    m.run(CFG, force=True, out_dir=tmp_path / "site", state_dir=tmp_path / "state", now=NOW)
+    h = (tmp_path / "site/index.html").read_text()
+    assert "Trending adds" in h and "Coming weeks" in h and "Week 17" in h
+
+
+def test_opponent_file_adds_matchup(env, tmp_path):
+    (tmp_path / "opponent.txt").write_text("# Rival Team\nWR DEN WR\n")
+    m.run(CFG, force=True, out_dir=tmp_path / "site", state_dir=tmp_path / "state", now=NOW,
+          opponent_path=tmp_path / "opponent.txt")
+    h = (tmp_path / "site/index.html").read_text()
+    assert "Rival Team" in h and "to win" in h

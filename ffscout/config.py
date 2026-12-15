@@ -18,6 +18,8 @@ class Config:
     odds_api_key: str | None
     gemini_model: str = "gemini-3.5-flash"
     scoring: str = "half"  # used only when Yahoo is unavailable: ppr, half or std
+    ntfy_topic: str | None = None  # phone alerts via ntfy.sh; keep it secret, anyone with the name can read it
+    last_week: int = 17  # last week of your fantasy playoffs, for the coming-weeks outlook
 
 
 def read_dotenv(path: Path = Path(".env")) -> dict[str, str]:
@@ -48,6 +50,8 @@ def load_config(env: Mapping[str, str] | None = None) -> Config:
         odds_api_key=env.get("ODDS_API_KEY") or None,
         gemini_model=env.get("GEMINI_MODEL") or "gemini-3.5-flash",
         scoring=(env.get("SCORING") or "half").lower(),
+        ntfy_topic=env.get("NTFY_TOPIC") or None,
+        last_week=int(env.get("LAST_WEEK") or 17),
     )
 
 

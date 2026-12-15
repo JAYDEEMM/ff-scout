@@ -51,6 +51,14 @@ def fetch_projections(season: int, week: int) -> dict[str, dict]:
     return {row["player_id"]: row.get("stats") or {} for row in r.json()}
 
 
+def fetch_trending(hours: int = 24, limit: int = 50) -> list[dict]:
+    """Players most added across Sleeper leagues: [{"player_id", "count"}], most added first."""
+    r = requests.get("https://api.sleeper.app/v1/players/nfl/trending/add", timeout=30,
+                     params={"lookback_hours": hours, "limit": limit})
+    r.raise_for_status()
+    return r.json()
+
+
 def projection(proj_row: dict, scoring: str) -> float | None:
     return proj_row.get({"ppr": "pts_ppr", "half": "pts_half_ppr", "std": "pts_std"}[scoring])
 

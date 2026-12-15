@@ -99,3 +99,36 @@ def test_check_availability_label_and_notes():
     reps = {"1": [{"facts": fact("7", "Maybe Free", slot=None, owner="check"), "score": 5.0}]}
     h = render(**case(reps=reps, notes=["Yahoo is not connected"]))
     assert "Check availability" in h and "Yahoo is not connected" in h
+
+
+EXTRAS = {"coming": {"1": [{"week": 16, "opp": "DEN", "home": True, "tier": "soft"}, {"week": 17, "bye": True}]},
+          "trending": [{"name": "Hot Rookie", "pos": "WR", "team": "TEN", "adds": 5123}],
+          "streamers": {"DEF": [fact("d", "NYJ Defense", "DEF", None, owner="check")], "K": []}}
+
+
+def test_every_view_shows_extras():
+    h = render(**case(extras=EXTRAS))
+    for name in "abc":
+        v = view(h, name)
+        assert "Trending adds" in v and "Hot Rookie" in v and "5,123 adds" in v
+        assert "Streaming" in v and "NYJ Defense" in v
+        assert "Coming weeks" in v and "Week 16" in v and "vs DEN" in v and "Bye" in v
+
+
+def test_extras_sections_hidden_when_empty():
+    h = render(**case())
+    assert "Trending adds" not in h and "Coming weeks" not in h
+
+
+def test_projection_shows_range():
+    roster = [{**fact("1", "Ranged Guy"), "projection": 10.26, "range": (6.0, 15.4)}]
+    assert "10.3 (6–15)" in render(**case(roster=roster, flags=[], reps={}))
+
+
+def test_every_view_shows_matchup():
+    m = {"name": "Rival Team", "me": 112.4, "them": 105.1, "win": 60,
+         "starters": [{**fact("o1", "Their QB", "QB", "QB", owner="opp"), "projection": 21.0}]}
+    h = render(**case(extras={"matchup": m}))
+    for name in "abc":
+        v = view(h, name)
+        assert "Rival Team" in v and "112.4" in v and "105.1" in v and "60% to win" in v and "Their QB" in v

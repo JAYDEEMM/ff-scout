@@ -48,3 +48,10 @@ def test_oauth_file_refreshes_without_interactive_login(tmp_path, monkeypatch):
     write_oauth_file(load_config(REQUIRED), path)
     yo.OAuth2(None, None, from_file=str(path))
     assert calls == ["https://localhost:8080"]
+
+
+def test_optional_alert_topic_and_last_week():
+    cfg = load_config({**REQUIRED})
+    assert cfg.ntfy_topic is None and cfg.last_week == 17
+    cfg = load_config({**REQUIRED, "NTFY_TOPIC": "abc", "LAST_WEEK": "16"})
+    assert cfg.ntfy_topic == "abc" and cfg.last_week == 16

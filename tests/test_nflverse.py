@@ -73,3 +73,21 @@ def test_stats_team_weeks_only_weeks_with_data():
     from ffscout.sources.nflverse import stats_team_weeks
     # KC has a scheduled week 16 game but no stats rows yet → not counted as a week the player could miss
     assert stats_team_weeks(STATS, "KC") == [1, 2, 11, 12, 13, 14, 15]
+
+
+def test_weekly_ranges_by_scoring_needs_four_games():
+    from ffscout.sources.nflverse import weekly_ranges
+    s = pl.DataFrame({"player_id": ["a"] * 5 + ["b"] * 3, "season": [2026] * 8, "season_type": ["REG"] * 8,
+                      "week": [1, 2, 3, 4, 5, 1, 2, 3],
+                      "fantasy_points": [0.0, 5.0, 10.0, 15.0, 20.0, 9.0, 9.0, 9.0],
+                      "fantasy_points_ppr": [2.0, 7.0, 12.0, 17.0, 22.0, 9.0, 9.0, 9.0]})
+    assert weekly_ranges(s, 2026, "std") == {"a": (4.0, 16.0)}
+    assert weekly_ranges(s, 2026, "half") == {"a": (5.0, 17.0)}
+    assert weekly_ranges(s, 2026, "ppr")["a"] == (6.0, 18.0)
+
+
+def test_weekly_ranges_skip_rows_without_player_id():
+    from ffscout.sources.nflverse import weekly_ranges
+    s = pl.DataFrame({"player_id": [None] * 4, "season": [2026] * 4, "season_type": ["REG"] * 4, "week": [1, 2, 3, 4],
+                      "fantasy_points": [0.0] * 4, "fantasy_points_ppr": [0.0] * 4})
+    assert weekly_ranges(s, 2026, "half") == {}

@@ -5,7 +5,7 @@ A daily, phone-friendly scouting page for a Yahoo fantasy football team: red/gre
 ## Setup
 
 1. **Yahoo app** at developer.yahoo.com/apps/create: Redirect URI `https://localhost:8080`, OAuth Client Type *Confidential Client*, API Permissions *Fantasy Sports → Read*.
-2. `cp .env.example .env` and fill in `LEAGUE_ID` (the number in your league URL), `YAHOO_CLIENT_ID`, `YAHOO_CLIENT_SECRET`, `GEMINI_API_KEY` (free at aistudio.google.com → Get API key), and optionally `ODDS_API_KEY` (free at the-odds-api.com), `TZ`, and `GEMINI_MODEL` (default `gemini-3.5-flash`).
+2. `cp .env.example .env` and fill in `LEAGUE_ID` (the number in your league URL), `YAHOO_CLIENT_ID`, `YAHOO_CLIENT_SECRET`, `GEMINI_API_KEY` (free at aistudio.google.com → Get API key), and optionally `ODDS_API_KEY` (free at the-odds-api.com), `TZ`, `GEMINI_MODEL` (default `gemini-3.5-flash`), `NTFY_TOPIC` (phone alerts, see below) and `LAST_WEEK` (last week of your playoffs, default 17).
 3. Install: `uv venv --python 3.12 && uv pip install -e '.[dev]'`
 4. Sign in to Yahoo once: `.venv/bin/python scripts/yahoo_auth.py` (writes `YAHOO_REFRESH_TOKEN` to `.env`).
 5. Try it: `.venv/bin/python -m ffscout.main --force`, then open `site/index.html`.
@@ -27,3 +27,23 @@ players not on your roster, labelled "Check availability", since the app can't s
 The workflow checks every 30 minutes and does real work around 7am local time and 60–90 minutes before each kickoff window.
 
 Note: the page and the `state/` data are public to anyone with the link.
+
+## Phone alerts
+
+Install the free ntfy app, subscribe to a long random topic name (it works like a password), and set
+`NTFY_TOPIC` to that name in `.env` and as a GitHub secret. You get one push per starter ruled out, naming who
+to start instead.
+
+## This week's opponent
+
+Until Yahoo approves the app, add `opponent.txt` next to `roster.txt`, in the same format, with their team name
+on the first line as a comment:
+
+```
+# Their Team Name
+QB Josh Allen
+RB Bijan Robinson
+...
+```
+
+The page then shows both projected totals and your chance to win. Update or delete it each week.

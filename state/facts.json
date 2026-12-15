@@ -40,7 +40,11 @@
    "kickoff_utc": "2026-12-21T01:20:00+00:00",
    "venue_team": "MIN",
    "roof": "dome"
-  }
+  },
+  "range": [
+   15.5,
+   23.7
+  ]
  },
  {
   "yahoo_id": "8151",
@@ -66,10 +70,10 @@
    "pts_allowed_avg": 22.1
   },
   "weather": {
-   "wind_mph": 20.0,
+   "wind_mph": 19.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 56.7
+   "temp_f": 55.2
   },
   "travel": {
    "miles": 0,
@@ -88,7 +92,11 @@
    "kickoff_utc": "2026-12-22T01:15:00+00:00",
    "venue_team": "KC",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   10.1,
+   30.8
+  ]
  },
  {
   "yahoo_id": "3198",
@@ -114,10 +122,10 @@
    "pts_allowed_avg": 21.6
   },
   "weather": {
-   "wind_mph": 9.3,
+   "wind_mph": 9.1,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 41.2
+   "temp_f": 41.5
   },
   "travel": {
    "miles": 197,
@@ -136,7 +144,11 @@
    "kickoff_utc": "2026-12-20T18:00:00+00:00",
    "venue_team": "PIT",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   6.8,
+   19.1
+  ]
  },
  {
   "yahoo_id": "8148",
@@ -179,7 +191,11 @@
    "kickoff_utc": "2026-12-21T01:20:00+00:00",
    "venue_team": "MIN",
    "roof": "dome"
-  }
+  },
+  "range": [
+   5.3,
+   17.5
+  ]
  },
  {
   "yahoo_id": "10229",
@@ -205,10 +221,10 @@
    "pts_allowed_avg": 36.1
   },
   "weather": {
-   "wind_mph": 20.0,
+   "wind_mph": 19.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 56.7
+   "temp_f": 55.2
   },
   "travel": {
    "miles": 0,
@@ -227,7 +243,11 @@
    "kickoff_utc": "2026-12-22T01:15:00+00:00",
    "venue_team": "KC",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   6.6,
+   11.0
+  ]
  },
  {
   "yahoo_id": "13294",
@@ -253,10 +273,10 @@
    "pts_allowed_avg": 22.6
   },
   "weather": {
-   "wind_mph": 1.6,
+   "wind_mph": 2.5,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 42.1
+   "temp_f": 41.8
   },
   "travel": {
    "miles": 0,
@@ -275,7 +295,11 @@
    "kickoff_utc": "2026-12-19T22:00:00+00:00",
    "venue_team": "PHI",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   2.2,
+   8.9
+  ]
  },
  {
   "yahoo_id": "1466",
@@ -301,10 +325,10 @@
    "pts_allowed_avg": 10.4
   },
   "weather": {
-   "wind_mph": 20.0,
+   "wind_mph": 19.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 56.7
+   "temp_f": 55.2
   },
   "travel": {
    "miles": 0,
@@ -323,7 +347,11 @@
    "kickoff_utc": "2026-12-22T01:15:00+00:00",
    "venue_team": "KC",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   5.5,
+   17.8
+  ]
  },
  {
   "yahoo_id": "9484",
@@ -349,10 +377,10 @@
    "pts_allowed_avg": 13.6
   },
   "weather": {
-   "wind_mph": 17.2,
+   "wind_mph": 17.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 40.9
+   "temp_f": 39.5
   },
   "travel": {
    "miles": 0,
@@ -371,7 +399,11 @@
    "kickoff_utc": "2026-12-20T18:00:00+00:00",
    "venue_team": "GB",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   2.4,
+   11.3
+  ]
  },
  {
   "yahoo_id": "5189",
@@ -411,7 +443,8 @@
    "kickoff_utc": "2026-12-18T01:15:00+00:00",
    "venue_team": "LAC",
    "roof": "dome"
-  }
+  },
+  "range": null
  },
  {
   "yahoo_id": "BUF",
@@ -424,13 +457,13 @@
   "injury": "unavailable",
   "recent_return": "unavailable",
   "teammates_out": [],
-  "projection": 6.18,
+  "projection": 5.97,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 2.4,
+   "wind_mph": 3.9,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 27.2
+   "temp_f": 29.6
   },
   "travel": {
    "miles": 0,
@@ -449,7 +482,8 @@
    "kickoff_utc": "2026-12-20T01:20:00+00:00",
    "venue_team": "BUF",
    "roof": "outdoors"
-  }
+  },
+  "range": null
  },
  {
   "yahoo_id": "4037",
@@ -469,16 +503,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 5.57,
+  "projection": 5.64,
   "matchup": {
    "def_rank_vs_pos": 22,
    "pts_allowed_avg": 30.7
   },
   "weather": {
-   "wind_mph": 8.5,
+   "wind_mph": 6.5,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 53.4
+   "temp_f": 56.5
   },
   "travel": {
    "miles": 0,
@@ -497,7 +531,11 @@
    "kickoff_utc": "2026-12-20T18:00:00+00:00",
    "venue_team": "TB",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   3.5,
+   6.3
+  ]
  },
  {
   "yahoo_id": "13337",
@@ -523,10 +561,10 @@
    "pts_allowed_avg": 22.1
   },
   "weather": {
-   "wind_mph": 20.0,
+   "wind_mph": 19.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 56.7
+   "temp_f": 55.2
   },
   "travel": {
    "miles": 0,
@@ -545,7 +583,11 @@
    "kickoff_utc": "2026-12-22T01:15:00+00:00",
    "venue_team": "KC",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   2.1,
+   20.4
+  ]
  },
  {
   "yahoo_id": "11566",
@@ -565,16 +607,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 19.8,
+  "projection": 19.53,
   "matchup": {
    "def_rank_vs_pos": 12,
    "pts_allowed_avg": 17.7
   },
   "weather": {
-   "wind_mph": 9.0,
+   "wind_mph": 6.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 43.8
+   "temp_f": 45.2
   },
   "travel": {
    "miles": 0,
@@ -593,7 +635,11 @@
    "kickoff_utc": "2026-12-20T18:00:00+00:00",
    "venue_team": "WAS",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   14.6,
+   20.8
+  ]
  },
  {
   "yahoo_id": "12185",
@@ -616,10 +662,10 @@
   "projection": 9.83,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 4.5,
+   "wind_mph": 5.1,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 48.9
+   "temp_f": 49.8
   },
   "travel": {
    "miles": 250,
@@ -638,7 +684,8 @@
    "kickoff_utc": "2026-12-20T18:00:00+00:00",
    "venue_team": "TEN",
    "roof": "outdoors"
-  }
+  },
+  "range": null
  },
  {
   "yahoo_id": "NE",
@@ -654,10 +701,10 @@
   "projection": 4.9,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 20.0,
+   "wind_mph": 19.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 56.7
+   "temp_f": 55.2
   },
   "travel": {
    "miles": 1233,
@@ -676,7 +723,8 @@
    "kickoff_utc": "2026-12-22T01:15:00+00:00",
    "venue_team": "KC",
    "roof": "outdoors"
-  }
+  },
+  "range": null
  },
  {
   "yahoo_id": "7567",
@@ -702,10 +750,10 @@
    "pts_allowed_avg": 27.7
   },
   "weather": {
-   "wind_mph": 8.5,
+   "wind_mph": 6.5,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 53.4
+   "temp_f": 56.5
   },
   "travel": {
    "miles": 0,
@@ -724,6 +772,10 @@
    "kickoff_utc": "2026-12-20T18:00:00+00:00",
    "venue_team": "TB",
    "roof": "outdoors"
-  }
+  },
+  "range": [
+   2.9,
+   9.1
+  ]
  }
 ]

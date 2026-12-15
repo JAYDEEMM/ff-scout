@@ -108,6 +108,17 @@ nav label{flex:1;text-align:center;padding:8px 0;border-radius:6px;color:#c6d0e0
 .c .pk{display:flex;justify-content:space-between;gap:10px;margin:0 16px;padding:8px 0;border-bottom:1px solid #0b2a5b1f}
 .c .pk span:last-child{color:var(--sl);font-size:13px;text-align:right}
 .c .ch li.new b{color:var(--rd)}
+
+/* extras shared by all views */
+.a{--soft:#007a3b;--tough:#b3001f}.b{--soft:#6FD08C;--tough:#FF6B5E}.c{--soft:#1B7A43;--tough:#D7263D}
+.wk{display:inline-block;margin:3px 4px 0 0;padding:1px 6px;border-radius:3px;font-size:12.5px;border:1px solid;opacity:.85}
+.wk.soft{color:var(--soft);opacity:1}.wk.tough{color:var(--tough);opacity:1}
+.cw{margin:0 16px;padding:7px 0;border-bottom:1px solid #8882}
+.mu{display:flex;margin:12px 12px 0;border:2px solid currentColor;border-radius:4px}
+.mu div{flex:1;padding:8px 10px;min-width:0}.mu div+div{border-left:2px solid currentColor}
+.mu b{display:block;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mu strong{display:block;font-size:24px;line-height:1.1}
+.mud{margin:4px 16px 0}.mud summary{cursor:pointer;font-weight:600;padding:4px 0}.mud .pk{margin:0;padding-left:0;padding-right:0}
 """
 
 SCRIPT = """<script>
@@ -155,7 +166,10 @@ def _short(name: str) -> str:
 
 
 def _proj(f: dict) -> str:
-    return "" if f.get("projection") is None else f'{f["projection"]:.1f}'
+    if f.get("projection") is None:
+        return ""
+    rng = f" ({f['range'][0]:.0f}–{f['range'][1]:.0f})" if f.get("range") else ""
+    return f'{f["projection"]:.1f}{rng}'
 
 
 def _is_out(f: dict) -> bool:
@@ -228,6 +242,47 @@ def _flag_list(flags: list[dict]) -> str:
                             for x in sorted(flags, key=lambda x: x["color"] != "red")) + "</ul>"
 
 
+def _matchup(ctx: dict) -> str:
+    m = ctx["extras"].get("matchup")
+    if not m:
+        return ""
+    rows = "".join(f'<div class="pk"><span><b>{e(f["name"])}</b> {e(_slot(f["slot"]))} {e(_vs(f))}</span>'
+                   f'<span>{_proj(f) or "?"}</span></div>' for f in m["starters"])
+    return (f'<div class="mu"><div><b>You</b><strong>{m["me"]:.1f}</strong></div>'
+            f'<div><b>{e(m["name"])}</b><strong>{m["them"]:.1f}</strong></div>'
+            f'<div><b>Chance</b><strong>{m["win"]}%</strong></div></div>'
+            f'<p class="empty">{m["win"]}% to win, from projected points of both starting lineups.</p>'
+            f'<details class="mud"><summary>Their starters</summary>{rows}</details>')
+
+
+def _extras(ctx: dict) -> str:
+    """Coming weeks, trending adds and streaming options; each section only when there is something to show."""
+    x, names = ctx["extras"], {f["yahoo_id"]: f for f in ctx["roster"]}
+    out = []
+    if x.get("streamers") and any(x["streamers"].values()):
+        rows = [(r, "") for pos in ("DEF", "K") for r in x["streamers"].get(pos, [])]
+        out.append("<h2>Streaming defense and kicker</h2>" + "".join(
+            f'<div class="pk"><span><b>{e(f["name"])}</b> {e(f["pos"])} {e(_vs(f))}</span>'
+            f'<span>{_proj(f) or "?"} projected<br>{PICKUP_TAGS.get(f["owner"], "Waivers")}</span></div>' for f, _ in rows))
+    if x.get("trending"):
+        out.append("<h2>Trending adds</h2>" + "".join(
+            f'<div class="pk"><span><b>{e(t["name"])}</b> {e(t["pos"])} {e(t["team"])}</span>'
+            f'<span>{t["adds"]:,} adds in 24 hours</span></div>' for t in x["trending"]))
+    if x.get("coming"):
+        rows = []
+        for yid, weeks in x["coming"].items():
+            if yid not in names:
+                continue
+            chips = "".join(
+                f'<span class="wk">Week {w["week"]} Bye</span>' if w.get("bye") else
+                f'<span class="wk {w["tier"] or ""}">Week {w["week"]} {"vs" if w["home"] else "@"} {e(w["opp"])}'
+                f'{" (" + w["tier"] + ")" if w["tier"] else ""}</span>' for w in weeks)
+            rows.append(f'<div class="cw"><b>{e(names[yid]["name"])}</b><br>{chips}</div>')
+        if rows:
+            out.append("<h2>Coming weeks</h2>" + "".join(rows))
+    return "".join(out)
+
+
 def _first_lock(ctx: dict, fmt: str = "%a %-I:%M %p") -> str:
     return _local(ctx["moves"][0]["locks_utc"], ctx["tz"], fmt) if ctx["moves"] else ""
 
@@ -258,9 +313,9 @@ def _wristband(ctx: dict) -> str:
             sections.append(f'<h2>{title}</h2><div class="band">{"".join(cells)}</div>')
     key = ('<div class="key"><span><i style="background:#00A651"></i>Boost</span><span><i style="background:#FFD100">'
            '</i>Nothing flagged</span><span><i style="background:#E4002B"></i>Problem</span></div>')
-    return (f'<header><h1>{e(head)}</h1><p>{e(sub)}</p></header>{ctx["notes"]}{"".join(rows)}'
+    return (f'<header><h1>{e(head)}</h1><p>{e(sub)}</p></header>{ctx["notes"]}{_matchup(ctx)}{"".join(rows)}'
             f'<h2>Changed since yesterday</h2>{ctx["changes"]}{"".join(sections)}{key}'
-            f'<h2>Pickups to check</h2>{_pk_rows(ctx["picks"])}')
+            f'<h2>Pickups to check</h2>{_pk_rows(ctx["picks"])}{_extras(ctx)}')
 
 
 # ---------- B. Gridiron: starters in formation on a field ----------
@@ -290,11 +345,12 @@ def _gridiron(ctx: dict) -> str:
         f'<div class="rep"><b>{e(f["name"])}</b> <small>{e(f["slot"] if f["slot"] in BENCH else _slot(f["slot"]))}</small>'
         f'{_flag_list(by_id[f["yahoo_id"]])}</div>' for f in roster if by_id.get(f["yahoo_id"]))
     sub = f'{len(ctx["moves"])} moves to make. First lock {_first_lock(ctx)}' if ctx["moves"] else "Your lineup looks set"
-    return (f'<header><h1>Your lineup</h1><p>{e(sub)}</p></header>{ctx["notes"]}'
+    return (f'<header><h1>Your lineup</h1><p>{e(sub)}</p></header>{ctx["notes"]}{_matchup(ctx)}'
             f'<div class="field">{field}<div class="side">{side}</div></div>'
             f'<h2>Moves to make</h2>{moves or "<p class=empty>Nothing to change.</p>"}'
             f'<h2>Scouting report</h2>{report or "<p class=empty>Nothing flagged.</p>"}'
-            f'<h2>Changed since yesterday</h2>{ctx["changes"]}<h2>Pickups to check</h2>{_pk_rows(ctx["picks"])}')
+            f'<h2>Changed since yesterday</h2>{ctx["changes"]}<h2>Pickups to check</h2>{_pk_rows(ctx["picks"])}'
+            f'{_extras(ctx)}')
 
 
 # ---------- C. Broadcast: score bug, lower-third moves, kickoff timeline ----------
@@ -328,18 +384,18 @@ def _broadcast(ctx: dict) -> str:
                  f'<h3>{e(k)}</h3>{"".join(row(f) for f in fs)}</div>' for k, fs in groups.items())
     rest = [f for f in roster if f["slot"] in BENCH]
     bench = f'<details><summary>Bench and IR</summary>{"".join(row(f) for f in rest)}</details>' if rest else ""
-    return (f'<header><h1>Game plan</h1><p>Updated {e(_local(ctx["generated_at"], tz))}</p>{bug}</header>{ctx["notes"]}'
+    return (f'<header><h1>Game plan</h1><p>Updated {e(_local(ctx["generated_at"], tz))}</p>{bug}</header>{ctx["notes"]}{_matchup(ctx)}'
             f'{lts or "<h2>Your lineup looks set</h2>"}<h2>Changed since yesterday</h2>{ctx["changes"]}'
-            f'<h2>Kickoff order</h2><div class="tl">{tl}</div>{bench}<h2>Pickups to check</h2>{_pk_rows(ctx["picks"])}')
+            f'<h2>Kickoff order</h2><div class="tl">{tl}</div>{bench}<h2>Pickups to check</h2>{_pk_rows(ctx["picks"])}{_extras(ctx)}')
 
 
 def render(roster: list[dict], flags: list[dict], reps: dict, changes: list[dict], *, generated_at: datetime,
-           tz: str, unavailable: list[str], error: str | None, notes: list[str] = ()) -> str:
+           tz: str, unavailable: list[str], error: str | None, notes: list[str] = (), extras: dict | None = None) -> str:
     by_id: dict[str, list[dict]] = {}
     for fl in flags:
         by_id.setdefault(fl["yahoo_id"], []).append(fl)
     msgs = list(notes) + [f"{u} unavailable" for u in unavailable] + ([error] if error else [])
-    ctx = {"roster": roster, "by_id": by_id, "tz": tz, "generated_at": generated_at,
+    ctx = {"roster": roster, "by_id": by_id, "tz": tz, "generated_at": generated_at, "extras": extras or {},
            "moves": lineup_moves(roster, flags, reps), "picks": _pickups(roster, reps),
            "changes": _changes(changes, {f["yahoo_id"]: f["name"] for f in roster}),
            "notes": f'<div class="note">{"<br>".join(e(n) for n in msgs)}</div>' if msgs else ""}
