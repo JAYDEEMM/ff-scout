@@ -1,0 +1,17 @@
+{
+ "week": 15,
+ "date": "2026-12-15",
+ "flags": [
+  {
+   "yahoo_id": "8183",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Faces a favorable matchup against the LAC defense.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  }
+ ],
+ "baseline": []
+}

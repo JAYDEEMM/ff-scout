@@ -270,10 +270,10 @@
    {
     "name": "Stephen Carlson",
     "pos": "TE",
-    "status": "Out"
+    "status": "IR"
    }
   ],
-  "projection": 11.44,
+  "projection": 11.55,
   "matchup": {
    "def_rank_vs_pos": 17,
    "pts_allowed_avg": 32.0
@@ -546,7 +546,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.01,
+  "projection": 8.82,
   "matchup": {
    "def_rank_vs_pos": 5,
    "pts_allowed_avg": 26.7
@@ -692,7 +692,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 19.47,
+  "projection": 19.48,
   "matchup": {
    "def_rank_vs_pos": 14,
    "pts_allowed_avg": 17.0
@@ -744,7 +744,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 14.51,
+  "projection": 14.52,
   "matchup": {
    "def_rank_vs_pos": 25,
    "pts_allowed_avg": 14.5
@@ -762,7 +762,7 @@
   },
   "lines": {
    "spread": -3.0,
-   "team_total": 21.75,
+   "team_total": 22.25,
    "source": "nflverse"
   },
   "game": {

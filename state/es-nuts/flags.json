@@ -6,17 +6,44 @@
    "yahoo_id": "4046",
    "color": "red",
    "factor": "injury",
-   "reason": "Questionable with a hamstring injury.",
+   "reason": "Questionable with a hamstring injury",
    "evidence": [
     "injury.status",
     "injury.body_part"
    ]
   },
   {
+   "yahoo_id": "4046",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds of 19.2 mph",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "9221",
+   "color": "green",
+   "factor": "teammates",
+   "reason": "Teammate Sione Vaki is out",
+   "evidence": [
+    "teammates_out"
+   ]
+  },
+  {
+   "yahoo_id": "9500",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds of 19.2 mph",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
    "yahoo_id": "2216",
    "color": "red",
    "factor": "injury",
-   "reason": "Questionable with an Achilles injury.",
+   "reason": "Questionable with an Achilles injury",
    "evidence": [
     "injury.status",
     "injury.body_part"

@@ -1,0 +1,47 @@
+{
+ "week": 15,
+ "date": "2026-12-15",
+ "flags": [
+  {
+   "yahoo_id": "1166",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Great matchup against a defense allowing many points to the position.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "7547",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup versus weak secondary.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "5001",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup against stingy defense.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "5892",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Placed on IR with a foot injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": []
+}

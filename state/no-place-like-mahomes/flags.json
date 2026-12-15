@@ -6,17 +6,17 @@
    "yahoo_id": "3163",
    "color": "red",
    "factor": "matchup",
-   "reason": "Tough matchup against a defense allowing only 10.0 points per game to QBs.",
+   "reason": "Facing a defense allowing only 10.0 points per game to quarterbacks.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "matchup.pts_allowed_avg",
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
    "yahoo_id": "8151",
    "color": "green",
    "factor": "lines",
-   "reason": "Large 10.5-point favorite status favors a positive rushing game script.",
+   "reason": "Team is a heavy 10.5-point favorite, which favors positive game script for RBs.",
    "evidence": [
     "lines.spread"
    ]
@@ -27,27 +27,8 @@
    "factor": "matchup",
    "reason": "Favorable matchup against a defense giving up 36.1 points per game to WRs.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
-   ]
-  },
-  {
-   "yahoo_id": "13294",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Low team total of 14.0 points limits scoring opportunities.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "1466",
-   "color": "red",
-   "factor": "matchup",
-   "reason": "Tough matchup against a defense allowing just 10.4 points per game to TEs.",
-   "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "matchup.pts_allowed_avg",
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
@@ -71,10 +52,20 @@
    ]
   },
   {
+   "yahoo_id": "NE",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Heavy 10.5-point underdog with a low 14.0 team total.",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
    "yahoo_id": "7567",
    "color": "red",
    "factor": "injury",
-   "reason": "Placed on IR with a shoulder injury.",
+   "reason": "Placed on injured reserve with a shoulder injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"

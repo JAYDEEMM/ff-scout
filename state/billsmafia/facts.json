@@ -69,7 +69,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 19.88,
+  "projection": 19.87,
   "matchup": {
    "def_rank_vs_pos": 2,
    "pts_allowed_avg": 27.7
@@ -173,7 +173,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 12.17,
+  "projection": 12.32,
   "matchup": {
    "def_rank_vs_pos": 21,
    "pts_allowed_avg": 31.1
@@ -249,7 +249,7 @@
   },
   "lines": {
    "spread": 3.0,
-   "team_total": 18.75,
+   "team_total": 19.25,
    "source": "nflverse"
   },
   "game": {
@@ -330,7 +330,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 6.88,
+  "projection": 6.89,
   "matchup": {
    "def_rank_vs_pos": 14,
    "pts_allowed_avg": 13.3
@@ -782,7 +782,7 @@
   },
   "lines": {
    "spread": 6.5,
-   "team_total": 19.5,
+   "team_total": 19.0,
    "source": "nflverse"
   },
   "game": {

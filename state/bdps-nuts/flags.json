@@ -4,31 +4,20 @@
  "flags": [
   {
    "yahoo_id": "6804",
-   "color": "red",
-   "factor": "weather",
-   "reason": "High winds of 17.8 mph could hamper the passing game.",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total of 28.0 points implies strong scoring potential.",
    "evidence": [
-    "weather.wind_mph"
+    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "6804",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Packers have a high implied team total of 28.0 points.",
+   "color": "red",
+   "factor": "weather",
+   "reason": "Wind speeds of 17.8 mph could hamper passing efficiency.",
    "evidence": [
-    "lines.team_total",
-    "lines.spread"
-   ]
-  },
-  {
-   "yahoo_id": "12489",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Favorable matchup facing defense allowing 24.4 PPG to RBs.",
-   "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "weather.wind_mph"
    ]
   },
   {
@@ -44,44 +33,43 @@
    "yahoo_id": "8134",
    "color": "green",
    "factor": "lines",
-   "reason": "Bills projected for high scoring with 29.5 team total.",
+   "reason": "Bills are projected for a high team total of 29.5 points.",
    "evidence": [
     "lines.team_total"
    ]
   },
   {
    "yahoo_id": "8137",
-   "color": "red",
-   "factor": "matchup",
-   "reason": "Tough matchup against defense ranked 29th against WRs.",
-   "evidence": [
-    "matchup.def_rank_vs_pos"
-   ]
-  },
-  {
-   "yahoo_id": "8137",
    "color": "green",
    "factor": "travel",
-   "reason": "Comes in well-rested with 13 days of rest.",
+   "reason": "Enters with 13 rest days to fully heal and prepare.",
    "evidence": [
     "travel.rest_days"
    ]
   },
   {
-   "yahoo_id": "11604",
+   "yahoo_id": "8137",
    "color": "green",
    "factor": "matchup",
-   "reason": "Favorable matchup against defense ranked 4th vs TEs.",
+   "reason": "Favorable matchup against defense ranked 29th against receivers.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "11604",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup facing the 4th-ranked defense against tight ends.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
    "yahoo_id": "12474",
-   "color": "red",
+   "color": "green",
    "factor": "matchup",
-   "reason": "Tough matchup facing defense ranked 32nd against RBs.",
+   "reason": "Great matchup against the worst-ranked defense vs position.",
    "evidence": [
     "matchup.def_rank_vs_pos"
    ]
@@ -90,7 +78,7 @@
    "yahoo_id": "SF",
    "color": "green",
    "factor": "lines",
-   "reason": "Favored by 10.5 points with a 30.5 team total.",
+   "reason": "Heavy 10.5-point favorite with a high 30.5 team total.",
    "evidence": [
     "lines.spread",
     "lines.team_total"
@@ -100,7 +88,7 @@
    "yahoo_id": "11729",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out for this week with a ribs injury.",
+   "reason": "Ruled out for this game with a ribs injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -110,7 +98,7 @@
    "yahoo_id": "6790",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out for this week with a knee injury.",
+   "reason": "Ruled out for this game with a knee injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -120,7 +108,7 @@
    "yahoo_id": "12512",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out for this week with a concussion.",
+   "reason": "Ruled out for this game due to a concussion.",
    "evidence": [
     "injury.status",
     "injury.body_part"

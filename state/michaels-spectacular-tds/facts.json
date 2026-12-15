@@ -309,7 +309,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 5.49,
+  "projection": 5.5,
   "matchup": {
    "def_rank_vs_pos": 9,
    "pts_allowed_avg": 15.1
@@ -418,7 +418,7 @@
   },
   "lines": {
    "spread": -6.5,
-   "team_total": 26.0,
+   "team_total": 25.5,
    "source": "nflverse"
   },
   "game": {
