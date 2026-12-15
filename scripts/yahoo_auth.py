@@ -21,7 +21,7 @@ def main() -> None:
     if not cid or not secret:
         sys.exit("Put YAHOO_CLIENT_ID and YAHOO_CLIENT_SECRET in .env first.")
     url = "https://api.login.yahoo.com/oauth2/request_auth?" + urlencode(
-        {"client_id": cid, "redirect_uri": REDIRECT, "response_type": "code"})
+        {"client_id": cid, "redirect_uri": REDIRECT, "response_type": "code", "scope": "fspt-r"})
     print("1. Open this URL, sign in and click Agree:\n\n" + url + "\n")
     print("2. The browser will land on a page that fails to load. That's expected.")
     pasted = input("3. Paste the full address from the address bar (or just the code): ").strip()
