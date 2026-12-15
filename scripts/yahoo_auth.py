@@ -1,4 +1,7 @@
-"""One-time Yahoo sign-in. Run: python scripts/yahoo_auth.py
+"""One-time Yahoo sign-in, in two commands (nothing to type in between):
+
+  python scripts/yahoo_auth.py                       prints the sign-in link
+  python scripts/yahoo_auth.py "https://localhost:8080/?code=..."   saves the token
 
 Needs YAHOO_CLIENT_ID and YAHOO_CLIENT_SECRET in .env. Saves YAHOO_REFRESH_TOKEN to .env.
 """
@@ -20,11 +23,14 @@ def main() -> None:
     cid, secret = env.get("YAHOO_CLIENT_ID"), env.get("YAHOO_CLIENT_SECRET")
     if not cid or not secret:
         sys.exit("Put YAHOO_CLIENT_ID and YAHOO_CLIENT_SECRET in .env first.")
-    url = "https://api.login.yahoo.com/oauth2/request_auth?" + urlencode(
-        {"client_id": cid, "redirect_uri": REDIRECT, "response_type": "code", "scope": "fspt-r"})
-    print("1. Open this URL, sign in and click Agree:\n\n" + url + "\n")
-    print("2. The browser will land on a page that fails to load. That's expected.")
-    pasted = input("3. Paste the full address from the address bar (or just the code): ").strip()
+    if len(sys.argv) < 2:
+        url = "https://api.login.yahoo.com/oauth2/request_auth?" + urlencode(
+            {"client_id": cid, "redirect_uri": REDIRECT, "response_type": "code", "scope": "fspt-r"})
+        print("1. Open this URL, sign in and click Agree:\n\n" + url + "\n")
+        print("2. The browser lands on a page that fails to load. That's expected. Copy its full address.")
+        print('3. Run: .venv/bin/python scripts/yahoo_auth.py "<paste the address here>"')
+        return
+    pasted = sys.argv[1].strip()
     code = parse_qs(urlparse(pasted).query).get("code", [pasted])[0]
     r = requests.post("https://api.login.yahoo.com/oauth2/get_token", auth=(cid, secret), timeout=30,
                       data={"grant_type": "authorization_code", "code": code, "redirect_uri": REDIRECT})
