@@ -1,0 +1,82 @@
+{
+ "week": 15,
+ "date": "2026-12-15",
+ "flags": [
+  {
+   "yahoo_id": "6770",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total points expected",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "12507",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Heavy underdogs in this matchup",
+   "evidence": [
+    "lines.spread"
+   ]
+  },
+  {
+   "yahoo_id": "9488",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable opponent defense ranking",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "9488",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Huge favorites with high team total",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "4217",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total points expected",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "12495",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Out with ankle injury",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "12495",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Big underdogs with low team total",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "1479",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total points expected",
+   "evidence": [
+    "lines.team_total"
+   ]
+  }
+ ],
+ "baseline": []
+}

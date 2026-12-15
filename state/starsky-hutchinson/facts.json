@@ -1,0 +1,790 @@
+[
+ {
+  "yahoo_id": "4984",
+  "name": "Josh Allen",
+  "pos": "QB",
+  "nfl_team": "BUF",
+  "slot": "QB",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 23.44,
+  "matchup": {
+   "def_rank_vs_pos": 16,
+   "pts_allowed_avg": 16.9
+  },
+  "weather": {
+   "wind_mph": 3.9,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 29.6
+  },
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 6
+  },
+  "lines": {
+   "spread": -2.5,
+   "team_total": 29.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "CHI",
+   "home": true,
+   "kickoff_utc": "2026-12-20T01:20:00+00:00",
+   "venue_team": "BUF",
+   "roof": "outdoors"
+  },
+  "range": [
+   14.5,
+   33.3
+  ]
+ },
+ {
+  "yahoo_id": "7594",
+  "name": "Chuba Hubbard",
+  "pos": "RB",
+  "nfl_team": "CAR",
+  "slot": "RB",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 17.59,
+  "matchup": {
+   "def_rank_vs_pos": 24,
+   "pts_allowed_avg": 19.7
+  },
+  "weather": {
+   "wind_mph": 4.9,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 52.3
+  },
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": 3.5,
+   "team_total": 26.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "CIN",
+   "home": true,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "CAR",
+   "roof": "outdoors"
+  },
+  "range": [
+   12.2,
+   29.4
+  ]
+ },
+ {
+  "yahoo_id": "12534",
+  "name": "Kyle Monangai",
+  "pos": "RB",
+  "nfl_team": "CHI",
+  "slot": "RB",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 7.77,
+  "matchup": {
+   "def_rank_vs_pos": 14,
+   "pts_allowed_avg": 22.1
+  },
+  "weather": {
+   "wind_mph": 3.9,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 29.6
+  },
+  "travel": {
+   "miles": 455,
+   "tz_shift_hours": 1,
+   "rest_days": 6
+  },
+  "lines": {
+   "spread": 2.5,
+   "team_total": 27.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "BUF",
+   "home": false,
+   "kickoff_utc": "2026-12-20T01:20:00+00:00",
+   "venue_team": "BUF",
+   "roof": "outdoors"
+  },
+  "range": [
+   4.6,
+   17.9
+  ]
+ },
+ {
+  "yahoo_id": "5846",
+  "name": "DK Metcalf",
+  "pos": "WR",
+  "nfl_team": "PIT",
+  "slot": "WR",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 4,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 8.35,
+  "matchup": {
+   "def_rank_vs_pos": 6,
+   "pts_allowed_avg": 34.5
+  },
+  "weather": {
+   "wind_mph": 9.1,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 41.5
+  },
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 6
+  },
+  "lines": {
+   "spread": -2.5,
+   "team_total": 20.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "BAL",
+   "home": true,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "PIT",
+   "roof": "outdoors"
+  },
+  "range": [
+   4.2,
+   12.8
+  ]
+ },
+ {
+  "yahoo_id": "9997",
+  "name": "Zay Flowers",
+  "pos": "WR",
+  "nfl_team": "BAL",
+  "slot": "WR",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 13.59,
+  "matchup": {
+   "def_rank_vs_pos": 23,
+   "pts_allowed_avg": 30.6
+  },
+  "weather": {
+   "wind_mph": 9.1,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 41.5
+  },
+  "travel": {
+   "miles": 197,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": 2.5,
+   "team_total": 18.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "PIT",
+   "home": false,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "PIT",
+   "roof": "outdoors"
+  },
+  "range": [
+   8.7,
+   21.3
+  ]
+ },
+ {
+  "yahoo_id": "7526",
+  "name": "Jaylen Waddle",
+  "pos": "WR",
+  "nfl_team": "DEN",
+  "slot": "WR",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 9.48,
+  "matchup": {
+   "def_rank_vs_pos": 7,
+   "pts_allowed_avg": 34.5
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 608,
+   "tz_shift_hours": -1,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": -6.5,
+   "team_total": 26.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "LV",
+   "home": false,
+   "kickoff_utc": "2026-12-20T21:25:00+00:00",
+   "venue_team": "LV",
+   "roof": "dome"
+  },
+  "range": [
+   4.0,
+   10.4
+  ]
+ },
+ {
+  "yahoo_id": "5844",
+  "name": "T.J. Hockenson",
+  "pos": "TE",
+  "nfl_team": "MIN",
+  "slot": "TE",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 4,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 9.36,
+  "matchup": {
+   "def_rank_vs_pos": 1,
+   "pts_allowed_avg": 18.9
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 10
+  },
+  "lines": {
+   "spread": -4.5,
+   "team_total": 25.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "DET",
+   "home": true,
+   "kickoff_utc": "2026-12-21T01:20:00+00:00",
+   "venue_team": "MIN",
+   "roof": "dome"
+  },
+  "range": [
+   4.6,
+   13.4
+  ]
+ },
+ {
+  "yahoo_id": "6813",
+  "name": "Jonathan Taylor",
+  "pos": "RB",
+  "nfl_team": "IND",
+  "slot": "W/R/T",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 17.44,
+  "matchup": {
+   "def_rank_vs_pos": 11,
+   "pts_allowed_avg": 22.3
+  },
+  "weather": {
+   "wind_mph": 5.1,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 49.8
+  },
+  "travel": {
+   "miles": 250,
+   "tz_shift_hours": -1,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": 1.5,
+   "team_total": 23.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "TEN",
+   "home": false,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "TEN",
+   "roof": "outdoors"
+  },
+  "range": [
+   7.4,
+   23.0
+  ]
+ },
+ {
+  "yahoo_id": "7839",
+  "name": "Evan McPherson",
+  "pos": "K",
+  "nfl_team": "CIN",
+  "slot": "K",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 9.03,
+  "matchup": "unavailable",
+  "weather": {
+   "wind_mph": 4.9,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 52.3
+  },
+  "travel": {
+   "miles": 335,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": -3.5,
+   "team_total": 29.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "CAR",
+   "home": false,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "CAR",
+   "roof": "outdoors"
+  },
+  "range": null
+ },
+ {
+  "yahoo_id": "DEN",
+  "name": "DEN Defense",
+  "pos": "DEF",
+  "nfl_team": "DEN",
+  "slot": "DEF",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": "unavailable",
+  "recent_return": "unavailable",
+  "teammates_out": [],
+  "projection": 8.44,
+  "matchup": "unavailable",
+  "weather": "indoor",
+  "travel": {
+   "miles": 608,
+   "tz_shift_hours": -1,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": -6.5,
+   "team_total": 26.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "LV",
+   "home": false,
+   "kickoff_utc": "2026-12-20T21:25:00+00:00",
+   "venue_team": "LV",
+   "roof": "dome"
+  },
+  "range": null
+ },
+ {
+  "yahoo_id": "13394",
+  "name": "Josh Cameron",
+  "pos": "WR",
+  "nfl_team": "JAX",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 4.35,
+  "matchup": {
+   "def_rank_vs_pos": 19,
+   "pts_allowed_avg": 31.4
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 825,
+   "tz_shift_hours": -1,
+   "rest_days": 6
+  },
+  "lines": {
+   "spread": 3.5,
+   "team_total": 19.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "HOU",
+   "home": false,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "HOU",
+   "roof": null
+  },
+  "range": [
+   0.4,
+   8.1
+  ]
+ },
+ {
+  "yahoo_id": "9753",
+  "name": "Zach Charbonnet",
+  "pos": "RB",
+  "nfl_team": "SEA",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 13.07,
+  "matchup": {
+   "def_rank_vs_pos": 19,
+   "pts_allowed_avg": 21.4
+  },
+  "weather": {
+   "wind_mph": 2.5,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 41.8
+  },
+  "travel": {
+   "miles": 2375,
+   "tz_shift_hours": 3,
+   "rest_days": 6
+  },
+  "lines": {
+   "spread": -11.5,
+   "team_total": 25.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "PHI",
+   "home": false,
+   "kickoff_utc": "2026-12-19T22:00:00+00:00",
+   "venue_team": "PHI",
+   "roof": "outdoors"
+  },
+  "range": [
+   8.5,
+   15.9
+  ]
+ },
+ {
+  "yahoo_id": "9224",
+  "name": "Chase Brown",
+  "pos": "RB",
+  "nfl_team": "CIN",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 11.38,
+  "matchup": {
+   "def_rank_vs_pos": 1,
+   "pts_allowed_avg": 28.3
+  },
+  "weather": {
+   "wind_mph": 4.9,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 52.3
+  },
+  "travel": {
+   "miles": 335,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": -3.5,
+   "team_total": 29.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "CAR",
+   "home": false,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "CAR",
+   "roof": "outdoors"
+  },
+  "range": [
+   6.8,
+   15.2
+  ]
+ },
+ {
+  "yahoo_id": "9502",
+  "name": "Tank Dell",
+  "pos": "WR",
+  "nfl_team": "HOU",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 4.83,
+  "matchup": {
+   "def_rank_vs_pos": 10,
+   "pts_allowed_avg": 34.0
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": -3.5,
+   "team_total": 23.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "JAX",
+   "home": true,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "HOU",
+   "roof": null
+  },
+  "range": [
+   4.3,
+   7.7
+  ]
+ },
+ {
+  "yahoo_id": "7553",
+  "name": "Kyle Pitts Sr.",
+  "pos": "TE",
+  "nfl_team": "ATL",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 7.03,
+  "matchup": {
+   "def_rank_vs_pos": 2,
+   "pts_allowed_avg": 18.2
+  },
+  "weather": {
+   "wind_mph": 6.8,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 45.2
+  },
+  "travel": {
+   "miles": 550,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": 5.5,
+   "team_total": 18.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "WAS",
+   "home": false,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "WAS",
+   "roof": "outdoors"
+  },
+  "range": [
+   1.8,
+   8.9
+  ]
+ },
+ {
+  "yahoo_id": "6130",
+  "name": "Devin Singletary",
+  "pos": "RB",
+  "nfl_team": "NYG",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 4,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 1.19,
+  "matchup": {
+   "def_rank_vs_pos": 23,
+   "pts_allowed_avg": 19.9
+  },
+  "weather": {
+   "wind_mph": 5.3,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 41.2
+  },
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": -3.0,
+   "team_total": 21.75,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "CLE",
+   "home": true,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "NYG",
+   "roof": "outdoors"
+  },
+  "range": [
+   1.2,
+   10.5
+  ]
+ }
+]

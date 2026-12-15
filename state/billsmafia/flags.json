@@ -1,0 +1,82 @@
+{
+ "week": 15,
+ "date": "2026-12-15",
+ "flags": [
+  {
+   "yahoo_id": "11557",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Team total is very low at 14.0 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "11584",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against a defense allowing many points.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "4983",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total of 29.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "13298",
+   "color": "green",
+   "factor": "teammates",
+   "reason": "Teammate Denzel Boston is out.",
+   "evidence": [
+    "teammates_out"
+   ]
+  },
+  {
+   "yahoo_id": "5947",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Recently missed 4 games.",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "9487",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Carries an Out injury designation.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "11624",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds of 19.2 mph.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "5859",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Placed on IR with a hamstring injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": []
+}

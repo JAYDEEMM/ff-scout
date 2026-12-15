@@ -1,0 +1,37 @@
+{
+ "week": 15,
+ "date": "2026-12-15",
+ "flags": [
+  {
+   "yahoo_id": "7523",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Listed as questionable due to a concussion.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "13346",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Ruled out for this week with a concussion.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "6801",
+   "color": "green",
+   "factor": "recent_return",
+   "reason": "Returned from injury recently.",
+   "evidence": [
+    "recent_return.weeks_since_return",
+    "recent_return.games_missed_last_4"
+   ]
+  }
+ ],
+ "baseline": []
+}

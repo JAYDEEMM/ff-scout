@@ -1,0 +1,27 @@
+{
+ "week": 15,
+ "date": "2026-12-15",
+ "flags": [
+  {
+   "yahoo_id": "4046",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with a hamstring injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "2216",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with an Achilles injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": []
+}

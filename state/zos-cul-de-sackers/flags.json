@@ -1,0 +1,17 @@
+{
+ "week": 15,
+ "date": "2026-12-15",
+ "flags": [
+  {
+   "yahoo_id": "13301",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Listed as out with a knee meniscus injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": []
+}

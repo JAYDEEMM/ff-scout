@@ -1,0 +1,710 @@
+[
+ {
+  "yahoo_id": "4046",
+  "name": "Patrick Mahomes",
+  "pos": "QB",
+  "nfl_team": "KC",
+  "slot": "QB",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": "Questionable",
+   "body_part": "Hamstring",
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 19.31,
+  "matchup": {
+   "def_rank_vs_pos": 21,
+   "pts_allowed_avg": 15.9
+  },
+  "weather": {
+   "wind_mph": 19.2,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 55.2
+  },
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 8
+  },
+  "lines": {
+   "spread": -10.5,
+   "team_total": 24.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "NE",
+   "home": true,
+   "kickoff_utc": "2026-12-22T01:15:00+00:00",
+   "venue_team": "KC",
+   "roof": "outdoors"
+  },
+  "range": [
+   11.6,
+   25.2
+  ]
+ },
+ {
+  "yahoo_id": "9221",
+  "name": "Jahmyr Gibbs",
+  "pos": "RB",
+  "nfl_team": "DET",
+  "slot": "RB",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 1,
+   "weeks_since_return": null
+  },
+  "teammates_out": [
+   {
+    "name": "Sione Vaki",
+    "pos": "RB",
+    "status": "Out"
+   }
+  ],
+  "projection": null,
+  "matchup": {
+   "def_rank_vs_pos": 31,
+   "pts_allowed_avg": 18.1
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 541,
+   "tz_shift_hours": -1,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": 4.5,
+   "team_total": 20.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "MIN",
+   "home": false,
+   "kickoff_utc": "2026-12-21T01:20:00+00:00",
+   "venue_team": "MIN",
+   "roof": "dome"
+  },
+  "range": [
+   16.6,
+   37.4
+  ]
+ },
+ {
+  "yahoo_id": "8408",
+  "name": "Jordan Mason",
+  "pos": "RB",
+  "nfl_team": "MIN",
+  "slot": "RB",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 9.26,
+  "matchup": {
+   "def_rank_vs_pos": 17,
+   "pts_allowed_avg": 21.8
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 10
+  },
+  "lines": {
+   "spread": -4.5,
+   "team_total": 25.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "DET",
+   "home": true,
+   "kickoff_utc": "2026-12-21T01:20:00+00:00",
+   "venue_team": "MIN",
+   "roof": "dome"
+  },
+  "range": [
+   4.8,
+   11.7
+  ]
+ },
+ {
+  "yahoo_id": "9500",
+  "name": "Josh Downs",
+  "pos": "WR",
+  "nfl_team": "KC",
+  "slot": "WR",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 7.56,
+  "matchup": {
+   "def_rank_vs_pos": 4,
+   "pts_allowed_avg": 36.1
+  },
+  "weather": {
+   "wind_mph": 19.2,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 55.2
+  },
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 8
+  },
+  "lines": {
+   "spread": -10.5,
+   "team_total": 24.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "NE",
+   "home": true,
+   "kickoff_utc": "2026-12-22T01:15:00+00:00",
+   "venue_team": "KC",
+   "roof": "outdoors"
+  },
+  "range": [
+   3.0,
+   10.5
+  ]
+ },
+ {
+  "yahoo_id": "2216",
+  "name": "Mike Evans",
+  "pos": "WR",
+  "nfl_team": "SF",
+  "slot": "WR",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": "Questionable",
+   "body_part": "Achilles",
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 13.76,
+  "matchup": {
+   "def_rank_vs_pos": 15,
+   "pts_allowed_avg": 32.5
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 314,
+   "tz_shift_hours": 0,
+   "rest_days": 4
+  },
+  "lines": {
+   "spread": -10.5,
+   "team_total": 30.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "LAC",
+   "home": false,
+   "kickoff_utc": "2026-12-18T01:15:00+00:00",
+   "venue_team": "LAC",
+   "roof": "dome"
+  },
+  "range": [
+   6.5,
+   15.1
+  ]
+ },
+ {
+  "yahoo_id": "8112",
+  "name": "Drake London",
+  "pos": "WR",
+  "nfl_team": "ATL",
+  "slot": "WR",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 14.7,
+  "matchup": {
+   "def_rank_vs_pos": 9,
+   "pts_allowed_avg": 34.0
+  },
+  "weather": {
+   "wind_mph": 6.8,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 45.2
+  },
+  "travel": {
+   "miles": 550,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": 5.5,
+   "team_total": 18.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "WAS",
+   "home": false,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "WAS",
+   "roof": "outdoors"
+  },
+  "range": [
+   7.9,
+   17.7
+  ]
+ },
+ {
+  "yahoo_id": "10859",
+  "name": "Sam LaPorta",
+  "pos": "TE",
+  "nfl_team": "DET",
+  "slot": "TE",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 7.96,
+  "matchup": {
+   "def_rank_vs_pos": 27,
+   "pts_allowed_avg": 10.6
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 541,
+   "tz_shift_hours": -1,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": 4.5,
+   "team_total": 20.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "MIN",
+   "home": false,
+   "kickoff_utc": "2026-12-21T01:20:00+00:00",
+   "venue_team": "MIN",
+   "roof": "dome"
+  },
+  "range": [
+   4.0,
+   13.5
+  ]
+ },
+ {
+  "yahoo_id": "12526",
+  "name": "Tetairoa McMillan",
+  "pos": "WR",
+  "nfl_team": "CAR",
+  "slot": "W/R/T",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 13.57,
+  "matchup": {
+   "def_rank_vs_pos": 24,
+   "pts_allowed_avg": 30.2
+  },
+  "weather": {
+   "wind_mph": 4.9,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 52.3
+  },
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": 3.5,
+   "team_total": 26.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "CIN",
+   "home": true,
+   "kickoff_utc": "2026-12-20T18:00:00+00:00",
+   "venue_team": "CAR",
+   "roof": "outdoors"
+  },
+  "range": [
+   6.8,
+   15.9
+  ]
+ },
+ {
+  "yahoo_id": "2747",
+  "name": "Jason Myers",
+  "pos": "K",
+  "nfl_team": "SEA",
+  "slot": "K",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 7.93,
+  "matchup": "unavailable",
+  "weather": {
+   "wind_mph": 2.5,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 41.8
+  },
+  "travel": {
+   "miles": 2375,
+   "tz_shift_hours": 3,
+   "rest_days": 6
+  },
+  "lines": {
+   "spread": -11.5,
+   "team_total": 25.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "PHI",
+   "home": false,
+   "kickoff_utc": "2026-12-19T22:00:00+00:00",
+   "venue_team": "PHI",
+   "roof": "outdoors"
+  },
+  "range": null
+ },
+ {
+  "yahoo_id": "SEA",
+  "name": "SEA Defense",
+  "pos": "DEF",
+  "nfl_team": "SEA",
+  "slot": "DEF",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": "unavailable",
+  "recent_return": "unavailable",
+  "teammates_out": [],
+  "projection": 8.96,
+  "matchup": "unavailable",
+  "weather": {
+   "wind_mph": 2.5,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 41.8
+  },
+  "travel": {
+   "miles": 2375,
+   "tz_shift_hours": 3,
+   "rest_days": 6
+  },
+  "lines": {
+   "spread": -11.5,
+   "team_total": 25.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "PHI",
+   "home": false,
+   "kickoff_utc": "2026-12-19T22:00:00+00:00",
+   "venue_team": "PHI",
+   "roof": "outdoors"
+  },
+  "range": null
+ },
+ {
+  "yahoo_id": "12527",
+  "name": "Ashton Jeanty",
+  "pos": "RB",
+  "nfl_team": "LV",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 11.21,
+  "matchup": {
+   "def_rank_vs_pos": 16,
+   "pts_allowed_avg": 21.9
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": 6.5,
+   "team_total": 19.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "DEN",
+   "home": true,
+   "kickoff_utc": "2026-12-20T21:25:00+00:00",
+   "venue_team": "LV",
+   "roof": "dome"
+  },
+  "range": [
+   8.6,
+   16.8
+  ]
+ },
+ {
+  "yahoo_id": "3271",
+  "name": "Tyler Higbee",
+  "pos": "TE",
+  "nfl_team": "LA",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 6.92,
+  "matchup": {
+   "def_rank_vs_pos": 22,
+   "pts_allowed_avg": 11.9
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 7
+  },
+  "lines": {
+   "spread": -3.5,
+   "team_total": 27.5,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "DAL",
+   "home": true,
+   "kickoff_utc": "2026-12-20T21:25:00+00:00",
+   "venue_team": "LA",
+   "roof": "dome"
+  },
+  "range": [
+   1.9,
+   9.2
+  ]
+ },
+ {
+  "yahoo_id": "9754",
+  "name": "Quentin Johnston",
+  "pos": "WR",
+  "nfl_team": "LAC",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 6.95,
+  "matchup": {
+   "def_rank_vs_pos": 14,
+   "pts_allowed_avg": 33.0
+  },
+  "weather": "indoor",
+  "travel": {
+   "miles": 0,
+   "tz_shift_hours": 0,
+   "rest_days": 4
+  },
+  "lines": {
+   "spread": 10.5,
+   "team_total": 20.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "SF",
+   "home": true,
+   "kickoff_utc": "2026-12-18T01:15:00+00:00",
+   "venue_team": "LAC",
+   "roof": "dome"
+  },
+  "range": [
+   2.1,
+   6.1
+  ]
+ },
+ {
+  "yahoo_id": "11533",
+  "name": "Brandon Aubrey",
+  "pos": "K",
+  "nfl_team": "DAL",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": {
+   "status": null,
+   "body_part": null,
+   "practice": null
+  },
+  "recent_return": {
+   "games_missed_last_4": 0,
+   "weeks_since_return": null
+  },
+  "teammates_out": [],
+  "projection": 8.3,
+  "matchup": "unavailable",
+  "weather": "indoor",
+  "travel": {
+   "miles": 1227,
+   "tz_shift_hours": -2,
+   "rest_days": 13
+  },
+  "lines": {
+   "spread": 3.5,
+   "team_total": 24.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "LA",
+   "home": false,
+   "kickoff_utc": "2026-12-20T21:25:00+00:00",
+   "venue_team": "LA",
+   "roof": "dome"
+  },
+  "range": null
+ },
+ {
+  "yahoo_id": "CHI",
+  "name": "CHI Defense",
+  "pos": "DEF",
+  "nfl_team": "CHI",
+  "slot": "BN",
+  "owner": "me",
+  "waiver_clears": null,
+  "injury": "unavailable",
+  "recent_return": "unavailable",
+  "teammates_out": [],
+  "projection": 4.72,
+  "matchup": "unavailable",
+  "weather": {
+   "wind_mph": 3.9,
+   "precip_mm": 0.0,
+   "snow_cm": 0.0,
+   "temp_f": 29.6
+  },
+  "travel": {
+   "miles": 455,
+   "tz_shift_hours": 1,
+   "rest_days": 6
+  },
+  "lines": {
+   "spread": 2.5,
+   "team_total": 27.0,
+   "source": "nflverse"
+  },
+  "game": {
+   "status": "upcoming",
+   "opponent": "BUF",
+   "home": false,
+   "kickoff_utc": "2026-12-20T01:20:00+00:00",
+   "venue_team": "BUF",
+   "roof": "outdoors"
+  },
+  "range": null
+ }
+]
