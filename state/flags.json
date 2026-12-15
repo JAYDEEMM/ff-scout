@@ -4,58 +4,45 @@
  "flags": [
   {
    "yahoo_id": "3163",
-   "color": "red",
+   "color": "green",
    "factor": "matchup",
-   "reason": "Faces a tough defense allowing just 10.0 points per game to quarterbacks.",
+   "reason": "Favorable matchup against the 32nd-ranked defense against QBs.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
    "yahoo_id": "8151",
    "color": "green",
    "factor": "lines",
-   "reason": "Team is favored by 10.5 points, pointing to a run-heavy game script.",
+   "reason": "Favored by 10.5 points, pointing to a positive game script.",
    "evidence": [
     "lines.spread"
    ]
   },
   {
    "yahoo_id": "10229",
-   "color": "green",
+   "color": "red",
    "factor": "matchup",
-   "reason": "Favorable matchup against a defense allowing 36.1 points per game to receivers.",
+   "reason": "Tough matchup against the 4th-ranked defense against WRs.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
    "yahoo_id": "13294",
-   "color": "red",
+   "color": "green",
    "factor": "matchup",
-   "reason": "Difficult matchup against a defense ranked 31st against wide receivers.",
+   "reason": "Favorable matchup against the 31st-ranked defense against WRs.",
    "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
-   ]
-  },
-  {
-   "yahoo_id": "1466",
-   "color": "red",
-   "factor": "matchup",
-   "reason": "Tough matchup against a defense allowing only 10.4 points per game to tight ends.",
-   "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
    "yahoo_id": "9484",
    "color": "red",
    "factor": "injury",
-   "reason": "Ruled out for this game with a knee injury.",
+   "reason": "Ruled out with a knee injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -75,7 +62,7 @@
    "yahoo_id": "7567",
    "color": "red",
    "factor": "injury",
-   "reason": "Placed on injured reserve with a shoulder injury.",
+   "reason": "Placed on IR with a shoulder injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"

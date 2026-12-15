@@ -17,7 +17,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 15.57,
+  "projection": 15.3,
   "matchup": {
    "def_rank_vs_pos": 32,
    "pts_allowed_avg": 10.0
@@ -29,8 +29,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": 3.5,
-   "team_total": 21.0,
+   "spread": 4.5,
+   "team_total": 20.5,
    "source": "nflverse"
   },
   "game": {
@@ -64,7 +64,7 @@
    "weeks_since_return": 2
   },
   "teammates_out": [],
-  "projection": 20.58,
+  "projection": 20.52,
   "matchup": {
    "def_rank_vs_pos": 15,
    "pts_allowed_avg": 22.1
@@ -168,7 +168,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.78,
+  "projection": 9.66,
   "matchup": {
    "def_rank_vs_pos": 30,
    "pts_allowed_avg": 26.5
@@ -180,8 +180,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": 3.5,
-   "team_total": 21.0,
+   "spread": 4.5,
+   "team_total": 20.5,
    "source": "nflverse"
   },
   "game": {
@@ -215,7 +215,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 10.26,
+  "projection": 10.22,
   "matchup": {
    "def_rank_vs_pos": 4,
    "pts_allowed_avg": 36.1
@@ -319,7 +319,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 10.01,
+  "projection": 9.97,
   "matchup": {
    "def_rank_vs_pos": 28,
    "pts_allowed_avg": 10.4
@@ -457,7 +457,7 @@
   "injury": "unavailable",
   "recent_return": "unavailable",
   "teammates_out": [],
-  "projection": 5.97,
+  "projection": 5.9,
   "matchup": "unavailable",
   "weather": {
    "wind_mph": 3.9,
@@ -503,7 +503,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 5.64,
+  "projection": 5.82,
   "matchup": {
    "def_rank_vs_pos": 22,
    "pts_allowed_avg": 30.7
@@ -555,7 +555,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 6.17,
+  "projection": 6.16,
   "matchup": {
    "def_rank_vs_pos": 15,
    "pts_allowed_avg": 22.1
@@ -607,9 +607,9 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 19.53,
+  "projection": 19.33,
   "matchup": {
-   "def_rank_vs_pos": 12,
+   "def_rank_vs_pos": 11,
    "pts_allowed_avg": 17.7
   },
   "weather": {
@@ -698,7 +698,7 @@
   "injury": "unavailable",
   "recent_return": "unavailable",
   "teammates_out": [],
-  "projection": 4.9,
+  "projection": 4.88,
   "matchup": "unavailable",
   "weather": {
    "wind_mph": 19.2,
