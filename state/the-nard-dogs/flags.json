@@ -1,7 +1,86 @@
 {
  "week": 15,
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "flags": [
+  {
+   "yahoo_id": "8183",
+   "color": "green",
+   "factor": "lines",
+   "reason": "SF has a strong 30.5 implied team total.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "8138",
+   "color": "green",
+   "factor": "lines",
+   "reason": "BUF holds a high 29.75 implied team total.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "5967",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Missed 4 games recently.",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "12519",
+   "color": "green",
+   "factor": "teammates",
+   "reason": "Teammate Stephen Carlson is out on IR.",
+   "evidence": [
+    "teammates_out"
+   ]
+  },
+  {
+   "yahoo_id": "4866",
+   "color": "red",
+   "factor": "lines",
+   "reason": "PHI is a heavy 11.5 underdog with a low 14.0 team total.",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "5872",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with a shoulder injury and missed 4 games.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part",
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "13287",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Placed on IR with an ankle injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "2133",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Placed on IR with a hamstring injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "8183",
    "color": "green",
@@ -68,6 +147,5 @@
     "injury.body_part"
    ]
   }
- ],
- "baseline": []
+ ]
 }

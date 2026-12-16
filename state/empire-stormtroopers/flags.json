@@ -1,7 +1,138 @@
 {
  "week": 15,
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "flags": [
+  {
+   "yahoo_id": "6770",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Missed the last 4 games.",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "6770",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High implied team total of 29.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "12507",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup against defense ranked 27th vs position.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "12507",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Playing on short rest with only 4 days of rest.",
+   "evidence": [
+    "travel.rest_days"
+   ]
+  },
+  {
+   "yahoo_id": "7525",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against defense ranked 31st vs position.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "7525",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Low implied team total of 14.0 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "9488",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Great matchup against defense allowing 39.0 points per game to WRs.",
+   "evidence": [
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "9488",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Long travel distance of 2,375 miles with a 3-hour time shift.",
+   "evidence": [
+    "travel.miles",
+    "travel.tz_shift_hours"
+   ]
+  },
+  {
+   "yahoo_id": "4217",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High implied team total of 30.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "4217",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Playing on short rest with only 4 days of rest.",
+   "evidence": [
+    "travel.rest_days"
+   ]
+  },
+  {
+   "yahoo_id": "4199",
+   "color": "green",
+   "factor": "travel",
+   "reason": "Well-rested coming off 10 days of rest.",
+   "evidence": [
+    "travel.rest_days"
+   ]
+  },
+  {
+   "yahoo_id": "12495",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Listed as Questionable with an ankle injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "12495",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Low implied team total of 14.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "11565",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup against defense allowing only 14.5 points per game to QBs.",
+   "evidence": [
+    "matchup.pts_allowed_avg",
+    "matchup.def_rank_vs_pos"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "6770",
    "color": "green",
@@ -75,6 +206,5 @@
     "lines.team_total"
    ]
   }
- ],
- "baseline": []
+ ]
 }

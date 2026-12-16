@@ -1,7 +1,40 @@
 {
  "week": 15,
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "flags": [
+  {
+   "yahoo_id": "9484",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Out due to a knee injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "NE",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Long travel distance of 1233 miles with a 1-hour time zone shift.",
+   "evidence": [
+    "travel.miles",
+    "travel.tz_shift_hours"
+   ]
+  },
+  {
+   "yahoo_id": "7567",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Placed on IR with a shoulder injury and missed recent games.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part",
+    "recent_return.games_missed_last_4"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "3163",
    "color": "red",
@@ -132,6 +165,5 @@
     "injury.body_part"
    ]
   }
- ],
- "baseline": []
+ ]
 }

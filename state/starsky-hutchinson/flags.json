@@ -1,7 +1,143 @@
 {
  "week": 15,
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "flags": [
+  {
+   "yahoo_id": "4984",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High projected team total of 29.75 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "5846",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Missed all of the last 4 games.",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "5846",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against defense allowing 34.5 points per game to WRs.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "7526",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup facing defense allowing 34.5 points per game to WRs.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "5844",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Listed as questionable due to an illness.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "5844",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Missed all of the last 4 games.",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "5844",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Top matchup against defense allowing 18.9 points per game to tight ends.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "7839",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High projected team total of 29.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "9753",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Cross-country travel of 2,375 miles and a 3-hour time zone shift.",
+   "evidence": [
+    "travel.miles",
+    "travel.tz_shift_hours"
+   ]
+  },
+  {
+   "yahoo_id": "9224",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Great matchup against defense allowing 28.3 points per game to RBs.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "9224",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High projected team total of 29.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "9502",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against defense allowing 34.0 points per game to WRs.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "7553",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against defense allowing 18.2 points per game to tight ends.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "6130",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Missed all of the last 4 games.",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "4984",
    "color": "green",
@@ -74,6 +210,5 @@
     "recent_return.games_missed_last_4"
    ]
   }
- ],
- "baseline": []
+ ]
 }

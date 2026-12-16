@@ -1,7 +1,38 @@
 {
  "week": 15,
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "flags": [
+  {
+   "yahoo_id": "6804",
+   "color": "green",
+   "factor": "lines",
+   "reason": "GB has a high 28.0 implied team total.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "11729",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Vaki is questionable due to a concussion.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "12512",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Judkins is questionable due to a concussion.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "6804",
    "color": "red",
@@ -41,6 +72,5 @@
     "injury.body_part"
    ]
   }
- ],
- "baseline": []
+ ]
 }

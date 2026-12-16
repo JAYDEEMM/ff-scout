@@ -1,7 +1,82 @@
 {
  "week": 15,
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "flags": [
+  {
+   "yahoo_id": "1166",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup against a defense ranking 2nd against quarterbacks.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "7547",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Great matchup against a defense ranking 30th against wide receivers.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "3214",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High wind speeds of 22.2 mph could limit passing output.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "5001",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against the 32nd-ranked defense against tight ends.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "7588",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against a defense ranked 29th against running backs.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "6786",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against a defense ranked 29th against wide receivers.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "5892",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Currently on Injured Reserve with a foot injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "421",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup against a defense ranking 3rd against quarterbacks.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "1166",
    "color": "green",
@@ -68,6 +143,5 @@
     "lines.team_total"
    ]
   }
- ],
- "baseline": []
+ ]
 }

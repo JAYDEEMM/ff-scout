@@ -1,7 +1,97 @@
 {
  "week": 15,
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "flags": [
+  {
+   "yahoo_id": "4046",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with a hamstring injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "4046",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds at 22.2 mph could limit passing output.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "9221",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against defense ranking 31st vs RBs.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "9500",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against defense allowing 36.1 pts/game to WRs.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "9500",
+   "color": "red",
+   "factor": "weather",
+   "reason": "22.2 mph winds may hinder passing performance.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "2216",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with an Achilles injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "10859",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Tough matchup against defense ranking 27th vs TEs.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "2747",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Long travel of 2,375 miles and a 3-hour time zone shift.",
+   "evidence": [
+    "travel.miles",
+    "travel.tz_shift_hours"
+   ]
+  },
+  {
+   "yahoo_id": "SEA",
+   "color": "red",
+   "factor": "travel",
+   "reason": "Long travel of 2,375 miles with a 3-hour time zone change.",
+   "evidence": [
+    "travel.miles",
+    "travel.tz_shift_hours"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "4046",
    "color": "red",
@@ -12,6 +102,5 @@
     "injury.body_part"
    ]
   }
- ],
- "baseline": []
+ ]
 }
