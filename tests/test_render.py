@@ -166,3 +166,11 @@ def test_logo_on_league_page_and_team_pages():
     team = render(**case(league={"teams": [("Alpha", "alpha")], "current": "alpha"}))
     assert 'src="../logo-mark.png"' in team and 'href="../favicon.png"' in team
     assert 'href="favicon.png"' in render(**case())  # single-team page sits next to the assets
+
+
+def test_projection_shows_change_since_yesterday():
+    roster = [{**fact("1", "Down Guy"), "projection": 8.9, "proj_change": -1.3},
+              {**fact("2", "Up Guy"), "projection": 21.3, "proj_change": 0.8},
+              {**fact("3", "Flat Guy"), "projection": 7.8, "proj_change": None}]
+    h = render(**case(roster=roster, flags=[], reps={}))
+    assert "▼1.3" in h and "▲0.8" in h and h.count("▼1.3") == 2 and "▲0.0" not in h  # both views; flat player untagged

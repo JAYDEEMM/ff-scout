@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace as NS
 
 import polars as pl
@@ -269,3 +269,18 @@ def test_league_run_publishes_the_logo_files(env, tmp_path):
                  state_dir=tmp_path / "state", now=NOW)
     for name in ("logo.jpg", "logo-mark.png", "favicon.png"):
         assert (tmp_path / "site" / name).stat().st_size > 0
+
+
+def test_projection_change_vs_yesterday(env, monkeypatch, tmp_path):
+    st, site = tmp_path / "state", tmp_path / "site"
+    monkeypatch.setattr(m.sleeper, "fetch_projections", lambda season, week: {"s1": {"pts_ppr": 11.0}})
+    m.run(CFG, force=True, out_dir=site, state_dir=st, now=NOW)
+    assert all(f.get("proj_change") is None for f in json.loads((st / "facts.json").read_text()))  # no yesterday yet
+    monkeypatch.setattr(m.sleeper, "fetch_projections", lambda season, week: {"s1": {"pts_ppr": 12.5}})
+    m.run(CFG, force=True, out_dir=site, state_dir=st, now=NOW + timedelta(days=1))
+    changed = [f for f in json.loads((st / "facts.json").read_text()) if f.get("proj_change") is not None]
+    assert [f["proj_change"] for f in changed] == [1.5]
+    assert [r["proj_change"] for r in json.loads((site / "data.json").read_text())["roster"] if r.get("proj_change")] == [1.5]
+    monkeypatch.setattr(m.sleeper, "fetch_projections", lambda season, week: {"s1": {"pts_ppr": 13.0}})
+    m.run(CFG, force=True, out_dir=site, state_dir=st, now=NOW + timedelta(days=1, hours=1))
+    assert [f["proj_change"] for f in json.loads((st / "facts.json").read_text()) if f.get("proj_change")] == [2.0]

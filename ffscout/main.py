@@ -221,6 +221,13 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     prev_path = state_dir / "flags.json"
     state = baseline_state(json.loads(prev_path.read_text()) if prev_path.exists() else None, week,
                            now.astimezone(ZoneInfo(cfg.tz)).date().isoformat(), roster_flags)
+    proj_path = state_dir / "proj.json"  # same day/week baseline rule as flags, keyed by player
+    proj = baseline_state(json.loads(proj_path.read_text()) if proj_path.exists() else None, week,
+                          state["date"], {f["yahoo_id"]: f["projection"] for f in roster})
+    for f in roster:
+        b = (proj["baseline"] or {}).get(f["yahoo_id"])
+        f["proj_change"] = (round(f["projection"] - b, 1) or None) if b is not None and f["projection"] is not None else None
+    proj_path.write_text(json.dumps(proj))
     live = {f["yahoo_id"] for f in roster if f["game"]["status"] in ("upcoming", "bye")}
     changes = diff.changes([f for f in state["baseline"] if f["yahoo_id"] in live], roster_flags)
     moves = lineup_moves(roster, roster_flags, reps)
