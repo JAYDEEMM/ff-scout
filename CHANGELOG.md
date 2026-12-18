@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1 — 2026-12-18
+
+### New
+- Latest injury news on your team page: under each of your players tagged Questionable, Doubtful or Out, up to 2 recent headlines with the source and a link. Social media posts are left out. News also feeds the Ask bar.
+
+### Fixed
+- Pages now refresh every day. GitHub often starts scheduled runs hours late, which caused the morning build to be skipped; the daily build now runs on the first run after 7am. Game-time updates for your team now start up to 3 hours before kickoff.
+
 ## v1.0 — 2026-12-18
 
 First release of Moneyball Analytics: a phone page that scouts every fantasy team in the league before each game and says what to change.
