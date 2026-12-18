@@ -23,12 +23,24 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 TEAM_PAUSE_S = 15
 
 
-def should_run(now_utc: datetime, kickoffs_utc: list[datetime], tz: str) -> bool:
-    # shortcut: relies on the */30 cron landing in each 30-min window; GitHub cron can be late — if runs get skipped, widen windows and dedupe via state/last_run.
+def morning_due(now_utc: datetime, tz: str, last_built: str | None) -> bool:
+    """The day's full build: any run from 7am on, once per local day. GitHub often starts scheduled runs hours late."""
     local = now_utc.astimezone(ZoneInfo(tz))
-    if local.hour == 7 and local.minute < 30:
-        return True
-    return any(timedelta(minutes=60) <= k - now_utc < timedelta(minutes=90) for k in kickoffs_utc)
+    return local.hour >= 7 and last_built != local.date().isoformat()
+
+
+def should_run(now_utc: datetime, kickoffs_utc: list[datetime], tz: str, last_built: str | None = None) -> bool:
+    return morning_due(now_utc, tz, last_built) or any(timedelta(0) < k - now_utc <= timedelta(hours=3) for k in kickoffs_utc)
+
+
+def _last_built(state_dir: Path) -> str | None:
+    p = state_dir / "last_build.txt"
+    return p.read_text().strip() if p.exists() else None
+
+
+def _mark_built(state_dir: Path, now: datetime, tz: str) -> None:
+    state_dir.mkdir(parents=True, exist_ok=True)
+    (state_dir / "last_build.txt").write_text(now.astimezone(ZoneInfo(tz)).date().isoformat())
 
 
 def baseline_state(prev: dict | None, week: int, today: str, flags_now: list[dict]) -> dict:
@@ -107,7 +119,7 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
         return 1
     kickoffs = [datetime.fromisoformat(nflverse._kickoff_utc(d, t)) for d, t in sched.select("gameday", "gametime").iter_rows()
                 if d and t]
-    if not force and not should_run(now, kickoffs, cfg.tz):
+    if not force and not should_run(now, kickoffs, cfg.tz, _last_built(state_dir)):
         print("Not a scheduled window; nothing to do.")
         return 0
     unavailable, notes = [], []
@@ -250,6 +262,8 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     (state_dir / "facts.json").write_text(json.dumps(roster, indent=1))
     if error is None:  # a failed AI call would otherwise wipe the flags and show everything as gone, then new
         prev_path.write_text(json.dumps(state, indent=1))
+    if not force:  # single-team mode; league mode tracks its own day
+        _mark_built(state_dir, now, cfg.tz)
     print(f"Wrote {out_dir / 'index.html'}: {len(roster)} players, {len(roster_flags)} flags, week {week}")
     return 0
 
@@ -285,9 +299,9 @@ def run_league(cfg: Config, *, force: bool, league_path: Path, out_dir: Path, st
             return 1
         kickoffs = [datetime.fromisoformat(nflverse._kickoff_utc(d, t))
                     for d, t in sched.select("gameday", "gametime").iter_rows() if d and t]
-        local = now.astimezone(ZoneInfo(cfg.tz))
-        morning = local.hour == 7 and local.minute < 30
-        if not force and not should_run(now, kickoffs, cfg.tz):
+        last = _last_built(state_dir)
+        morning = morning_due(now, cfg.tz, last)
+        if not force and not should_run(now, kickoffs, cfg.tz, last):
             print("Not a scheduled window; nothing to do.")
             return 0
         everyone = [p for t in teams for p in t["roster"]]
@@ -307,6 +321,8 @@ def run_league(cfg: Config, *, force: bool, league_path: Path, out_dir: Path, st
             elif (team_state / "page.html").exists():
                 team_out.mkdir(parents=True, exist_ok=True)
                 shutil.copy(team_state / "page.html", team_out / "index.html")
+    if force or morning:
+        _mark_built(state_dir, now, cfg.tz)
     rows = []
     for t in teams:
         p = state_dir / t["slug"] / "summary.json"

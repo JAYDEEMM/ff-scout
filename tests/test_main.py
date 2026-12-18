@@ -21,16 +21,43 @@ def test_should_run_morning():
     assert m.should_run(utc("2026-12-16T13:10"), [], "America/Chicago")
 
 
+def test_should_run_late_morning_build_when_not_built_today():
+    # GitHub often starts scheduled runs hours late; the day's build still happens
+    assert m.should_run(utc("2026-12-16T21:00"), [], "America/Chicago", last_built="2026-12-15")
+
+
+def test_should_not_run_twice_a_day():
+    assert not m.should_run(utc("2026-12-16T21:00"), [], "America/Chicago", last_built="2026-12-16")
+
+
+def test_should_not_run_before_7am():
+    assert not m.should_run(utc("2026-12-16T12:30"), [], "America/Chicago", last_built="2026-12-15")
+
+
 def test_should_run_before_kickoff():
-    assert m.should_run(utc("2026-12-20T16:45"), [utc("2026-12-20T18:00")], "America/Chicago")
+    assert m.should_run(utc("2026-12-20T16:45"), [utc("2026-12-20T18:00")], "America/Chicago", last_built="2026-12-20")
+
+
+def test_should_run_up_to_3_hours_before_kickoff():
+    assert m.should_run(utc("2026-12-20T15:10"), [utc("2026-12-20T18:00")], "America/Chicago", last_built="2026-12-20")
 
 
 def test_should_not_run_midday():
-    assert not m.should_run(utc("2026-12-16T19:00"), [utc("2026-12-20T18:00")], "America/Chicago")
+    assert not m.should_run(utc("2026-12-16T19:00"), [utc("2026-12-20T18:00")], "America/Chicago", last_built="2026-12-16")
 
 
 def test_should_not_run_after_kickoff():
-    assert not m.should_run(utc("2026-12-20T18:30"), [utc("2026-12-20T18:00")], "America/Chicago")
+    assert not m.should_run(utc("2026-12-20T18:30"), [utc("2026-12-20T18:00")], "America/Chicago", last_built="2026-12-20")
+
+
+def test_late_scheduled_run_builds_every_team_once_a_day(env, tmp_path):
+    d, st = league_dir(tmp_path), tmp_path / "state"
+    afternoon = datetime(2026, 12, 18, 21, 0, tzinfo=timezone.utc)  # 3pm Central, no game near
+    assert m.run_league(CFG, force=False, league_path=d, out_dir=tmp_path / "site", state_dir=st, now=afternoon) == 0
+    assert (tmp_path / "site/beta/index.html").exists() and env.calls
+    env.calls.clear()
+    m.run_league(CFG, force=False, league_path=d, out_dir=tmp_path / "site2", state_dir=st, now=afternoon + timedelta(hours=1))
+    assert env.calls == []  # already built today
 
 
 SCHED = pl.DataFrame({
@@ -98,6 +125,7 @@ def test_run_yahoo_down_without_roster_file_writes_nothing(env, monkeypatch, tmp
 
 def test_run_gate_skips_quietly(env, tmp_path):
     midday = datetime(2026, 12, 16, 19, 0, tzinfo=timezone.utc)
+    (tmp_path / "last_build.txt").write_text("2026-12-16")  # the day's build already ran
     assert m.run(CFG, force=False, out_dir=tmp_path, state_dir=tmp_path, now=midday) == 0
     assert not (tmp_path / "index.html").exists()
 
@@ -239,6 +267,7 @@ def test_kickoff_run_rebuilds_only_your_team(env, tmp_path):
     beta_before = (tmp_path / "site/beta/index.html").read_text()
     (tmp_path / "site").rename(tmp_path / "old-site")  # each Actions run starts with no site folder
     kickoff_window = datetime(2026, 12, 20, 16, 45, tzinfo=timezone.utc)
+    (tmp_path / "state/last_build.txt").write_text("2026-12-20")  # that day's morning build already ran
     env.calls.clear()
     assert m.run_league(CFG, force=False, league_path=d, out_dir=tmp_path / "site",
                         state_dir=tmp_path / "state", now=kickoff_window) == 0
