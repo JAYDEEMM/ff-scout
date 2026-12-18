@@ -14,6 +14,8 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#13294B}
 .sr{position:absolute;opacity:0;pointer-events:none}
 .dd,.a .cell .dd{display:inline;margin:0;font-weight:700;font-size:12px}.dd.up{color:#007a3b}.dd.dn{color:#b3001f}
+.a .cell ul.news{display:block;overflow:visible}
+.news{list-style:none;margin:4px 0 0;padding:0;font-size:12px;line-height:1.35}.news li{margin-top:2px}.news .h{font-weight:700}.news a{color:#13294B}
 nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:8px;background:#0d1d36}
 nav label{flex:1;text-align:center;padding:8px 0;border-radius:6px;color:#c6d0e0;font:600 14px/1 system-ui;cursor:pointer}
 #tab-a:checked~nav [for=tab-a],#tab-b:checked~nav [for=tab-b],#tab-c:checked~nav [for=tab-c]{background:#fff;color:#13294B}
@@ -188,6 +190,12 @@ def _delta(f: dict) -> str:
             f'{"▲" if d > 0 else "▼"}{abs(d):.1f}<span class="sr"> vs yesterday</span></span>')
 
 
+def _news(f: dict) -> str:
+    items = "".join(f'<li><a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["title"])}</a> · {e(n["source"])}</li>'
+                    for n in f.get("news") or [])
+    return f'<ul class="news"><li class="h">Latest news</li>{items}</ul>' if items else ""
+
+
 def _is_out(f: dict) -> bool:
     return isinstance(f.get("injury"), dict) and f["injury"].get("status") in ("Out", "IR", "Doubtful", "Sus", "PUP")
 
@@ -324,7 +332,7 @@ def _wristband(ctx: dict) -> str:
             label = f["pos"] if f["slot"] in BENCH else _slot(f["slot"])
             proj = f" · {e(_proj(f))}{_delta(f)}" if _proj(f) else ""
             cells.append(f'<div class="cell {_state(f, fl)}"><span class="s">{e(label)}</span><div><b>{e(f["name"])}</b>'
-                         f'<span>{e(_game(f, tz))}{proj}</span>{_flag_list(fl)}</div></div>')
+                         f'<span>{e(_game(f, tz))}{proj}</span>{_flag_list(fl)}{_news(f)}</div></div>')
         if cells:
             sections.append(f'<h2>{title}</h2><div class="band">{"".join(cells)}</div>')
     key = ('<div class="key"><span><i style="background:#00A651"></i>Boost</span><span><i style="background:#FFD100">'
@@ -390,7 +398,7 @@ def _broadcast(ctx: dict) -> str:
         right = "Out" if st == "x" else "Final" if st == "d" else _proj(f)
         label = f["slot"] if f["slot"] in BENCH else _slot(f["slot"])
         return (f'<div class="pl{" d" if st == "d" else ""}" style="--t:{TEAM_COLORS.get(f["nfl_team"], "#0B2A5B")}"><i></i>'
-                f'<div><b>{e(f["name"])}</b><span>{e(label)} {e(_vs(f))}</span>{why_html}</div><em>{e(right)}{"" if st in ("x", "d") else _delta(f)}</em></div>')
+                f'<div><b>{e(f["name"])}</b><span>{e(label)} {e(_vs(f))}</span>{why_html}{_news(f)}</div><em>{e(right)}{"" if st in ("x", "d") else _delta(f)}</em></div>')
 
     groups: dict[str, list[dict]] = {}
     for f in sorted(starters, key=lambda f: f["game"].get("kickoff_utc") or "9"):

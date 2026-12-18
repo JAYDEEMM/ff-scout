@@ -60,3 +60,8 @@ def test_optional_alert_topic_and_last_week():
 def test_optional_ask_url():
     assert load_config({**REQUIRED}).ask_url is None
     assert load_config({**REQUIRED, "ASK_URL": "https://ask.test/"}).ask_url == "https://ask.test/"
+
+
+def test_optional_tavily_key():
+    assert load_config({**REQUIRED}).tavily_api_key is None
+    assert load_config({**REQUIRED, "TAVILY_API_KEY": "tv"}).tavily_api_key == "tv"

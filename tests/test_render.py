@@ -174,3 +174,11 @@ def test_projection_shows_change_since_yesterday():
               {**fact("3", "Flat Guy"), "projection": 7.8, "proj_change": None}]
     h = render(**case(roster=roster, flags=[], reps={}))
     assert "▼1.3" in h and "▲0.8" in h and h.count("▼1.3") == 2 and "▲0.0" not in h  # both views; flat player untagged
+
+
+def test_injured_player_shows_news_links():
+    hl = [{"title": "Kraft <out> for season", "url": "https://www.espn.com/x?a=1&b=2", "source": "espn.com"}]
+    roster = [{**fact("1", "Hurt Guy"), "news": hl}]
+    h = render(**case(roster=roster, flags=[], reps={}))
+    assert h.count('href="https://www.espn.com/x?a=1&amp;b=2"') == 2  # Wristband and Broadcast
+    assert "Kraft &lt;out&gt; for season" in h and "espn.com" in h and 'rel="noopener"' in h

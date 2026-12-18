@@ -1,3 +1,4 @@
+import dataclasses
 import json
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace as NS
@@ -313,3 +314,25 @@ def test_projection_change_vs_yesterday(env, monkeypatch, tmp_path):
     monkeypatch.setattr(m.sleeper, "fetch_projections", lambda season, week: {"s1": {"pts_ppr": 13.0}})
     m.run(CFG, force=True, out_dir=site, state_dir=st, now=NOW + timedelta(days=1, hours=1))
     assert [f["proj_change"] for f in json.loads((st / "facts.json").read_text()) if f.get("proj_change")] == [2.0]
+
+
+def test_injured_starter_gets_news_once_per_player(env, monkeypatch, tmp_path):
+    asked = []
+    monkeypatch.setattr(m.news, "fetch_news", lambda name, team, key: asked.append((name, team, key)) or
+                        [{"title": "WR limited Thursday", "url": "https://espn.com/1", "source": "espn.com"}])
+    cfg = dataclasses.replace(CFG, tavily_api_key="tv")
+    m.run(cfg, force=True, out_dir=tmp_path / "site", state_dir=tmp_path / "state", now=NOW)
+    assert asked == [("KC WR", "KC", "tv")]  # the Questionable starter only, not the healthy free agent
+    assert "WR limited Thursday" in (tmp_path / "site/index.html").read_text()
+    assert json.loads((tmp_path / "site/data.json").read_text())["roster"][0]["news"][0]["source"] == "espn.com"
+
+
+def test_news_failure_still_builds_page(env, monkeypatch, tmp_path):
+    monkeypatch.setattr(m.news, "fetch_news", lambda *a: (_ for _ in ()).throw(RuntimeError("down")))
+    assert m.run(dataclasses.replace(CFG, tavily_api_key="tv"), force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW) == 0
+    assert "News unavailable" in (tmp_path / "index.html").read_text()
+
+
+def test_no_news_without_key(env, monkeypatch, tmp_path):
+    monkeypatch.setattr(m.news, "fetch_news", lambda *a: pytest.fail("searched without a key"))
+    assert m.run(CFG, force=True, out_dir=tmp_path, state_dir=tmp_path, now=NOW) == 0

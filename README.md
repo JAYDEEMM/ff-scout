@@ -67,3 +67,9 @@ Team pages can carry an Ask bar for plain-English questions ("Should I start Dan
 Gemini using that team's data, plus a free Tavily web search for news-type questions. It runs through a small
 Cloudflare Worker in `ask-worker/` that keeps the Gemini key secret: deploy it (see `ask-worker/README.md`), then
 set `ASK_URL` to its address as a GitHub secret.
+
+## Injury news
+
+With a `TAVILY_API_KEY` GitHub secret, your team page shows the latest news headlines (with links) under each of
+your players tagged Questionable, Doubtful or Out. At most 6 searches per build, from the last 3 days; social sites
+are skipped. Without the key, no news is shown.

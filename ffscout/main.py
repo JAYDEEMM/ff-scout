@@ -13,7 +13,7 @@ from ffscout import diff, extras, flags, league, render, score
 from ffscout.config import Config, load_config
 from ffscout.moves import OUT_STATUSES as OUT, lineup_moves
 from ffscout.facts import build_facts
-from ffscout.sources import manual, nflverse, odds, sleeper, weather, yahoo
+from ffscout.sources import manual, news, nflverse, odds, sleeper, weather, yahoo
 from ffscout.teams import stadium
 
 POOL_SEND_PER_POS = 8
@@ -21,6 +21,8 @@ POOL_SEND_PER_POS = 8
 # (about two calls per team) under it. Drop it on a paid key.
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 TEAM_PAUSE_S = 15
+NEWS_STATUSES = {"Questionable", "Doubtful", "Out"}  # IR, Sus and PUP news won't change a lineup this week
+MAX_NEWS = 6  # Tavily searches per build; the free plan is ~1,000 a month
 
 
 def morning_due(now_utc: datetime, tz: str, last_built: str | None) -> bool:
@@ -228,6 +230,13 @@ def run(cfg: Config, *, force: bool, out_dir: Path, state_dir: Path, now: dateti
     extra = {"matchup": extra_matchup, "coming": coming, "streamers": extras.streamers(pool),
              "trending": extras.trending(raw_trending or [], players or {}, league_rostered or roster, red_positions)}
 
+    if alerts and cfg.tavily_api_key:  # your own team only
+        hurt = [f for f in roster if isinstance(f["injury"], dict) and f["injury"].get("status") in NEWS_STATUSES]
+        for f in hurt[:MAX_NEWS]:
+            got = _try("News", unavailable, news.fetch_news, f["name"], f["nfl_team"], cfg.tavily_api_key)
+            if got is None:
+                break  # Tavily down or out of credits: stop spending searches this build
+            f["news"] = got
     state_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
     prev_path = state_dir / "flags.json"

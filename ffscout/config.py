@@ -21,6 +21,7 @@ class Config:
     ntfy_topic: str | None = None  # phone alerts via ntfy.sh; keep it secret, anyone with the name can read it
     last_week: int = 17  # last week of your fantasy playoffs, for the coming-weeks outlook
     ask_url: str | None = None  # address of the deployed ask-worker; the Ask bar is hidden without it
+    tavily_api_key: str | None = None  # injury news for your own players; no news without it
 
 
 def read_dotenv(path: Path = Path(".env")) -> dict[str, str]:
@@ -54,6 +55,7 @@ def load_config(env: Mapping[str, str] | None = None) -> Config:
         ntfy_topic=env.get("NTFY_TOPIC") or None,
         last_week=int(env.get("LAST_WEEK") or 17),
         ask_url=env.get("ASK_URL") or None,
+        tavily_api_key=env.get("TAVILY_API_KEY") or None,
     )
 
 
