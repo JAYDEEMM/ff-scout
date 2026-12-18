@@ -17,7 +17,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 17.73,
+  "projection": 17.72,
   "matchup": {
    "def_rank_vs_pos": 2,
    "pts_allowed_avg": 20.3
@@ -44,7 +44,8 @@
   "range": [
    11.3,
    21.9
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8228",
@@ -64,16 +65,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 10.76,
+  "projection": 10.61,
   "matchup": {
    "def_rank_vs_pos": 22,
    "pts_allowed_avg": 20.5
   },
   "weather": {
-   "wind_mph": 10.6,
+   "wind_mph": 12.0,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 41.7
+   "temp_f": 42.3
   },
   "travel": {
    "miles": 0,
@@ -96,7 +97,8 @@
   "range": [
    7.1,
    17.5
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "10219",
@@ -116,7 +118,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 0.49,
+  "projection": 0.52,
   "matchup": {
    "def_rank_vs_pos": 20,
    "pts_allowed_avg": 21.1
@@ -128,8 +130,8 @@
    "rest_days": 6
   },
   "lines": {
-   "spread": 3.0,
-   "team_total": 19.75,
+   "spread": 3.5,
+   "team_total": 18.5,
    "source": "nflverse"
   },
   "game": {
@@ -143,7 +145,8 @@
   "range": [
    1.7,
    10.1
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "7547",
@@ -163,7 +166,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 14.19,
+  "projection": 14.18,
   "matchup": {
    "def_rank_vs_pos": 30,
    "pts_allowed_avg": 26.5
@@ -190,7 +193,8 @@
   "range": [
    9.9,
    22.3
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "2449",
@@ -210,16 +214,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.68,
+  "projection": 9.67,
   "matchup": {
    "def_rank_vs_pos": 12,
    "pts_allowed_avg": 33.2
   },
   "weather": {
-   "wind_mph": 9.2,
+   "wind_mph": 8.7,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 46.7
+   "temp_f": 46.2
   },
   "travel": {
    "miles": 0,
@@ -242,7 +246,8 @@
   "range": [
    6.1,
    13.5
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8146",
@@ -262,7 +267,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 12.47,
+  "projection": 12.48,
   "matchup": {
    "def_rank_vs_pos": 16,
    "pts_allowed_avg": 32.0
@@ -274,8 +279,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -4.5,
-   "team_total": 24.0,
+   "spread": -5.5,
+   "team_total": 24.5,
    "source": "nflverse"
   },
   "game": {
@@ -289,7 +294,8 @@
   "range": [
    5.6,
    13.8
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "3214",
@@ -309,16 +315,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 4.85,
+  "projection": 4.87,
   "matchup": {
    "def_rank_vs_pos": 9,
    "pts_allowed_avg": 15.1
   },
   "weather": {
-   "wind_mph": 22.2,
+   "wind_mph": 20.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 57.6
+   "temp_f": 55.8
   },
   "travel": {
    "miles": 1233,
@@ -341,7 +347,8 @@
   "range": [
    4.3,
    10.5
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "5001",
@@ -361,7 +368,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 5.9,
+  "projection": 5.8,
   "matchup": {
    "def_rank_vs_pos": 32,
    "pts_allowed_avg": 9.7
@@ -373,8 +380,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -3.0,
-   "team_total": 22.75,
+   "spread": -3.5,
+   "team_total": 22.0,
    "source": "nflverse"
   },
   "game": {
@@ -388,7 +395,8 @@
   "range": [
    2.9,
    7.4
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "3678",
@@ -429,7 +437,8 @@
    "venue_team": "LV",
    "roof": "dome"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "DET",
@@ -463,7 +472,8 @@
    "venue_team": "MIN",
    "roof": "dome"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "7588",
@@ -510,7 +520,8 @@
   "range": [
    6.8,
    22.2
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "6786",
@@ -557,7 +568,8 @@
   "range": [
    12.1,
    27.0
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8130",
@@ -577,7 +589,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 12.71,
+  "projection": 12.59,
   "matchup": {
    "def_rank_vs_pos": 11,
    "pts_allowed_avg": 13.7
@@ -589,8 +601,8 @@
    "rest_days": 14
   },
   "lines": {
-   "spread": 4.5,
-   "team_total": 19.5,
+   "spread": 5.5,
+   "team_total": 19.0,
    "source": "nflverse"
   },
   "game": {
@@ -604,7 +616,8 @@
   "range": [
    8.8,
    16.9
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "5892",
@@ -636,8 +649,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -3.0,
-   "team_total": 22.75,
+   "spread": -3.5,
+   "team_total": 22.0,
    "source": "nflverse"
   },
   "game": {
@@ -651,7 +664,8 @@
   "range": [
    3.8,
    10.7
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "421",
@@ -671,7 +685,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 18.62,
+  "projection": 18.54,
   "matchup": {
    "def_rank_vs_pos": 3,
    "pts_allowed_avg": 20.2
@@ -698,7 +712,8 @@
   "range": [
    6.3,
    20.4
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "LA",
@@ -732,6 +747,7 @@
    "venue_team": "LA",
    "roof": "dome"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  }
 ]

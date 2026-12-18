@@ -8,8 +8,8 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": "Questionable",
-   "body_part": "Hamstring",
+   "status": null,
+   "body_part": null,
    "practice": null
   },
   "recent_return": {
@@ -17,16 +17,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 17.45,
+  "projection": 17.47,
   "matchup": {
    "def_rank_vs_pos": 21,
    "pts_allowed_avg": 15.9
   },
   "weather": {
-   "wind_mph": 22.2,
+   "wind_mph": 20.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 57.6
+   "temp_f": 55.8
   },
   "travel": {
    "miles": 0,
@@ -49,7 +49,8 @@
   "range": [
    11.6,
    25.2
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "9221",
@@ -96,7 +97,8 @@
   "range": [
    16.6,
    37.4
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8408",
@@ -116,7 +118,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.29,
+  "projection": 9.28,
   "matchup": {
    "def_rank_vs_pos": 17,
    "pts_allowed_avg": 21.8
@@ -143,7 +145,8 @@
   "range": [
    4.8,
    11.7
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "9500",
@@ -169,10 +172,10 @@
    "pts_allowed_avg": 36.1
   },
   "weather": {
-   "wind_mph": 22.2,
+   "wind_mph": 20.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 57.6
+   "temp_f": 55.8
   },
   "travel": {
    "miles": 0,
@@ -195,7 +198,8 @@
   "range": [
    3.0,
    10.5
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "2216",
@@ -206,7 +210,7 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": "Questionable",
+   "status": "Out",
    "body_part": "Achilles",
    "practice": null
   },
@@ -215,7 +219,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 13.67,
+  "projection": 13.34,
   "matchup": {
    "def_rank_vs_pos": 15,
    "pts_allowed_avg": 32.5
@@ -227,12 +231,12 @@
    "rest_days": 4
   },
   "lines": {
-   "spread": -10.5,
-   "team_total": 30.5,
+   "spread": -9.5,
+   "team_total": 30.0,
    "source": "nflverse"
   },
   "game": {
-   "status": "upcoming",
+   "status": "played",
    "opponent": "LAC",
    "home": false,
    "kickoff_utc": "2026-12-18T01:15:00+00:00",
@@ -240,9 +244,10 @@
    "roof": "dome"
   },
   "range": [
-   6.5,
-   15.1
-  ]
+   6.9,
+   13.9
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8112",
@@ -268,10 +273,10 @@
    "pts_allowed_avg": 34.0
   },
   "weather": {
-   "wind_mph": 9.2,
+   "wind_mph": 8.7,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 46.7
+   "temp_f": 46.2
   },
   "travel": {
    "miles": 550,
@@ -294,7 +299,8 @@
   "range": [
    7.9,
    17.7
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "10859",
@@ -341,7 +347,8 @@
   "range": [
    4.0,
    13.5
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12526",
@@ -361,16 +368,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 13.77,
+  "projection": 13.82,
   "matchup": {
    "def_rank_vs_pos": 24,
    "pts_allowed_avg": 30.2
   },
   "weather": {
-   "wind_mph": 5.4,
+   "wind_mph": 6.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 51.4
+   "temp_f": 49.9
   },
   "travel": {
    "miles": 0,
@@ -393,7 +400,8 @@
   "range": [
    6.8,
    15.9
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "2747",
@@ -413,13 +421,13 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 7.93,
+  "projection": 7.9,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 3.8,
+   "wind_mph": 7.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 40.8
+   "temp_f": 36.3
   },
   "travel": {
    "miles": 2375,
@@ -428,7 +436,7 @@
   },
   "lines": {
    "spread": -11.5,
-   "team_total": 25.5,
+   "team_total": 25.0,
    "source": "nflverse"
   },
   "game": {
@@ -439,7 +447,8 @@
    "venue_team": "PHI",
    "roof": "outdoors"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "SEA",
@@ -452,13 +461,13 @@
   "injury": "unavailable",
   "recent_return": "unavailable",
   "teammates_out": [],
-  "projection": 8.96,
+  "projection": 11.92,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 3.8,
+   "wind_mph": 7.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 40.8
+   "temp_f": 36.3
   },
   "travel": {
    "miles": 2375,
@@ -467,7 +476,7 @@
   },
   "lines": {
    "spread": -11.5,
-   "team_total": 25.5,
+   "team_total": 25.0,
    "source": "nflverse"
   },
   "game": {
@@ -478,7 +487,8 @@
    "venue_team": "PHI",
    "roof": "outdoors"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "12527",
@@ -498,7 +508,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 10.97,
+  "projection": 11.34,
   "matchup": {
    "def_rank_vs_pos": 16,
    "pts_allowed_avg": 21.9
@@ -525,7 +535,8 @@
   "range": [
    8.6,
    16.8
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "3271",
@@ -545,7 +556,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 6.83,
+  "projection": 6.81,
   "matchup": {
    "def_rank_vs_pos": 22,
    "pts_allowed_avg": 11.9
@@ -572,7 +583,8 @@
   "range": [
    1.9,
    9.2
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "9754",
@@ -592,7 +604,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 7.15,
+  "projection": 7.49,
   "matchup": {
    "def_rank_vs_pos": 14,
    "pts_allowed_avg": 33.0
@@ -604,12 +616,12 @@
    "rest_days": 4
   },
   "lines": {
-   "spread": 10.5,
-   "team_total": 20.0,
+   "spread": 9.5,
+   "team_total": 20.5,
    "source": "nflverse"
   },
   "game": {
-   "status": "upcoming",
+   "status": "played",
    "opponent": "SF",
    "home": true,
    "kickoff_utc": "2026-12-18T01:15:00+00:00",
@@ -617,9 +629,10 @@
    "roof": "dome"
   },
   "range": [
-   2.1,
-   6.1
-  ]
+   2.2,
+   8.0
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11533",
@@ -660,7 +673,8 @@
    "venue_team": "LA",
    "roof": "dome"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "CHI",
@@ -676,10 +690,10 @@
   "projection": 4.7,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 10.4,
-   "precip_mm": 0.0,
-   "snow_cm": 0.0,
-   "temp_f": 30.8
+   "wind_mph": 7.4,
+   "precip_mm": 0.4,
+   "snow_cm": 0.28,
+   "temp_f": 27.4
   },
   "travel": {
    "miles": 455,
@@ -699,6 +713,7 @@
    "venue_team": "BUF",
    "roof": "outdoors"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  }
 ]

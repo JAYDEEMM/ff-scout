@@ -1,7 +1,64 @@
 {
  "week": 15,
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "4046",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds of 20.8 mph may affect passing game.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "9500",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds of 20.8 mph could hurt passing offense.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "2747",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Team total of 25.0 points supports good scoring.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "SEA",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Team total of 25.0 points indicates strong outlook.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "3271",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total of 27.5 points boosts scoring upside.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "CHI",
+   "color": "red",
+   "factor": "weather",
+   "reason": "Cold and snowy weather conditions could hamper output.",
+   "evidence": [
+    "weather.temp_f",
+    "weather.snow_cm"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "4046",
    "color": "red",
@@ -88,18 +145,6 @@
    "evidence": [
     "travel.miles",
     "travel.tz_shift_hours"
-   ]
-  }
- ],
- "baseline": [
-  {
-   "yahoo_id": "4046",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Questionable with a hamstring injury",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
    ]
   }
  ]

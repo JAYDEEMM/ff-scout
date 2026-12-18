@@ -1,7 +1,93 @@
 {
  "week": 15,
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "8138",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total points expected",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "5967",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Missed several recent games",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "11632",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable defensive matchup",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "12506",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with groin injury",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "11646",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Favorable team scoring total",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "12514",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Strong team point total",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "4866",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Large point spread disadvantage",
+   "evidence": [
+    "lines.spread"
+   ]
+  },
+  {
+   "yahoo_id": "13287",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Currently on IR with ankle injury",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "2133",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Currently on IR with hamstring injury",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "8183",
    "color": "green",
@@ -74,74 +160,6 @@
    "color": "red",
    "factor": "injury",
    "reason": "Placed on IR with a hamstring injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  }
- ],
- "baseline": [
-  {
-   "yahoo_id": "8183",
-   "color": "green",
-   "factor": "lines",
-   "reason": "High implied team total of 30.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "8138",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Strong implied team total of 29.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "12519",
-   "color": "green",
-   "factor": "teammates",
-   "reason": "Teammate Stephen Carlson is out.",
-   "evidence": [
-    "teammates_out"
-   ]
-  },
-  {
-   "yahoo_id": "12506",
-   "color": "green",
-   "factor": "teammates",
-   "reason": "Teammate Denzel Boston is out.",
-   "evidence": [
-    "teammates_out"
-   ]
-  },
-  {
-   "yahoo_id": "5872",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Questionable with a shoulder injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "13287",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Placed on IR due to an ankle injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "2133",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Placed on IR due to a hamstring injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"

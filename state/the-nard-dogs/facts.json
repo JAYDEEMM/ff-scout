@@ -16,8 +16,14 @@
    "games_missed_last_4": 1,
    "weeks_since_return": 2
   },
-  "teammates_out": [],
-  "projection": 22.89,
+  "teammates_out": [
+   {
+    "name": "Mike Evans",
+    "pos": "WR",
+    "status": "Out"
+   }
+  ],
+  "projection": 22.81,
   "matchup": {
    "def_rank_vs_pos": 18,
    "pts_allowed_avg": 16.4
@@ -29,12 +35,12 @@
    "rest_days": 4
   },
   "lines": {
-   "spread": -10.5,
-   "team_total": 30.5,
+   "spread": -9.5,
+   "team_total": 30.0,
    "source": "nflverse"
   },
   "game": {
-   "status": "upcoming",
+   "status": "played",
    "opponent": "LAC",
    "home": false,
    "kickoff_utc": "2026-12-18T01:15:00+00:00",
@@ -42,9 +48,10 @@
    "roof": "dome"
   },
   "range": [
-   17.8,
-   29.2
-  ]
+   18.2,
+   29.0
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8138",
@@ -64,16 +71,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 18.77,
+  "projection": 18.82,
   "matchup": {
    "def_rank_vs_pos": 13,
    "pts_allowed_avg": 22.2
   },
   "weather": {
-   "wind_mph": 10.4,
-   "precip_mm": 0.0,
-   "snow_cm": 0.0,
-   "temp_f": 30.8
+   "wind_mph": 7.4,
+   "precip_mm": 0.4,
+   "snow_cm": 0.28,
+   "temp_f": 27.4
   },
   "travel": {
    "miles": 0,
@@ -96,7 +103,8 @@
   "range": [
    15.7,
    22.1
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "5967",
@@ -122,10 +130,10 @@
    "pts_allowed_avg": 22.2
   },
   "weather": {
-   "wind_mph": 5.6,
+   "wind_mph": 8.9,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 52.1
+   "temp_f": 53.1
   },
   "travel": {
    "miles": 0,
@@ -148,7 +156,8 @@
   "range": [
    7.2,
    21.3
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11632",
@@ -174,10 +183,10 @@
    "pts_allowed_avg": 30.1
   },
   "weather": {
-   "wind_mph": 10.7,
+   "wind_mph": 9.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 43.1
+   "temp_f": 42.5
   },
   "travel": {
    "miles": 0,
@@ -200,7 +209,8 @@
   "range": [
    5.0,
    18.1
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12519",
@@ -219,23 +229,17 @@
    "games_missed_last_4": 0,
    "weeks_since_return": null
   },
-  "teammates_out": [
-   {
-    "name": "Stephen Carlson",
-    "pos": "TE",
-    "status": "IR"
-   }
-  ],
-  "projection": 11.59,
+  "teammates_out": [],
+  "projection": 11.57,
   "matchup": {
    "def_rank_vs_pos": 17,
    "pts_allowed_avg": 32.0
   },
   "weather": {
-   "wind_mph": 10.4,
-   "precip_mm": 0.0,
-   "snow_cm": 0.0,
-   "temp_f": 30.8
+   "wind_mph": 7.4,
+   "precip_mm": 0.4,
+   "snow_cm": 0.28,
+   "temp_f": 27.4
   },
   "travel": {
    "miles": 455,
@@ -258,7 +262,8 @@
   "range": [
    6.0,
    15.8
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "13279",
@@ -278,16 +283,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 12.87,
+  "projection": 12.98,
   "matchup": {
    "def_rank_vs_pos": 20,
    "pts_allowed_avg": 31.1
   },
   "weather": {
-   "wind_mph": 5.6,
+   "wind_mph": 8.9,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 52.1
+   "temp_f": 53.1
   },
   "travel": {
    "miles": 0,
@@ -310,7 +315,8 @@
   "range": [
    5.8,
    18.1
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12506",
@@ -321,8 +327,8 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": null,
-   "body_part": null,
+   "status": "Questionable",
+   "body_part": "Groin",
    "practice": null
   },
   "recent_return": {
@@ -330,16 +336,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 8.89,
+  "projection": 8.85,
   "matchup": {
    "def_rank_vs_pos": 19,
    "pts_allowed_avg": 12.5
   },
   "weather": {
-   "wind_mph": 10.7,
+   "wind_mph": 9.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 43.1
+   "temp_f": 42.5
   },
   "travel": {
    "miles": 399,
@@ -362,7 +368,8 @@
   "range": [
    5.0,
    13.1
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8155",
@@ -382,7 +389,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 11.35,
+  "projection": 10.87,
   "matchup": {
    "def_rank_vs_pos": 10,
    "pts_allowed_avg": 23.2
@@ -394,8 +401,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -4.5,
-   "team_total": 24.0,
+   "spread": -5.5,
+   "team_total": 24.5,
    "source": "nflverse"
   },
   "game": {
@@ -409,7 +416,8 @@
   "range": [
    7.0,
    15.6
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "2020",
@@ -432,10 +440,10 @@
   "projection": 7.37,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 10.4,
-   "precip_mm": 0.0,
-   "snow_cm": 0.0,
-   "temp_f": 30.8
+   "wind_mph": 7.4,
+   "precip_mm": 0.4,
+   "snow_cm": 0.28,
+   "temp_f": 27.4
   },
   "travel": {
    "miles": 455,
@@ -455,7 +463,8 @@
    "venue_team": "BUF",
    "roof": "outdoors"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "MIN",
@@ -468,7 +477,7 @@
   "injury": "unavailable",
   "recent_return": "unavailable",
   "teammates_out": [],
-  "projection": 7.84,
+  "projection": 7.92,
   "matchup": "unavailable",
   "weather": "indoor",
   "travel": {
@@ -489,7 +498,8 @@
    "venue_team": "MIN",
    "roof": "dome"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "9758",
@@ -521,8 +531,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -3.0,
-   "team_total": 22.75,
+   "spread": -3.5,
+   "team_total": 22.0,
    "source": "nflverse"
   },
   "game": {
@@ -536,7 +546,8 @@
   "range": [
    14.5,
    23.0
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11646",
@@ -556,16 +567,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 11.91,
+  "projection": 11.97,
   "matchup": {
    "def_rank_vs_pos": 24,
    "pts_allowed_avg": 30.2
   },
   "weather": {
-   "wind_mph": 5.4,
+   "wind_mph": 6.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 51.4
+   "temp_f": 49.9
   },
   "travel": {
    "miles": 0,
@@ -588,7 +599,8 @@
   "range": [
    1.8,
    12.9
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12514",
@@ -614,10 +626,10 @@
    "pts_allowed_avg": 30.7
   },
   "weather": {
-   "wind_mph": 6.9,
+   "wind_mph": 5.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 61.6
+   "temp_f": 62.3
   },
   "travel": {
    "miles": 0,
@@ -640,7 +652,8 @@
   "range": [
    5.4,
    14.2
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "4866",
@@ -660,16 +673,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.39,
+  "projection": 9.59,
   "matchup": {
    "def_rank_vs_pos": 30,
    "pts_allowed_avg": 18.3
   },
   "weather": {
-   "wind_mph": 3.8,
+   "wind_mph": 7.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 40.8
+   "temp_f": 36.3
   },
   "travel": {
    "miles": 0,
@@ -678,7 +691,7 @@
   },
   "lines": {
    "spread": 11.5,
-   "team_total": 14.0,
+   "team_total": 13.5,
    "source": "nflverse"
   },
   "game": {
@@ -692,7 +705,8 @@
   "range": [
    2.5,
    13.5
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "13281",
@@ -712,16 +726,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 6.28,
+  "projection": 6.29,
   "matchup": {
    "def_rank_vs_pos": 18,
    "pts_allowed_avg": 31.4
   },
   "weather": {
-   "wind_mph": 6.9,
+   "wind_mph": 5.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 61.6
+   "temp_f": 62.3
   },
   "travel": {
    "miles": 478,
@@ -744,7 +758,8 @@
   "range": [
    3.0,
    10.1
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "5872",
@@ -763,8 +778,14 @@
    "games_missed_last_4": 4,
    "weeks_since_return": null
   },
-  "teammates_out": [],
-  "projection": 8.44,
+  "teammates_out": [
+   {
+    "name": "Mike Evans",
+    "pos": "WR",
+    "status": "Out"
+   }
+  ],
+  "projection": 8.9,
   "matchup": {
    "def_rank_vs_pos": 15,
    "pts_allowed_avg": 32.5
@@ -776,12 +797,12 @@
    "rest_days": 4
   },
   "lines": {
-   "spread": -10.5,
-   "team_total": 30.5,
+   "spread": -9.5,
+   "team_total": 30.0,
    "source": "nflverse"
   },
   "game": {
-   "status": "upcoming",
+   "status": "played",
    "opponent": "LAC",
    "home": false,
    "kickoff_utc": "2026-12-18T01:15:00+00:00",
@@ -789,9 +810,10 @@
    "roof": "dome"
   },
   "range": [
-   5.7,
+   6.0,
    15.4
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "13287",
@@ -811,7 +833,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 7.52,
+  "projection": 7.46,
   "matchup": {
    "def_rank_vs_pos": 9,
    "pts_allowed_avg": 24.2
@@ -823,8 +845,8 @@
    "rest_days": 14
   },
   "lines": {
-   "spread": 4.5,
-   "team_total": 19.5,
+   "spread": 5.5,
+   "team_total": 19.0,
    "source": "nflverse"
   },
   "game": {
@@ -838,7 +860,8 @@
   "range": [
    2.3,
    12.0
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "2133",
@@ -885,6 +908,7 @@
   "range": [
    5.2,
    19.6
-  ]
+  ],
+  "proj_change": null
  }
 ]

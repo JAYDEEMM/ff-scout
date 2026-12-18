@@ -1,7 +1,49 @@
 {
  "week": 15,
- "date": "2026-12-15",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "13345",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against LV defense allowing high points to position.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "9501",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable ankle injury status.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "11563",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against LV defense allowing high points to position.",
+   "evidence": [
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "13301",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable knee injury status.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "4034",
    "color": "green",
@@ -41,6 +83,5 @@
     "injury.body_part"
    ]
   }
- ],
- "baseline": []
+ ]
 }

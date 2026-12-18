@@ -1,7 +1,39 @@
 {
  "week": 15,
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "12490",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with an ankle injury",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "11729",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with a concussion",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "12512",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Out due to a concussion",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "6804",
    "color": "green",
@@ -26,47 +58,6 @@
    "color": "red",
    "factor": "injury",
    "reason": "Judkins is questionable due to a concussion.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  }
- ],
- "baseline": [
-  {
-   "yahoo_id": "6804",
-   "color": "red",
-   "factor": "weather",
-   "reason": "High wind speeds may impact passing game.",
-   "evidence": [
-    "weather.wind_mph"
-   ]
-  },
-  {
-   "yahoo_id": "11729",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Player is out with a rib injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "6790",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Player is out with a knee injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "12512",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Player is out with a concussion.",
    "evidence": [
     "injury.status",
     "injury.body_part"

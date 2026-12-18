@@ -17,7 +17,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 16.09,
+  "projection": 16.14,
   "matchup": {
    "def_rank_vs_pos": 20,
    "pts_allowed_avg": 16.0
@@ -44,7 +44,8 @@
   "range": [
    8.7,
    15.7
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "4034",
@@ -64,7 +65,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 19.29,
+  "projection": 19.18,
   "matchup": {
    "def_rank_vs_pos": 6,
    "pts_allowed_avg": 24.8
@@ -76,12 +77,12 @@
    "rest_days": 4
   },
   "lines": {
-   "spread": -10.5,
-   "team_total": 30.5,
+   "spread": -9.5,
+   "team_total": 30.0,
    "source": "nflverse"
   },
   "game": {
-   "status": "upcoming",
+   "status": "played",
    "opponent": "LAC",
    "home": false,
    "kickoff_utc": "2026-12-18T01:15:00+00:00",
@@ -89,9 +90,10 @@
    "roof": "dome"
   },
   "range": [
-   13.7,
-   22.1
-  ]
+   14.0,
+   23.3
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "13345",
@@ -111,7 +113,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 14.25,
+  "projection": 14.24,
   "matchup": {
    "def_rank_vs_pos": 7,
    "pts_allowed_avg": 24.4
@@ -138,7 +140,8 @@
   "range": [
    9.4,
    17.4
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "7569",
@@ -170,8 +173,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -3.0,
-   "team_total": 22.75,
+   "spread": -3.5,
+   "team_total": 22.0,
    "source": "nflverse"
   },
   "game": {
@@ -185,7 +188,8 @@
   "range": [
    8.1,
    17.7
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8167",
@@ -211,10 +215,10 @@
    "pts_allowed_avg": 29.6
   },
   "weather": {
-   "wind_mph": 7.2,
+   "wind_mph": 13.0,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 36.9
+   "temp_f": 37.6
   },
   "travel": {
    "miles": 0,
@@ -237,7 +241,8 @@
   "range": [
    8.0,
    23.6
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "9501",
@@ -248,8 +253,8 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": null,
-   "body_part": null,
+   "status": "Questionable",
+   "body_part": "Ankle",
    "practice": null
   },
   "recent_return": {
@@ -263,10 +268,10 @@
    "pts_allowed_avg": 22.1
   },
   "weather": {
-   "wind_mph": 22.2,
+   "wind_mph": 20.8,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 57.6
+   "temp_f": 55.8
   },
   "travel": {
    "miles": 1233,
@@ -289,7 +294,8 @@
   "range": [
    2.7,
    14.1
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8131",
@@ -315,10 +321,10 @@
    "pts_allowed_avg": 13.6
   },
   "weather": {
-   "wind_mph": 10.7,
+   "wind_mph": 9.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 43.1
+   "temp_f": 42.5
   },
   "travel": {
    "miles": 0,
@@ -341,7 +347,8 @@
   "range": [
    3.7,
    22.3
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8150",
@@ -361,7 +368,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 11.49,
+  "projection": 11.45,
   "matchup": {
    "def_rank_vs_pos": 4,
    "pts_allowed_avg": 27.0
@@ -388,7 +395,8 @@
   "range": [
    5.6,
    16.9
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11792",
@@ -429,7 +437,8 @@
    "venue_team": "MIN",
    "roof": "dome"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "CLE",
@@ -445,10 +454,10 @@
   "projection": 6.72,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 10.7,
+   "wind_mph": 9.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 43.1
+   "temp_f": 42.5
   },
   "travel": {
    "miles": 399,
@@ -468,7 +477,8 @@
    "venue_team": "NYG",
    "roof": "outdoors"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "11563",
@@ -488,7 +498,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 17.69,
+  "projection": 17.68,
   "matchup": {
    "def_rank_vs_pos": 4,
    "pts_allowed_avg": 20.1
@@ -515,7 +525,8 @@
   "range": [
    6.4,
    21.2
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12481",
@@ -541,10 +552,10 @@
    "pts_allowed_avg": 19.9
   },
   "weather": {
-   "wind_mph": 10.7,
+   "wind_mph": 9.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 43.1
+   "temp_f": 42.5
   },
   "travel": {
    "miles": 0,
@@ -567,7 +578,8 @@
   "range": [
    6.0,
    15.0
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "13301",
@@ -593,10 +605,10 @@
    "pts_allowed_avg": 33.2
   },
   "weather": {
-   "wind_mph": 9.2,
+   "wind_mph": 8.7,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 46.7
+   "temp_f": 46.2
   },
   "travel": {
    "miles": 0,
@@ -619,7 +631,8 @@
   "range": [
    3.9,
    11.2
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12499",
@@ -639,16 +652,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 7.14,
+  "projection": 7.22,
   "matchup": {
    "def_rank_vs_pos": 20,
    "pts_allowed_avg": 31.1
   },
   "weather": {
-   "wind_mph": 5.6,
+   "wind_mph": 8.9,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 52.1
+   "temp_f": 53.1
   },
   "travel": {
    "miles": 0,
@@ -671,7 +684,8 @@
   "range": [
    2.4,
    8.8
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11631",
@@ -691,7 +705,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 2.31,
+  "projection": 1.79,
   "matchup": {
    "def_rank_vs_pos": 19,
    "pts_allowed_avg": 31.4
@@ -703,8 +717,8 @@
    "rest_days": 6
   },
   "lines": {
-   "spread": 3.0,
-   "team_total": 19.75,
+   "spread": 3.5,
+   "team_total": 18.5,
    "source": "nflverse"
   },
   "game": {
@@ -718,7 +732,8 @@
   "range": [
    0.2,
    7.3
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "10236",
@@ -738,16 +753,16 @@
    "weeks_since_return": 3
   },
   "teammates_out": [],
-  "projection": 7.7,
+  "projection": 7.9,
   "matchup": {
    "def_rank_vs_pos": 24,
    "pts_allowed_avg": 10.9
   },
   "weather": {
-   "wind_mph": 10.4,
-   "precip_mm": 0.0,
-   "snow_cm": 0.0,
-   "temp_f": 30.8
+   "wind_mph": 7.4,
+   "precip_mm": 0.4,
+   "snow_cm": 0.28,
+   "temp_f": 27.4
   },
   "travel": {
    "miles": 0,
@@ -770,6 +785,7 @@
   "range": [
    2.9,
    14.8
-  ]
+  ],
+  "proj_change": null
  }
 ]

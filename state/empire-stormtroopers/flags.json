@@ -1,7 +1,56 @@
 {
  "week": 15,
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "6770",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total of 29.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "7525",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Low team total of 13.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "9488",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against defense ranked 2nd vs position.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "12495",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with an ankle injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "10218",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with a hip injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "6770",
    "color": "red",
@@ -129,81 +178,6 @@
    "evidence": [
     "matchup.pts_allowed_avg",
     "matchup.def_rank_vs_pos"
-   ]
-  }
- ],
- "baseline": [
-  {
-   "yahoo_id": "6770",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Strong team total of 29.5 points expected.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "12507",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Heavy underdogs with a 10.5 spread.",
-   "evidence": [
-    "lines.spread"
-   ]
-  },
-  {
-   "yahoo_id": "7525",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Low team total of 14.0 points projected.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "9488",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Favorable matchup against a defense ranking 2nd vs position.",
-   "evidence": [
-    "matchup.def_rank_vs_pos"
-   ]
-  },
-  {
-   "yahoo_id": "9488",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Huge favorites with an 11.5 point spread.",
-   "evidence": [
-    "lines.spread"
-   ]
-  },
-  {
-   "yahoo_id": "4217",
-   "color": "green",
-   "factor": "lines",
-   "reason": "High team total of 30.5 points expected.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "12495",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Listed as out with an ankle injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "1479",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Strong team total of 30.5 points expected.",
-   "evidence": [
-    "lines.team_total"
    ]
   }
  ]

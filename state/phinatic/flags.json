@@ -1,7 +1,58 @@
 {
  "week": 15,
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "5850",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Josh Jacobs is questionable with a finger injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "7611",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Rhamondre Stevenson is questionable with a knee injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "7611",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds of 20.8 mph could hamper the passing game.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "7523",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Trevor Lawrence is out with a concussion.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "13346",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Denzel Boston is questionable due to a concussion.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "3294",
    "color": "red",
@@ -166,67 +217,6 @@
    "reason": "Missed 2 of the last 4 games due to injury.",
    "evidence": [
     "recent_return.games_missed_last_4"
-   ]
-  }
- ],
- "baseline": [
-  {
-   "yahoo_id": "7611",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Large spread and low team total indicate a tough game script.",
-   "evidence": [
-    "lines.spread",
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "7611",
-   "color": "red",
-   "factor": "weather",
-   "reason": "High winds expected during the outdoor game.",
-   "evidence": [
-    "weather.wind_mph"
-   ]
-  },
-  {
-   "yahoo_id": "7543",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Team is a significant underdog with a low implied total.",
-   "evidence": [
-    "lines.spread",
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "7523",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Listed as questionable with a concussion.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "8144",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Underdog status and low team total limit upside.",
-   "evidence": [
-    "lines.spread",
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "13346",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Listed as out due to a concussion.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
    ]
   }
  ]

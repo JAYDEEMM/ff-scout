@@ -1,7 +1,38 @@
 {
  "week": 15,
- "date": "2026-12-15",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "11584",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Bucky Irving is out with an ankle injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "11624",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds of 20.8 mph could hurt passing game.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "5859",
+   "color": "red",
+   "factor": "injury",
+   "reason": "A.J. Brown is on IR with a hamstring injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "11557",
    "color": "red",
@@ -76,6 +107,5 @@
     "lines.team_total"
    ]
   }
- ],
- "baseline": []
+ ]
 }

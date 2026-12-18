@@ -1,7 +1,46 @@
 {
  "week": 15,
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "1166",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Faces a favorable matchup against DET.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "7547",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Faces a favorable matchup against MIN.",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "3214",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds expected at the game.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "5892",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Currently listed on IR with a foot injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "1166",
    "color": "red",
@@ -73,74 +112,6 @@
    "reason": "Tough matchup against a defense ranking 3rd against quarterbacks.",
    "evidence": [
     "matchup.def_rank_vs_pos"
-   ]
-  }
- ],
- "baseline": [
-  {
-   "yahoo_id": "1166",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Faces a favorable matchup against DET.",
-   "evidence": [
-    "matchup.def_rank_vs_pos",
-    "game.opponent"
-   ]
-  },
-  {
-   "yahoo_id": "10219",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Listed as Out due to coach's decision.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "7547",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Faces a soft secondary ranking 30th against the position.",
-   "evidence": [
-    "matchup.def_rank_vs_pos"
-   ]
-  },
-  {
-   "yahoo_id": "3214",
-   "color": "red",
-   "factor": "weather",
-   "reason": "High winds of 19.2 mph could impact the passing game.",
-   "evidence": [
-    "weather.wind_mph"
-   ]
-  },
-  {
-   "yahoo_id": "3678",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Strong team total of 25.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "5892",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Placed on IR with a foot injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "421",
-   "color": "green",
-   "factor": "lines",
-   "reason": "High projected team total of 27.5 points.",
-   "evidence": [
-    "lines.team_total"
    ]
   }
  ]

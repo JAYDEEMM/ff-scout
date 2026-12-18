@@ -17,16 +17,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 21.72,
+  "projection": 21.71,
   "matchup": {
    "def_rank_vs_pos": 17,
    "pts_allowed_avg": 16.6
   },
   "weather": {
-   "wind_mph": 7.2,
+   "wind_mph": 13.0,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 36.9
+   "temp_f": 37.6
   },
   "travel": {
    "miles": 0,
@@ -49,7 +49,8 @@
   "range": [
    13.4,
    24.7
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12489",
@@ -96,7 +97,8 @@
   "range": [
    6.7,
    13.8
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12490",
@@ -107,8 +109,8 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": null,
-   "body_part": null,
+   "status": "Questionable",
+   "body_part": "Ankle",
    "practice": null
   },
   "recent_return": {
@@ -116,7 +118,7 @@
    "weeks_since_return": 1
   },
   "teammates_out": [],
-  "projection": 12.03,
+  "projection": 12.23,
   "matchup": {
    "def_rank_vs_pos": 20,
    "pts_allowed_avg": 21.1
@@ -128,8 +130,8 @@
    "rest_days": 6
   },
   "lines": {
-   "spread": 3.0,
-   "team_total": 19.75,
+   "spread": 3.5,
+   "team_total": 18.5,
    "source": "nflverse"
   },
   "game": {
@@ -143,7 +145,8 @@
   "range": [
    9.3,
    18.8
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11635",
@@ -163,7 +166,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 11.43,
+  "projection": 11.81,
   "matchup": {
    "def_rank_vs_pos": 14,
    "pts_allowed_avg": 33.0
@@ -175,12 +178,12 @@
    "rest_days": 4
   },
   "lines": {
-   "spread": 10.5,
-   "team_total": 20.0,
+   "spread": 9.5,
+   "team_total": 20.5,
    "source": "nflverse"
   },
   "game": {
-   "status": "upcoming",
+   "status": "played",
    "opponent": "SF",
    "home": true,
    "kickoff_utc": "2026-12-18T01:15:00+00:00",
@@ -188,9 +191,10 @@
    "roof": "dome"
   },
   "range": [
-   4.3,
-   15.3
-  ]
+   2.8,
+   15.0
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8134",
@@ -210,16 +214,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.16,
+  "projection": 9.14,
   "matchup": {
    "def_rank_vs_pos": 21,
    "pts_allowed_avg": 31.1
   },
   "weather": {
-   "wind_mph": 10.4,
-   "precip_mm": 0.0,
-   "snow_cm": 0.0,
-   "temp_f": 30.8
+   "wind_mph": 7.4,
+   "precip_mm": 0.4,
+   "snow_cm": 0.28,
+   "temp_f": 27.4
   },
   "travel": {
    "miles": 0,
@@ -242,7 +246,8 @@
   "range": [
    5.8,
    12.2
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "8137",
@@ -289,7 +294,8 @@
   "range": [
    6.0,
    19.0
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11604",
@@ -300,8 +306,8 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": null,
-   "body_part": null,
+   "status": "Questionable",
+   "body_part": "Ankle",
    "practice": null
   },
   "recent_return": {
@@ -309,7 +315,7 @@
    "weeks_since_return": 1
   },
   "teammates_out": [],
-  "projection": 13.48,
+  "projection": 13.51,
   "matchup": {
    "def_rank_vs_pos": 4,
    "pts_allowed_avg": 15.6
@@ -336,7 +342,8 @@
   "range": [
    8.2,
    20.4
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12474",
@@ -356,7 +363,7 @@
    "weeks_since_return": 3
   },
   "teammates_out": [],
-  "projection": 8.21,
+  "projection": 8.17,
   "matchup": {
    "def_rank_vs_pos": 32,
    "pts_allowed_avg": 16.7
@@ -368,8 +375,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -3.0,
-   "team_total": 22.75,
+   "spread": -3.5,
+   "team_total": 22.0,
    "source": "nflverse"
   },
   "game": {
@@ -383,7 +390,8 @@
   "range": [
    6.8,
    8.6
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11786",
@@ -403,7 +411,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 8.43,
+  "projection": 8.23,
   "matchup": "unavailable",
   "weather": "indoor",
   "travel": {
@@ -412,8 +420,8 @@
    "rest_days": 6
   },
   "lines": {
-   "spread": 3.0,
-   "team_total": 19.75,
+   "spread": 3.5,
+   "team_total": 18.5,
    "source": "nflverse"
   },
   "game": {
@@ -424,7 +432,8 @@
    "venue_team": "HOU",
    "roof": null
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "SF",
@@ -437,7 +446,7 @@
   "injury": "unavailable",
   "recent_return": "unavailable",
   "teammates_out": [],
-  "projection": 8.23,
+  "projection": 7.96,
   "matchup": "unavailable",
   "weather": "indoor",
   "travel": {
@@ -446,19 +455,20 @@
    "rest_days": 4
   },
   "lines": {
-   "spread": -10.5,
-   "team_total": 30.5,
+   "spread": -9.5,
+   "team_total": 30.0,
    "source": "nflverse"
   },
   "game": {
-   "status": "upcoming",
+   "status": "played",
    "opponent": "LAC",
    "home": false,
    "kickoff_utc": "2026-12-18T01:15:00+00:00",
    "venue_team": "LAC",
    "roof": "dome"
   },
-  "range": null
+  "range": null,
+  "proj_change": null
  },
  {
   "yahoo_id": "13276",
@@ -478,7 +488,7 @@
    "weeks_since_return": 1
   },
   "teammates_out": [],
-  "projection": 8.7,
+  "projection": 8.71,
   "matchup": {
    "def_rank_vs_pos": 16,
    "pts_allowed_avg": 32.0
@@ -490,8 +500,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -4.5,
-   "team_total": 24.0,
+   "spread": -5.5,
+   "team_total": 24.5,
    "source": "nflverse"
   },
   "game": {
@@ -505,7 +515,8 @@
   "range": [
    3.5,
    19.4
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11560",
@@ -524,23 +535,17 @@
    "games_missed_last_4": 0,
    "weeks_since_return": null
   },
-  "teammates_out": [
-   {
-    "name": "Stephen Carlson",
-    "pos": "TE",
-    "status": "IR"
-   }
-  ],
-  "projection": 18.92,
+  "teammates_out": [],
+  "projection": 18.89,
   "matchup": {
    "def_rank_vs_pos": 23,
    "pts_allowed_avg": 15.5
   },
   "weather": {
-   "wind_mph": 10.4,
-   "precip_mm": 0.0,
-   "snow_cm": 0.0,
-   "temp_f": 30.8
+   "wind_mph": 7.4,
+   "precip_mm": 0.4,
+   "snow_cm": 0.28,
+   "temp_f": 27.4
   },
   "travel": {
    "miles": 455,
@@ -563,7 +568,8 @@
   "range": [
    13.7,
    22.8
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11729",
@@ -583,7 +589,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 1.35,
+  "projection": null,
   "matchup": {
    "def_rank_vs_pos": 31,
    "pts_allowed_avg": 18.1
@@ -610,7 +616,8 @@
   "range": [
    1.5,
    5.2
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "6790",
@@ -630,16 +637,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 12.04,
+  "projection": 12.06,
   "matchup": {
    "def_rank_vs_pos": 14,
    "pts_allowed_avg": 22.1
   },
   "weather": {
-   "wind_mph": 10.4,
-   "precip_mm": 0.0,
-   "snow_cm": 0.0,
-   "temp_f": 30.8
+   "wind_mph": 7.4,
+   "precip_mm": 0.4,
+   "snow_cm": 0.28,
+   "temp_f": 27.4
   },
   "travel": {
    "miles": 455,
@@ -662,7 +669,8 @@
   "range": [
    7.1,
    24.8
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "12512",
@@ -673,7 +681,7 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": "Questionable",
+   "status": "Out",
    "body_part": "Concussion",
    "practice": null
   },
@@ -682,16 +690,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 7.96,
+  "projection": null,
   "matchup": {
    "def_rank_vs_pos": 21,
    "pts_allowed_avg": 20.9
   },
   "weather": {
-   "wind_mph": 10.7,
+   "wind_mph": 9.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 43.1
+   "temp_f": 42.5
   },
   "travel": {
    "miles": 399,
@@ -714,7 +722,8 @@
   "range": [
    6.0,
    14.6
-  ]
+  ],
+  "proj_change": null
  },
  {
   "yahoo_id": "11625",
@@ -734,7 +743,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 7.65,
+  "projection": 7.66,
   "matchup": {
    "def_rank_vs_pos": 16,
    "pts_allowed_avg": 32.0
@@ -746,8 +755,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -4.5,
-   "team_total": 24.0,
+   "spread": -5.5,
+   "team_total": 24.5,
    "source": "nflverse"
   },
   "game": {
@@ -761,6 +770,7 @@
   "range": [
    2.4,
    11.2
-  ]
+  ],
+  "proj_change": null
  }
 ]

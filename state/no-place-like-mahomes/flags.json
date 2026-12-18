@@ -1,7 +1,29 @@
 {
  "week": 15,
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "9484",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Tucker Kraft is on the IR with a knee injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "7567",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Kenny Gainwell is on the IR with a shoulder injury.",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "9484",
    "color": "red",
@@ -31,138 +53,6 @@
     "injury.status",
     "injury.body_part",
     "recent_return.games_missed_last_4"
-   ]
-  }
- ],
- "baseline": [
-  {
-   "yahoo_id": "3163",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Detroit has a low team total of 20.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "8151",
-   "color": "green",
-   "factor": "lines",
-   "reason": "KC is heavily favored by 10.5 points.",
-   "evidence": [
-    "lines.spread"
-   ]
-  },
-  {
-   "yahoo_id": "3198",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Baltimore's team total is just 18.0 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "8148",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Detroit has a low team total of 20.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "10229",
-   "color": "green",
-   "factor": "lines",
-   "reason": "KC is heavily favored by 10.5 points.",
-   "evidence": [
-    "lines.spread"
-   ]
-  },
-  {
-   "yahoo_id": "13294",
-   "color": "red",
-   "factor": "lines",
-   "reason": "PHI is a massive 11.5-point underdog.",
-   "evidence": [
-    "lines.spread"
-   ]
-  },
-  {
-   "yahoo_id": "1466",
-   "color": "green",
-   "factor": "lines",
-   "reason": "KC is heavily favored by 10.5 points.",
-   "evidence": [
-    "lines.spread"
-   ]
-  },
-  {
-   "yahoo_id": "9484",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Listed as Out with a knee injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "5189",
-   "color": "green",
-   "factor": "lines",
-   "reason": "SF boasts a high team total of 30.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "BUF",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Buffalo carries a high team total of 29.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "4037",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Listed as Out with a shoulder injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "13337",
-   "color": "green",
-   "factor": "lines",
-   "reason": "KC is heavily favored by 10.5 points.",
-   "evidence": [
-    "lines.spread"
-   ]
-  },
-  {
-   "yahoo_id": "NE",
-   "color": "red",
-   "factor": "lines",
-   "reason": "NE is a 10.5-point underdog with a low total.",
-   "evidence": [
-    "lines.spread",
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "7567",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Placed on IR with a shoulder injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
    ]
   }
  ]
