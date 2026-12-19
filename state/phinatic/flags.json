@@ -3,20 +3,10 @@
  "date": "2026-12-18",
  "flags": [
   {
-   "yahoo_id": "5850",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Josh Jacobs is questionable with a finger injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
    "yahoo_id": "7611",
    "color": "red",
    "factor": "injury",
-   "reason": "Rhamondre Stevenson is questionable with a knee injury.",
+   "reason": "Questionable with a knee injury",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -26,16 +16,26 @@
    "yahoo_id": "7611",
    "color": "red",
    "factor": "weather",
-   "reason": "High winds of 20.8 mph could hamper the passing game.",
+   "reason": "High winds of 23.4 mph",
    "evidence": [
     "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "7611",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Heavy underdogs with low team total",
+   "evidence": [
+    "lines.spread",
+    "lines.team_total"
    ]
   },
   {
    "yahoo_id": "7523",
    "color": "red",
    "factor": "injury",
-   "reason": "Trevor Lawrence is out with a concussion.",
+   "reason": "Out with a concussion",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -45,10 +45,19 @@
    "yahoo_id": "13346",
    "color": "red",
    "factor": "injury",
-   "reason": "Denzel Boston is questionable due to a concussion.",
+   "reason": "Questionable with a concussion",
    "evidence": [
     "injury.status",
     "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "6801",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Strong team total of 29.5",
+   "evidence": [
+    "lines.team_total"
    ]
   }
  ],

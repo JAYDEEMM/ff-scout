@@ -3,10 +3,55 @@
  "date": "2026-12-18",
  "flags": [
   {
+   "yahoo_id": "3163",
+   "color": "red",
+   "factor": "matchup",
+   "reason": "Facing a defense allowing only 10.0 points per game to QBs.",
+   "evidence": [
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "8151",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Team is favored by 10.5 points, favoring a heavy rushing script.",
+   "evidence": [
+    "lines.spread"
+   ]
+  },
+  {
+   "yahoo_id": "10229",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Opponent allows 36.1 fantasy points per game to WRs.",
+   "evidence": [
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "10229",
+   "color": "red",
+   "factor": "weather",
+   "reason": "High winds of 23.4 mph could hurt the passing game.",
+   "evidence": [
+    "weather.wind_mph"
+   ]
+  },
+  {
+   "yahoo_id": "13294",
+   "color": "red",
+   "factor": "lines",
+   "reason": "Team has a low projected total of 13.5 points.",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
    "yahoo_id": "9484",
    "color": "red",
    "factor": "injury",
-   "reason": "Tucker Kraft is on the IR with a knee injury.",
+   "reason": "On injured reserve with a knee MCL injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -16,7 +61,7 @@
    "yahoo_id": "7567",
    "color": "red",
    "factor": "injury",
-   "reason": "Kenny Gainwell is on the IR with a shoulder injury.",
+   "reason": "On injured reserve with a shoulder injury.",
    "evidence": [
     "injury.status",
     "injury.body_part"

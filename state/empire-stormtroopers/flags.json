@@ -6,7 +6,7 @@
    "yahoo_id": "6770",
    "color": "green",
    "factor": "lines",
-   "reason": "High team total of 29.5 points.",
+   "reason": "High team total of 29.5 points",
    "evidence": [
     "lines.team_total"
    ]
@@ -15,16 +15,17 @@
    "yahoo_id": "7525",
    "color": "red",
    "factor": "lines",
-   "reason": "Low team total of 13.5 points.",
+   "reason": "Low team total and large spread",
    "evidence": [
-    "lines.team_total"
+    "lines.team_total",
+    "lines.spread"
    ]
   },
   {
    "yahoo_id": "9488",
    "color": "green",
    "factor": "matchup",
-   "reason": "Favorable matchup against defense ranked 2nd vs position.",
+   "reason": "Favorable matchup against defense ranked 2nd vs position",
    "evidence": [
     "matchup.def_rank_vs_pos"
    ]
@@ -33,17 +34,7 @@
    "yahoo_id": "12495",
    "color": "red",
    "factor": "injury",
-   "reason": "Questionable with an ankle injury.",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "10218",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Questionable with a hip injury.",
+   "reason": "Questionable with an ankle injury",
    "evidence": [
     "injury.status",
     "injury.body_part"

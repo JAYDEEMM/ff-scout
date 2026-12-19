@@ -17,16 +17,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 21.71,
+  "projection": 21.26,
   "matchup": {
    "def_rank_vs_pos": 17,
    "pts_allowed_avg": 16.6
   },
   "weather": {
-   "wind_mph": 13.0,
+   "wind_mph": 11.9,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 37.6
+   "temp_f": 38.5
   },
   "travel": {
    "miles": 0,
@@ -34,8 +34,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -13.5,
-   "team_total": 28.0,
+   "spread": -14.0,
+   "team_total": 28.25,
    "source": "nflverse"
   },
   "game": {
@@ -70,7 +70,7 @@
    "weeks_since_return": 2
   },
   "teammates_out": [],
-  "projection": 9.0,
+  "projection": 9.1,
   "matchup": {
    "def_rank_vs_pos": 7,
    "pts_allowed_avg": 24.4
@@ -109,8 +109,8 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": "Questionable",
-   "body_part": "Ankle",
+   "status": null,
+   "body_part": null,
    "practice": null
   },
   "recent_return": {
@@ -118,7 +118,7 @@
    "weeks_since_return": 1
   },
   "teammates_out": [],
-  "projection": 12.23,
+  "projection": 12.76,
   "matchup": {
    "def_rank_vs_pos": 20,
    "pts_allowed_avg": 21.1
@@ -214,7 +214,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.14,
+  "projection": 9.13,
   "matchup": {
    "def_rank_vs_pos": 21,
    "pts_allowed_avg": 31.1
@@ -267,7 +267,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 11.53,
+  "projection": 11.54,
   "matchup": {
    "def_rank_vs_pos": 29,
    "pts_allowed_avg": 27.0
@@ -306,8 +306,8 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": "Questionable",
-   "body_part": "Ankle",
+   "status": null,
+   "body_part": null,
    "practice": null
   },
   "recent_return": {
@@ -315,7 +315,7 @@
    "weeks_since_return": 1
   },
   "teammates_out": [],
-  "projection": 13.51,
+  "projection": 14.02,
   "matchup": {
    "def_rank_vs_pos": 4,
    "pts_allowed_avg": 15.6
@@ -363,7 +363,7 @@
    "weeks_since_return": 3
   },
   "teammates_out": [],
-  "projection": 8.17,
+  "projection": 8.18,
   "matchup": {
    "def_rank_vs_pos": 32,
    "pts_allowed_avg": 16.7
@@ -488,7 +488,7 @@
    "weeks_since_return": 1
   },
   "teammates_out": [],
-  "projection": 8.71,
+  "projection": 8.67,
   "matchup": {
    "def_rank_vs_pos": 16,
    "pts_allowed_avg": 32.0
@@ -536,7 +536,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 18.89,
+  "projection": 18.94,
   "matchup": {
    "def_rank_vs_pos": 23,
    "pts_allowed_avg": 15.5
@@ -580,7 +580,7 @@
   "owner": "me",
   "waiver_clears": null,
   "injury": {
-   "status": "Questionable",
+   "status": "Out",
    "body_part": "Concussion",
    "practice": null
   },
@@ -588,7 +588,13 @@
    "games_missed_last_4": 0,
    "weeks_since_return": null
   },
-  "teammates_out": [],
+  "teammates_out": [
+   {
+    "name": "Isiah Pacheco",
+    "pos": "RB",
+    "status": "Out"
+   }
+  ],
   "projection": null,
   "matchup": {
    "def_rank_vs_pos": 31,
@@ -637,7 +643,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 12.06,
+  "projection": 12.22,
   "matchup": {
    "def_rank_vs_pos": 14,
    "pts_allowed_avg": 22.1
@@ -696,7 +702,7 @@
    "pts_allowed_avg": 20.9
   },
   "weather": {
-   "wind_mph": 9.4,
+   "wind_mph": 8.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 42.5
@@ -743,7 +749,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 7.66,
+  "projection": 7.62,
   "matchup": {
    "def_rank_vs_pos": 16,
    "pts_allowed_avg": 32.0

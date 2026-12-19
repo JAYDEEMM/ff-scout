@@ -1,7 +1,74 @@
 {
  "week": 15,
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "flags": [
+  {
+   "yahoo_id": "4984",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total points expected",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "5846",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Recently missed games",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  },
+  {
+   "yahoo_id": "5844",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Listed as questionable with an illness",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "7839",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High implied team total",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "9753",
+   "color": "red",
+   "factor": "injury",
+   "reason": "Questionable with a knee injury",
+   "evidence": [
+    "injury.status",
+    "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "9224",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Strong team total projection",
+   "evidence": [
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "6130",
+   "color": "red",
+   "factor": "recent_return",
+   "reason": "Recently missed four games",
+   "evidence": [
+    "recent_return.games_missed_last_4"
+   ]
+  }
+ ],
+ "baseline": [
   {
    "yahoo_id": "4984",
    "color": "green",
@@ -132,80 +199,6 @@
    "color": "red",
    "factor": "recent_return",
    "reason": "Missed all of the last 4 games.",
-   "evidence": [
-    "recent_return.games_missed_last_4"
-   ]
-  }
- ],
- "baseline": [
-  {
-   "yahoo_id": "4984",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Buffalo has a high implied team total of 29.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "7594",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Favorable matchup against Cincinnati's 24th-ranked defense vs position.",
-   "evidence": [
-    "matchup.def_rank_vs_pos"
-   ]
-  },
-  {
-   "yahoo_id": "5846",
-   "color": "red",
-   "factor": "recent_return",
-   "reason": "Missed 4 games recently.",
-   "evidence": [
-    "recent_return.games_missed_last_4"
-   ]
-  },
-  {
-   "yahoo_id": "5844",
-   "color": "red",
-   "factor": "recent_return",
-   "reason": "Missed 4 games recently.",
-   "evidence": [
-    "recent_return.games_missed_last_4"
-   ]
-  },
-  {
-   "yahoo_id": "7839",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Cincinnati has a strong team total of 29.5 points.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "9753",
-   "color": "red",
-   "factor": "travel",
-   "reason": "Long travel distance of 2375 miles for the away game.",
-   "evidence": [
-    "travel.miles"
-   ]
-  },
-  {
-   "yahoo_id": "9224",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Cincinnati is projected with a high team total of 29.5.",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "6130",
-   "color": "red",
-   "factor": "recent_return",
-   "reason": "Returned recently after missing 4 games.",
    "evidence": [
     "recent_return.games_missed_last_4"
    ]

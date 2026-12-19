@@ -17,7 +17,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 17.72,
+  "projection": 17.69,
   "matchup": {
    "def_rank_vs_pos": 2,
    "pts_allowed_avg": 20.3
@@ -65,16 +65,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 10.61,
+  "projection": 12.42,
   "matchup": {
    "def_rank_vs_pos": 22,
    "pts_allowed_avg": 20.5
   },
   "weather": {
-   "wind_mph": 12.0,
+   "wind_mph": 11.3,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 42.3
+   "temp_f": 42.1
   },
   "travel": {
    "miles": 0,
@@ -118,7 +118,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 0.52,
+  "projection": null,
   "matchup": {
    "def_rank_vs_pos": 20,
    "pts_allowed_avg": 21.1
@@ -166,7 +166,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 14.18,
+  "projection": 14.73,
   "matchup": {
    "def_rank_vs_pos": 30,
    "pts_allowed_avg": 26.5
@@ -214,16 +214,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.67,
+  "projection": 9.66,
   "matchup": {
    "def_rank_vs_pos": 12,
    "pts_allowed_avg": 33.2
   },
   "weather": {
-   "wind_mph": 8.7,
+   "wind_mph": 8.3,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 46.2
+   "temp_f": 46.6
   },
   "travel": {
    "miles": 0,
@@ -267,7 +267,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 12.48,
+  "projection": 12.42,
   "matchup": {
    "def_rank_vs_pos": 16,
    "pts_allowed_avg": 32.0
@@ -321,10 +321,10 @@
    "pts_allowed_avg": 15.1
   },
   "weather": {
-   "wind_mph": 20.8,
+   "wind_mph": 23.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 55.8
+   "temp_f": 56.4
   },
   "travel": {
    "miles": 1233,
@@ -368,7 +368,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 5.8,
+  "projection": 5.81,
   "matchup": {
    "def_rank_vs_pos": 32,
    "pts_allowed_avg": 9.7
@@ -589,7 +589,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 12.59,
+  "projection": 12.52,
   "matchup": {
    "def_rank_vs_pos": 11,
    "pts_allowed_avg": 13.7
@@ -685,7 +685,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 18.54,
+  "projection": 17.05,
   "matchup": {
    "def_rank_vs_pos": 3,
    "pts_allowed_avg": 20.2

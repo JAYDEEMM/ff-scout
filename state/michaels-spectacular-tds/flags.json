@@ -6,27 +6,39 @@
    "yahoo_id": "1166",
    "color": "green",
    "factor": "matchup",
-   "reason": "Faces a favorable matchup against DET.",
+   "reason": "Faces a defense that gives up the 2nd most points to QBs.",
    "evidence": [
-    "matchup.def_rank_vs_pos"
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
    ]
   },
   {
    "yahoo_id": "7547",
    "color": "green",
    "factor": "matchup",
-   "reason": "Faces a favorable matchup against MIN.",
+   "reason": "Faces a defense yielding the 30th ranked fantasy points to WRs.",
    "evidence": [
-    "matchup.def_rank_vs_pos"
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
    ]
   },
   {
-   "yahoo_id": "3214",
+   "yahoo_id": "5001",
    "color": "red",
-   "factor": "weather",
-   "reason": "High winds expected at the game.",
+   "factor": "matchup",
+   "reason": "Tough matchup against a defense allowing the 32nd ranked points to TEs.",
    "evidence": [
-    "weather.wind_mph"
+    "matchup.def_rank_vs_pos",
+    "matchup.pts_allowed_avg"
+   ]
+  },
+  {
+   "yahoo_id": "3678",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Strong team total of 26.25 points.",
+   "evidence": [
+    "lines.team_total"
    ]
   },
   {
@@ -37,6 +49,15 @@
    "evidence": [
     "injury.status",
     "injury.body_part"
+   ]
+  },
+  {
+   "yahoo_id": "421",
+   "color": "green",
+   "factor": "lines",
+   "reason": "High team total of 27.5 points.",
+   "evidence": [
+    "lines.team_total"
    ]
   }
  ],

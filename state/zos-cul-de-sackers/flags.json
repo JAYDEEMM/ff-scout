@@ -3,40 +3,20 @@
  "date": "2026-12-18",
  "flags": [
   {
-   "yahoo_id": "13345",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Favorable matchup against LV defense allowing high points to position.",
-   "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
-   ]
-  },
-  {
    "yahoo_id": "9501",
    "color": "red",
    "factor": "injury",
-   "reason": "Questionable ankle injury status.",
+   "reason": "Ankle injury makes status questionable.",
    "evidence": [
     "injury.status",
     "injury.body_part"
    ]
   },
   {
-   "yahoo_id": "11563",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Favorable matchup against LV defense allowing high points to position.",
-   "evidence": [
-    "matchup.def_rank_vs_pos",
-    "matchup.pts_allowed_avg"
-   ]
-  },
-  {
    "yahoo_id": "13301",
    "color": "red",
    "factor": "injury",
-   "reason": "Questionable knee injury status.",
+   "reason": "Knee injury leaves status questionable.",
    "evidence": [
     "injury.status",
     "injury.body_part"

@@ -17,7 +17,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 16.14,
+  "projection": 16.06,
   "matchup": {
    "def_rank_vs_pos": 20,
    "pts_allowed_avg": 16.0
@@ -113,7 +113,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 14.24,
+  "projection": 15.09,
   "matchup": {
    "def_rank_vs_pos": 7,
    "pts_allowed_avg": 24.4
@@ -209,16 +209,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 15.12,
+  "projection": 15.13,
   "matchup": {
    "def_rank_vs_pos": 26,
    "pts_allowed_avg": 29.6
   },
   "weather": {
-   "wind_mph": 13.0,
+   "wind_mph": 11.9,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 37.6
+   "temp_f": 38.5
   },
   "travel": {
    "miles": 0,
@@ -226,8 +226,8 @@
    "rest_days": 7
   },
   "lines": {
-   "spread": -13.5,
-   "team_total": 28.0,
+   "spread": -14.0,
+   "team_total": 28.25,
    "source": "nflverse"
   },
   "game": {
@@ -262,16 +262,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 5.13,
+  "projection": 5.12,
   "matchup": {
    "def_rank_vs_pos": 32,
    "pts_allowed_avg": 22.1
   },
   "weather": {
-   "wind_mph": 20.8,
+   "wind_mph": 23.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 55.8
+   "temp_f": 56.4
   },
   "travel": {
    "miles": 1233,
@@ -315,13 +315,13 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 11.05,
+  "projection": 11.0,
   "matchup": {
    "def_rank_vs_pos": 13,
    "pts_allowed_avg": 13.6
   },
   "weather": {
-   "wind_mph": 9.4,
+   "wind_mph": 8.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 42.5
@@ -368,7 +368,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 11.45,
+  "projection": 11.95,
   "matchup": {
    "def_rank_vs_pos": 4,
    "pts_allowed_avg": 27.0
@@ -416,7 +416,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.57,
+  "projection": 9.14,
   "matchup": "unavailable",
   "weather": "indoor",
   "travel": {
@@ -454,7 +454,7 @@
   "projection": 6.72,
   "matchup": "unavailable",
   "weather": {
-   "wind_mph": 9.4,
+   "wind_mph": 8.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 42.5
@@ -498,7 +498,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 17.68,
+  "projection": 17.01,
   "matchup": {
    "def_rank_vs_pos": 4,
    "pts_allowed_avg": 20.1
@@ -546,13 +546,13 @@
    "weeks_since_return": 1
   },
   "teammates_out": [],
-  "projection": 11.4,
+  "projection": 11.35,
   "matchup": {
    "def_rank_vs_pos": 23,
    "pts_allowed_avg": 19.9
   },
   "weather": {
-   "wind_mph": 9.4,
+   "wind_mph": 8.2,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
    "temp_f": 42.5
@@ -599,16 +599,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 3.49,
+  "projection": 6.53,
   "matchup": {
    "def_rank_vs_pos": 12,
    "pts_allowed_avg": 33.2
   },
   "weather": {
-   "wind_mph": 8.7,
+   "wind_mph": 8.3,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 46.2
+   "temp_f": 46.6
   },
   "travel": {
    "miles": 0,
@@ -658,10 +658,10 @@
    "pts_allowed_avg": 31.1
   },
   "weather": {
-   "wind_mph": 8.9,
+   "wind_mph": 9.5,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 53.1
+   "temp_f": 53.3
   },
   "travel": {
    "miles": 0,
@@ -705,7 +705,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 1.79,
+  "projection": 1.8,
   "matchup": {
    "def_rank_vs_pos": 19,
    "pts_allowed_avg": 31.4
@@ -753,7 +753,7 @@
    "weeks_since_return": 3
   },
   "teammates_out": [],
-  "projection": 7.9,
+  "projection": 7.89,
   "matchup": {
    "def_rank_vs_pos": 24,
    "pts_allowed_avg": 10.9

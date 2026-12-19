@@ -6,7 +6,7 @@
    "yahoo_id": "4046",
    "color": "red",
    "factor": "weather",
-   "reason": "High winds of 20.8 mph may affect passing game.",
+   "reason": "High winds expected at game time.",
    "evidence": [
     "weather.wind_mph"
    ]
@@ -15,7 +15,7 @@
    "yahoo_id": "9500",
    "color": "red",
    "factor": "weather",
-   "reason": "High winds of 20.8 mph could hurt passing offense.",
+   "reason": "High winds expected at game time.",
    "evidence": [
     "weather.wind_mph"
    ]
@@ -24,34 +24,25 @@
    "yahoo_id": "2747",
    "color": "green",
    "factor": "lines",
-   "reason": "Team total of 25.0 points supports good scoring.",
+   "reason": "Large favored spread indicates positive game script.",
    "evidence": [
-    "lines.team_total"
+    "lines.spread"
    ]
   },
   {
    "yahoo_id": "SEA",
    "color": "green",
    "factor": "lines",
-   "reason": "Team total of 25.0 points indicates strong outlook.",
+   "reason": "Large favored spread indicates positive game script.",
    "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "3271",
-   "color": "green",
-   "factor": "lines",
-   "reason": "High team total of 27.5 points boosts scoring upside.",
-   "evidence": [
-    "lines.team_total"
+    "lines.spread"
    ]
   },
   {
    "yahoo_id": "CHI",
    "color": "red",
    "factor": "weather",
-   "reason": "Cold and snowy weather conditions could hamper output.",
+   "reason": "Freezing temperatures and snow expected.",
    "evidence": [
     "weather.temp_f",
     "weather.snow_cm"

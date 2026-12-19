@@ -3,20 +3,46 @@
  "date": "2026-12-18",
  "flags": [
   {
-   "yahoo_id": "12490",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Questionable with an ankle injury",
+   "yahoo_id": "6804",
+   "color": "green",
+   "factor": "lines",
+   "reason": "Strong team total of 28.25 points",
    "evidence": [
-    "injury.status",
-    "injury.body_part"
+    "lines.team_total"
+   ]
+  },
+  {
+   "yahoo_id": "12489",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against LV defense",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "11604",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Favorable matchup against DEN defense",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
+   ]
+  },
+  {
+   "yahoo_id": "12474",
+   "color": "green",
+   "factor": "matchup",
+   "reason": "Top matchup against JAX defense",
+   "evidence": [
+    "matchup.def_rank_vs_pos"
    ]
   },
   {
    "yahoo_id": "11729",
    "color": "red",
    "factor": "injury",
-   "reason": "Questionable with a concussion",
+   "reason": "Out with a concussion",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -26,7 +52,7 @@
    "yahoo_id": "12512",
    "color": "red",
    "factor": "injury",
-   "reason": "Out due to a concussion",
+   "reason": "Out with a concussion",
    "evidence": [
     "injury.status",
     "injury.body_part"

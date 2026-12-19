@@ -6,7 +6,7 @@
    "yahoo_id": "8138",
    "color": "green",
    "factor": "lines",
-   "reason": "High team total points expected",
+   "reason": "High implied team total of 29.75 points",
    "evidence": [
     "lines.team_total"
    ]
@@ -15,62 +15,16 @@
    "yahoo_id": "5967",
    "color": "red",
    "factor": "recent_return",
-   "reason": "Missed several recent games",
+   "reason": "Missed 4 games recently",
    "evidence": [
     "recent_return.games_missed_last_4"
-   ]
-  },
-  {
-   "yahoo_id": "11632",
-   "color": "green",
-   "factor": "matchup",
-   "reason": "Favorable defensive matchup",
-   "evidence": [
-    "matchup.def_rank_vs_pos"
-   ]
-  },
-  {
-   "yahoo_id": "12506",
-   "color": "red",
-   "factor": "injury",
-   "reason": "Questionable with groin injury",
-   "evidence": [
-    "injury.status",
-    "injury.body_part"
-   ]
-  },
-  {
-   "yahoo_id": "11646",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Favorable team scoring total",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "12514",
-   "color": "green",
-   "factor": "lines",
-   "reason": "Strong team point total",
-   "evidence": [
-    "lines.team_total"
-   ]
-  },
-  {
-   "yahoo_id": "4866",
-   "color": "red",
-   "factor": "lines",
-   "reason": "Large point spread disadvantage",
-   "evidence": [
-    "lines.spread"
    ]
   },
   {
    "yahoo_id": "13287",
    "color": "red",
    "factor": "injury",
-   "reason": "Currently on IR with ankle injury",
+   "reason": "Listed on IR with an ankle injury",
    "evidence": [
     "injury.status",
     "injury.body_part"
@@ -80,7 +34,7 @@
    "yahoo_id": "2133",
    "color": "red",
    "factor": "injury",
-   "reason": "Currently on IR with hamstring injury",
+   "reason": "Listed on IR with a hamstring injury",
    "evidence": [
     "injury.status",
     "injury.body_part"

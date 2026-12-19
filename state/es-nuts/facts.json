@@ -17,16 +17,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 17.47,
+  "projection": 17.85,
   "matchup": {
    "def_rank_vs_pos": 21,
    "pts_allowed_avg": 15.9
   },
   "weather": {
-   "wind_mph": 20.8,
+   "wind_mph": 23.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 55.8
+   "temp_f": 56.4
   },
   "travel": {
    "miles": 0,
@@ -69,7 +69,13 @@
    "games_missed_last_4": 1,
    "weeks_since_return": null
   },
-  "teammates_out": [],
+  "teammates_out": [
+   {
+    "name": "Isiah Pacheco",
+    "pos": "RB",
+    "status": "Out"
+   }
+  ],
   "projection": null,
   "matchup": {
    "def_rank_vs_pos": 31,
@@ -118,7 +124,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 9.28,
+  "projection": 9.27,
   "matchup": {
    "def_rank_vs_pos": 17,
    "pts_allowed_avg": 21.8
@@ -166,16 +172,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 6.6,
+  "projection": 7.5,
   "matchup": {
    "def_rank_vs_pos": 4,
    "pts_allowed_avg": 36.1
   },
   "weather": {
-   "wind_mph": 20.8,
+   "wind_mph": 23.4,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 55.8
+   "temp_f": 56.4
   },
   "travel": {
    "miles": 0,
@@ -267,16 +273,16 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 14.67,
+  "projection": 14.66,
   "matchup": {
    "def_rank_vs_pos": 9,
    "pts_allowed_avg": 34.0
   },
   "weather": {
-   "wind_mph": 8.7,
+   "wind_mph": 8.3,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 46.2
+   "temp_f": 46.6
   },
   "travel": {
    "miles": 550,
@@ -320,7 +326,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 7.67,
+  "projection": 7.61,
   "matchup": {
    "def_rank_vs_pos": 27,
    "pts_allowed_avg": 10.6
@@ -374,10 +380,10 @@
    "pts_allowed_avg": 30.2
   },
   "weather": {
-   "wind_mph": 6.8,
+   "wind_mph": 7.1,
    "precip_mm": 0.0,
    "snow_cm": 0.0,
-   "temp_f": 49.9
+   "temp_f": 49.6
   },
   "travel": {
    "miles": 0,
@@ -508,7 +514,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 11.34,
+  "projection": 11.78,
   "matchup": {
    "def_rank_vs_pos": 16,
    "pts_allowed_avg": 21.9
@@ -556,7 +562,7 @@
    "weeks_since_return": null
   },
   "teammates_out": [],
-  "projection": 6.81,
+  "projection": 6.45,
   "matchup": {
    "def_rank_vs_pos": 22,
    "pts_allowed_avg": 11.9
